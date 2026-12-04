@@ -1,0 +1,5 @@
+# Dépendances, réinstallées par npm install
+node_modules/
+
+# Les secrets restent sur le poste
+.env

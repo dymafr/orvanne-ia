@@ -1,0 +1,21 @@
+{
+  "name": "si-orvanne",
+  "private": true,
+  "description": "Le SI de démonstration d’Orvanne : une API en lecture seule sur des données fictives",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "start": "node src/serveur.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "typescript": "^6.0.3"
+  }
+}
