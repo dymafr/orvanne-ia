@@ -1,0 +1,26 @@
+# Les services d’Orvanne sur le poste du développeur.
+# Données fictives : rien ici ne vient d’un vrai adhérent.
+
+services:
+  # La base de données du SI
+  si-base:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: orvanne
+      POSTGRES_PASSWORD: orvanne-poste # base fictive, sur le poste seulement
+      POSTGRES_DB: si
+    volumes:
+      - si-donnees:/var/lib/postgresql
+
+  # L’API du SI, construite depuis le dossier si-orvanne
+  si:
+    build: ./si-orvanne
+    environment:
+      DATABASE_URL: postgres://orvanne:orvanne-poste@si-base:5432/si
+    ports:
+      - "127.0.0.1:3100:3000"
+    depends_on:
+      - si-base
+
+volumes:
+  si-donnees:

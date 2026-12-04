@@ -7,7 +7,9 @@ fictives : 180 000 adhérents, leur contrat, les garanties des trois formules
 mois. Le dossier n° 18 204, celui d’Anne Laurent, sert d’exemple d’un bout à
 l’autre de la formation.
 
-Le SI est fourni : la formation s’en sert sans l’enseigner.
+Le SI est fourni : la formation s’en sert sans l’enseigner. Il se lance depuis
+la racine du dépôt, avec `docker compose up -d`, et répond sur
+http://localhost:3100.
 
 ## Routes
 
@@ -28,6 +30,7 @@ Le SI est fourni : la formation s’en sert sans l’enseigner.
 | `src/base.ts` | la connexion à la base, préparée au premier lancement |
 | `base/schema.sql` | les tables |
 | `base/donnees-fictives.sql` | les données, recréées à l’identique à chaque nouvelle base |
+| `Dockerfile` | la recette de l’image du SI |
 
 Node.js exécute directement ces fichiers TypeScript : ils n’emploient que des
 annotations de type, qu’il efface au chargement. `npm run typecheck` vérifie

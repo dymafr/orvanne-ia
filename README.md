@@ -10,6 +10,7 @@ sont fictives.
 - Un terminal Bash : sous Windows, Git Bash, installé avec Git
 - Node.js 24 ou plus récent, en version LTS (`node --version`)
 - Un éditeur qui comprend TypeScript, Visual Studio Code par exemple
+- Docker, avec docker compose (`docker compose version`)
 
 ## Branches
 
@@ -34,9 +35,25 @@ git switch chapitre-01
 | `mcp-orvanne/` | le serveur MCP du SI |
 | `passerelle/` | la passerelle IA et ses services |
 | `production/` | le serveur de modèles, la supervision, les tests de charge |
+| `compose.yaml` | les services à lancer avec docker compose |
+
+## Lancer le SI d’Orvanne
+
+```bash
+docker compose up -d              # construit l’image du SI, puis lance la base et l’API
+docker compose up -d --build      # reconstruit d’abord l’image, quand le code du SI a changé
+curl http://localhost:3100/sante  # {"statut": "ok", "adherents": 180000}
+docker compose down               # arrête et supprime les conteneurs ; les données restent
+```
+
+Au premier lancement, le SI crée ses données fictives : une quinzaine de
+secondes de plus ; attendez la ligne « SI d’Orvanne prêt » dans
+`docker compose logs si`. `docker compose down -v` supprime aussi le volume des données ; elles
+sont recréées, identiques, au lancement suivant.
 
 ## Commandes par leçon
 
 | Leçon | Commandes |
 | --- | --- |
 | C01-L02 | `node --version`, `git --version`, `git clone https://github.com/dymafr/orvanne-ia`, `cd orvanne-ia`, `git switch chapitre-01`, `git log --oneline`, `git switch --detach <commit>`, `ls -1F`, `cd si-orvanne`, `npm install`, `npm run typecheck`, `nvidia-smi --query-gpu=name,memory.total --format=csv` |
+| C01-L03 | `docker compose version`, `docker compose up -d`, `docker compose up -d --build`, `docker compose ps`, `curl http://localhost:3100/sante`, `curl http://localhost:3100/adherents/18204`, `docker compose logs si`, `docker compose down`, `docker volume ls --filter name=orvanne-ia`, `docker compose down -v` |
