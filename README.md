@@ -74,6 +74,23 @@ docker cp modelfiles/courriers.Modelfile ollama:tmp/
 docker exec ollama ollama create orvanne-courriers -f tmp/courriers.Modelfile
 ```
 
+## La règle d’Orvanne pour Ollama
+
+1. Le cloud d’Ollama est coupé sur chaque serveur Ollama, par
+   `OLLAMA_NO_CLOUD` dans `compose.yaml`.
+2. Aucun compte Ollama n’est connecté (`ollama signin`), et aucune clé d’API
+   d’ollama.com n’est créée, sur un poste qui touche aux données des
+   adhérents.
+3. Après chaque mise à jour d’Ollama, on vérifie la ligne du journal :
+
+```bash
+docker compose logs ollama 2>&1 | grep "cloud disabled"   # msg="Ollama cloud disabled: true"
+```
+
+Ce réglage ne coupe ni les téléchargements de modèles, ni un programme qui
+appellerait directement ollama.com avec une clé. Bloquer ollama.com sur le
+réseau relève du RSSI.
+
 ## Commandes par leçon
 
 | Leçon | Commandes |
