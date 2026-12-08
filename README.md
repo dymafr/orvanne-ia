@@ -35,6 +35,7 @@ git switch chapitre-01
 | `mcp-orvanne/` | le serveur MCP du SI |
 | `passerelle/` | la passerelle IA et ses services |
 | `production/` | le serveur de modèles, la supervision, les tests de charge |
+| `modelfiles/` | les Modelfile des modèles d’Orvanne, à créer avec `ollama create` |
 | `compose.yaml` | les services à lancer avec docker compose |
 
 ## Lancer le SI d’Orvanne
@@ -65,6 +66,13 @@ curl http://localhost:11434/api/version      # {"version":"…"}
 Le service demande une carte NVIDIA et, sous Linux, le NVIDIA Container
 Toolkit. Sur Mac, installez plutôt l’application Ollama, et lancez seulement
 le SI : `docker compose up -d si`.
+
+Le modèle des courriers se crée dans le conteneur, depuis son Modelfile :
+
+```bash
+docker cp modelfiles/courriers.Modelfile ollama:tmp/
+docker exec ollama ollama create orvanne-courriers -f tmp/courriers.Modelfile
+```
 
 ## Commandes par leçon
 

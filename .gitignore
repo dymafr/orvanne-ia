@@ -3,3 +3,6 @@ node_modules/
 
 # Les secrets restent sur le poste
 .env
+
+# Les fichiers de modèles (GGUF) se téléchargent depuis leur source
+*.gguf
