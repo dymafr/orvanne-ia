@@ -22,5 +22,18 @@ services:
     depends_on:
       - si-base
 
+  # Ollama, le serveur des modèles, sur la carte graphique
+  ollama:
+    image: ollama/ollama
+    gpus: all
+    volumes:
+      - modeles:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+
 volumes:
   si-donnees:
+  # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
+  modeles:
+    name: ollama-ia-locale
+    external: true

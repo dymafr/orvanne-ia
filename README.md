@@ -51,6 +51,21 @@ secondes de plus ; attendez la ligne « SI d’Orvanne prêt » dans
 `docker compose logs si`. `docker compose down -v` supprime aussi le volume des données ; elles
 sont recréées, identiques, au lancement suivant.
 
+## Lancer Ollama
+
+Le service `ollama` du `compose.yaml` garde ses modèles dans un volume qui
+existe déjà : créez-le une fois, avant le premier lancement.
+
+```bash
+docker volume create ollama-ia-locale        # une seule fois : le volume des modèles
+docker compose up -d                         # lance le SI et Ollama
+curl http://localhost:11434/api/version      # {"version":"…"}
+```
+
+Le service demande une carte NVIDIA et, sous Linux, le NVIDIA Container
+Toolkit. Sur Mac, installez plutôt l’application Ollama, et lancez seulement
+le SI : `docker compose up -d si`.
+
 ## Commandes par leçon
 
 | Leçon | Commandes |
