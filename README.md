@@ -91,6 +91,46 @@ Ce réglage ne coupe ni les téléchargements de modèles, ni un programme qui
 appellerait directement ollama.com avec une clé. Bloquer ollama.com sur le
 réseau relève du RSSI.
 
+## llmster sur le serveur d’équipe
+
+llmster, le cœur de LM Studio sans son interface, tourne sur le serveur
+d’équipe. Il n’écoute que `127.0.0.1` : il sert les programmes du serveur
+lui-même. Le GGUF de Granite est dans le dossier des modèles du serveur,
+`/srv/modeles`.
+
+```bash
+curl -fsSL https://lmstudio.ai/install.sh | bash      # lisez le script d’abord
+source ~/.bashrc
+lms daemon up
+lms import /srv/modeles/ibm-granite/granite-4.2-8b-GGUF/granite-4.2-8b-Q4_K_M.gguf --symbolic-link --user-repo ibm-granite/granite-4.2-8b-GGUF
+```
+
+Le service `/etc/systemd/system/lmstudio.service` le démarre avec le serveur :
+
+```ini
+[Unit]
+Description=LM Studio Server
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=claire
+Environment="HOME=/home/claire"
+ExecStartPre=/home/claire/.lmstudio/bin/lms daemon up
+ExecStartPre=/home/claire/.lmstudio/bin/lms load granite-4.2-8b --yes
+ExecStart=/home/claire/.lmstudio/bin/lms server start
+ExecStop=/home/claire/.lmstudio/bin/lms daemon down
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable lmstudio.service
+sudo systemctl start lmstudio.service
+```
+
 ## Commandes par leçon
 
 | Leçon | Commandes |
