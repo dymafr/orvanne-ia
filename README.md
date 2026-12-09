@@ -162,6 +162,29 @@ docker compose --profile serveur-equipe up -d llama-server
 curl localhost:8080/health                               # {"status":"ok"}
 ```
 
+## La règle d’Orvanne pour les outils
+
+Orvanne garde les trois outils, chacun à sa place :
+
+- sur le poste : LM Studio pour essayer et régler les modèles, Ollama pour
+  les programmes ;
+- sur le serveur d’équipe : llmster, pour les programmes du serveur
+  lui-même, et llama-server, que les postes joindront par le réseau, avec sa
+  clé d’API, et qui sert aussi le reranking.
+
+Une réserve : LM Studio et llmster attendent l’avis du juriste sur leurs
+conditions d’utilisation.
+
+Les règles qui vont avec :
+
+1. Aucune fonction cloud : ni achetée ni utilisée dans LM Studio, et le
+   cloud d’Ollama coupé.
+2. Des versions épinglées, mises à jour quand l’équipe le décide.
+3. Seul llama-server s’ouvre au réseau, avec sa clé d’API et l’accord du
+   RSSI ; llmster ne sert que le serveur lui-même.
+4. À chaque mise à jour, relire les conditions d’utilisation et la politique
+   de confidentialité de chaque outil, et noter leur date.
+
 ## Commandes par leçon
 
 | Leçon | Commandes |
