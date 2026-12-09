@@ -35,6 +35,7 @@ git switch chapitre-01
 | `mcp-orvanne/` | le serveur MCP du SI |
 | `passerelle/` | la passerelle IA et ses services |
 | `production/` | le serveur de modèles, la supervision, les tests de charge |
+| `essai-sdk/` | l’essai du SDK TypeScript de LM Studio, sur le serveur d’équipe |
 | `modelfiles/` | les Modelfile des modèles d’Orvanne, à créer avec `ollama create` |
 | `compose.yaml` | les services à lancer avec docker compose |
 
@@ -130,6 +131,23 @@ sudo systemctl daemon-reload
 sudo systemctl enable lmstudio.service
 sudo systemctl start lmstudio.service
 ```
+
+## L’essai du SDK TypeScript
+
+Le projet tourne sur le serveur d’équipe, à côté de llmster : le client s’y
+connecte sans `baseUrl`. Node.js 26, la version à support long, exécute les
+fichiers `.ts` tels quels.
+
+```bash
+cd essai-sdk
+npm install
+node lister.ts
+node repondre.ts
+node decharger.ts
+```
+
+npm signale une faille dans zod, une dépendance du SDK : aucune version
+récente du SDK ne la corrige encore.
 
 ## Commandes par leçon
 

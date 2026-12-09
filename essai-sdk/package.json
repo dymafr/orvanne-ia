@@ -1,0 +1,8 @@
+{
+  "name": "essai-sdk",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@lmstudio/sdk": "^2.1.0"
+  }
+}
