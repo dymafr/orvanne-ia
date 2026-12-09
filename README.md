@@ -149,6 +149,19 @@ node decharger.ts
 npm signale une faille dans zod, une dépendance du SDK : aucune version
 récente du SDK ne la corrige encore.
 
+## llama-server sur le serveur d’équipe
+
+llama-server sert Granite avec sa clé d’API, qui vient du fichier `.env`.
+Son service, dans `compose.yaml`, ne se lance qu’avec le profil
+`serveur-equipe` : un `docker compose up -d` sur un poste ne le démarre pas à
+côté d’Ollama.
+
+```bash
+echo "LLAMA_API_KEY=$(openssl rand -hex 32)" >> .env    # une seule fois
+docker compose --profile serveur-equipe up -d llama-server
+curl localhost:8080/health                               # {"status":"ok"}
+```
+
 ## Commandes par leçon
 
 | Leçon | Commandes |

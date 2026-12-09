@@ -34,6 +34,18 @@ services:
     ports:
       - "127.0.0.1:11434:11434"
 
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1
+    profiles: ["serveur-equipe"]
+    command: -m /models/ibm-granite/granite-4.2-8b-GGUF/granite-4.2-8b-Q4_K_M.gguf -c 8192 -np 2 -ngl all
+    environment:
+      - LLAMA_API_KEY   # la valeur vient de .env
+    gpus: all
+    volumes:
+      - /srv/modeles:/models:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+
 volumes:
   si-donnees:
   # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
