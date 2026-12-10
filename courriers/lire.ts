@@ -1,4 +1,5 @@
 // Lit un courrier d’adhérent : une fiche en trois lignes, puis un résumé d’une phrase.
+// Les réponses s’affichent au fil de l’écriture ; Ctrl+C annule la génération en cours.
 import fs from "node:fs/promises";
 import type OpenAI from "openai";
 
@@ -7,27 +8,40 @@ import { CONSIGNE } from "./consigne.ts";
 
 type Message = OpenAI.ChatCompletionMessageParam;
 
+const annulation = new AbortController();
+process.once("SIGINT", () => annulation.abort());
+
 async function demander(messages: Message[]): Promise<string> {
-  const reponse = await client.chat.completions.create({
-    model: modele,
-    reasoning_effort: "none",
-    messages,
-  });
-  return reponse.choices[0].message.content ?? "";
+  const flux = await client.chat.completions.create(
+    { model: modele, reasoning_effort: "none", messages, stream: true },
+    { signal: annulation.signal },
+  );
+  let texte = "";
+  for await (const morceau of flux) {
+    const bout = morceau.choices[0]?.delta?.content ?? "";
+    process.stdout.write(bout);
+    texte += bout;
+  }
+  process.stdout.write("\n");
+  // Annulé en cours de route, le SDK arrête la boucle sans erreur : on la lève ici.
+  annulation.signal.throwIfAborted();
+  return texte;
 }
 
 const fichier = process.argv[2] ?? "exemples/anne-laurent-lunettes.txt";
 const courrier = await fs.readFile(fichier, "utf8");
 
-// La consigne en message système, le courrier en message de l’utilisateur.
 const messages: Message[] = [
   { role: "system", content: CONSIGNE },
   { role: "user", content: courrier },
 ];
-const fiche = await demander(messages);
-console.log(fiche);
-
-// Le serveur ne garde rien : pour poursuivre, on renvoie tout l’échange.
-messages.push({ role: "assistant", content: fiche });
-messages.push({ role: "user", content: "Résume ta réponse en une phrase, pour le gestionnaire." });
-console.log(`\nRésumé : ${await demander(messages)}`);
+try {
+  const fiche = await demander(messages);
+  messages.push({ role: "assistant", content: fiche });
+  messages.push({ role: "user", content: "Résume ta réponse en une phrase, pour le gestionnaire." });
+  process.stdout.write("\nRésumé : ");
+  await demander(messages);
+} catch (erreur) {
+  if (!annulation.signal.aborted) throw erreur;
+  console.log("Génération annulée.");
+}
