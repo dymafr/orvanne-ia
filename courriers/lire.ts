@@ -3,8 +3,9 @@
 import fs from "node:fs/promises";
 import type OpenAI from "openai";
 
-import { client, modele } from "./client.ts";
+import { chauffer, client, modele } from "./client.ts";
 import { CONSIGNE } from "./consigne.ts";
+import { expliquer } from "./erreurs.ts";
 import { REGLAGES } from "./reglages.ts";
 
 type Message = OpenAI.ChatCompletionMessageParam;
@@ -41,12 +42,18 @@ const messages: Message[] = [
   { role: "user", content: courrier },
 ];
 try {
+  const duree = await chauffer(annulation.signal);
+  const secondes = (duree / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+  console.error(`(modèle ${modele} prêt en ${secondes} s)`);
   const fiche = await demander(messages);
   messages.push({ role: "assistant", content: fiche });
   messages.push({ role: "user", content: "Résume ta réponse en une phrase, pour le gestionnaire." });
   process.stdout.write("\nRésumé : ");
   await demander(messages);
 } catch (erreur) {
-  if (!annulation.signal.aborted) throw erreur;
-  console.log("Génération annulée.");
+  if (annulation.signal.aborted) console.log("Génération annulée.");
+  else {
+    console.error(expliquer(erreur));
+    process.exitCode = 1;
+  }
 }
