@@ -1,0 +1,8 @@
+{
+  "name": "courriers",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": "^7.72.0"
+  }
+}

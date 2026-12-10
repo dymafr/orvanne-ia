@@ -4,4 +4,12 @@ Le programme de traitement des courriers des adhérents : il lit chaque courrier
 et chaque justificatif, et en tire une fiche. Les courriers d’exemple sont
 fictifs, scans compris.
 
-Vide pour l’instant : son code arrive au fil de la formation.
+Il appelle un modèle local par l’API compatible OpenAI, avec le SDK `openai` :
+l’adresse du serveur, la clé et le nom du modèle viennent du fichier `.env`.
+
+```bash
+cd courriers
+npm install
+cp .env.example .env            # Ollama par défaut ; LM Studio en commentaire
+node --env-file=.env lire.ts    # lit exemples/anne-laurent-lunettes.txt
+```
