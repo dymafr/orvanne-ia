@@ -5,6 +5,7 @@ import type OpenAI from "openai";
 
 import { client, modele } from "./client.ts";
 import { CONSIGNE } from "./consigne.ts";
+import { REGLAGES } from "./reglages.ts";
 
 type Message = OpenAI.ChatCompletionMessageParam;
 
@@ -13,18 +14,22 @@ process.once("SIGINT", () => annulation.abort());
 
 async function demander(messages: Message[]): Promise<string> {
   const flux = await client.chat.completions.create(
-    { model: modele, reasoning_effort: "none", messages, stream: true },
+    { model: modele, reasoning_effort: "none", ...REGLAGES, messages, stream: true },
     { signal: annulation.signal },
   );
   let texte = "";
+  let fin: string | null = null;
   for await (const morceau of flux) {
     const bout = morceau.choices[0]?.delta?.content ?? "";
     process.stdout.write(bout);
     texte += bout;
+    fin = morceau.choices[0]?.finish_reason ?? fin;
   }
   process.stdout.write("\n");
   // Annulé en cours de route, le SDK arrête la boucle sans erreur : on la lève ici.
   annulation.signal.throwIfAborted();
+  // length : la limite de jetons a coupé la réponse en cours de phrase.
+  if (fin === "length") console.warn(`(réponse coupée à ${REGLAGES.max_tokens} jetons)`);
   return texte;
 }
 
