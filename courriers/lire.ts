@@ -7,7 +7,7 @@ import { chauffer, client, modele } from "./client.ts";
 import { CONSIGNE } from "./consigne.ts";
 import { expliquer } from "./erreurs.ts";
 import { REGLAGES } from "./reglages.ts";
-import { SCHEMA_FICHE } from "./schema.ts";
+import { FORMAT_FICHE, Fiche } from "./fiche.ts";
 
 type Message = OpenAI.ChatCompletionMessageParam;
 
@@ -21,8 +21,7 @@ async function demander(messages: Message[]): Promise<string> {
       reasoning_effort: "none",
       ...REGLAGES,
       messages,
-      // Le serveur n’écrit que du JSON qui suit le schéma de la fiche.
-      response_format: { type: "json_schema", json_schema: { name: "fiche", strict: true, schema: SCHEMA_FICHE } },
+      response_format: FORMAT_FICHE, // le serveur n’écrit que du JSON qui suit le schéma de la fiche
       stream: true,
     },
     { signal: annulation.signal },
@@ -55,9 +54,9 @@ try {
   const secondes = (duree / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 });
   console.error(`(modèle ${modele} prêt en ${secondes} s)`);
   const texte = await demander(messages);
-  // La réponse reste du texte : JSON.parse en fait un objet, ou lève une erreur.
-  const fiche = JSON.parse(texte);
-  console.error(`(fiche lue : ${fiche.nom}, adhérent n° ${fiche.numero ?? "non précisé"})`);
+  // JSON.parse lit le texte ; Fiche.parse vérifie chaque champ, et lève une erreur sinon.
+  const fiche: Fiche = Fiche.parse(JSON.parse(texte));
+  console.error(`(fiche valide : ${fiche.nom}, adhérent n° ${fiche.numero ?? "non précisé"})`);
 } catch (erreur) {
   if (annulation.signal.aborted) console.log("Génération annulée.");
   else {
