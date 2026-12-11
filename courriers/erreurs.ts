@@ -2,6 +2,7 @@
 import OpenAI from "openai";
 
 import { ModeleAbsent, client, modele } from "./client.ts";
+import { FicheInvalide } from "./fiche.ts";
 
 export function expliquer(erreur: unknown): string {
   // La plus précise d’abord : un délai dépassé est aussi une erreur de connexion.
@@ -15,6 +16,8 @@ export function expliquer(erreur: unknown): string {
     return `Modèle « ${modele} » absent. Ce serveur propose : ${erreur.message}.`;
   if (erreur instanceof OpenAI.NotFoundError)
     return "Adresse introuvable : vérifiez qu’OPENAI_BASE_URL finit par /v1.";
+  if (erreur instanceof FicheInvalide)
+    return `${erreur.essais > 1 ? `Fiche toujours invalide après ${erreur.essais} essais` : "Fiche invalide"} :\n${erreur.message}`;
   if (erreur instanceof OpenAI.APIError) return `Erreur ${erreur.status} du serveur : ${erreur.message}`;
   return String(erreur);
 }
