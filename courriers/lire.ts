@@ -1,4 +1,4 @@
-// Lit un courrier d’adhérent et en tire une fiche en JSON.
+// Lit un courrier d’adhérent, en tire une fiche en JSON et le classe dans une catégorie.
 // La fiche s’affiche au fil de l’écriture ; Ctrl+C annule la génération en cours.
 import fs from "node:fs/promises";
 import type OpenAI from "openai";
@@ -56,7 +56,7 @@ try {
   const texte = await demander(messages);
   // JSON.parse lit le texte ; Fiche.parse vérifie chaque champ, et lève une erreur sinon.
   const fiche: Fiche = Fiche.parse(JSON.parse(texte));
-  console.error(`(fiche valide : ${fiche.nom}, adhérent n° ${fiche.numero ?? "non précisé"})`);
+  console.error(`(fiche valide : ${fiche.categorie}, confiance ${fiche.confiance})`);
 } catch (erreur) {
   if (annulation.signal.aborted) console.log("Génération annulée.");
   else {
