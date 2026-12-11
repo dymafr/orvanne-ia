@@ -1,5 +1,5 @@
-// Lit un courrier d’adhérent : une fiche en trois lignes, puis un résumé d’une phrase.
-// Les réponses s’affichent au fil de l’écriture ; Ctrl+C annule la génération en cours.
+// Lit un courrier d’adhérent et en tire une fiche en JSON.
+// La fiche s’affiche au fil de l’écriture ; Ctrl+C annule la génération en cours.
 import fs from "node:fs/promises";
 import type OpenAI from "openai";
 
@@ -7,6 +7,7 @@ import { chauffer, client, modele } from "./client.ts";
 import { CONSIGNE } from "./consigne.ts";
 import { expliquer } from "./erreurs.ts";
 import { REGLAGES } from "./reglages.ts";
+import { SCHEMA_FICHE } from "./schema.ts";
 
 type Message = OpenAI.ChatCompletionMessageParam;
 
@@ -15,7 +16,15 @@ process.once("SIGINT", () => annulation.abort());
 
 async function demander(messages: Message[]): Promise<string> {
   const flux = await client.chat.completions.create(
-    { model: modele, reasoning_effort: "none", ...REGLAGES, messages, stream: true },
+    {
+      model: modele,
+      reasoning_effort: "none",
+      ...REGLAGES,
+      messages,
+      // Le serveur n’écrit que du JSON qui suit le schéma de la fiche.
+      response_format: { type: "json_schema", json_schema: { name: "fiche", strict: true, schema: SCHEMA_FICHE } },
+      stream: true,
+    },
     { signal: annulation.signal },
   );
   let texte = "";
@@ -45,11 +54,10 @@ try {
   const duree = await chauffer(annulation.signal);
   const secondes = (duree / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 });
   console.error(`(modèle ${modele} prêt en ${secondes} s)`);
-  const fiche = await demander(messages);
-  messages.push({ role: "assistant", content: fiche });
-  messages.push({ role: "user", content: "Résume ta réponse en une phrase, pour le gestionnaire." });
-  process.stdout.write("\nRésumé : ");
-  await demander(messages);
+  const texte = await demander(messages);
+  // La réponse reste du texte : JSON.parse en fait un objet, ou lève une erreur.
+  const fiche = JSON.parse(texte);
+  console.error(`(fiche lue : ${fiche.nom}, adhérent n° ${fiche.numero ?? "non précisé"})`);
 } catch (erreur) {
   if (annulation.signal.aborted) console.log("Génération annulée.");
   else {

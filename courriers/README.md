@@ -12,4 +12,9 @@ cd courriers
 npm install
 cp .env.example .env            # Ollama par défaut ; LM Studio en commentaire
 node --env-file=.env lire.ts    # lit exemples/anne-laurent-lunettes.txt
+node --env-file=.env lire.ts exemples/thomas-mercier-pharmacie.txt
 ```
+
+La fiche s’affiche en JSON, au fil de l’écriture, dans la forme que décrit son
+schéma. Une information que le courrier ne donne pas vaut `null`, ou une
+liste vide.
