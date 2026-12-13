@@ -1,0 +1,37 @@
+{
+  "courrier": "courriers/24-manon-roussel-devis-clinique.txt",
+  "fiche": {
+    "nom": "Manon Roussel",
+    "numero": "15990",
+    "demande": "Connaître la prise en charge d’une chambre particulière pour une opération prévue.",
+    "categorie": "devis",
+    "montants": [
+      {
+        "objet": "chambre particulière, par nuit",
+        "euros": 95
+      }
+    ],
+    "dates": [
+      {
+        "objet": "opération",
+        "date": "2027-01-12"
+      }
+    ],
+    "pieces": [
+      "devis de la clinique"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-07"
+    ]
+  },
+  "difficultes": [
+    "date future",
+    "nombre de nuits sans total"
+  ],
+  "regles": [
+    "R4"
+  ]
+}

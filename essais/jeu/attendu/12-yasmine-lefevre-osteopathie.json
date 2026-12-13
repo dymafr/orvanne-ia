@@ -1,0 +1,62 @@
+{
+  "courrier": "courriers/12-yasmine-lefevre-osteopathie.txt",
+  "fiche": {
+    "nom": "Yasmine Lefèvre",
+    "numero": "24718",
+    "demande": "Remboursement de trois séances d’ostéopathie.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "séance du 4 novembre",
+        "euros": 60
+      },
+      {
+        "objet": "séance du 18 novembre",
+        "euros": 60
+      },
+      {
+        "objet": "séance du 2 décembre",
+        "euros": 55
+      },
+      {
+        "objet": "total",
+        "euros": 175
+      }
+    ],
+    "dates": [
+      {
+        "objet": "première séance",
+        "date": "2026-11-04"
+      },
+      {
+        "objet": "deuxième séance",
+        "date": "2026-11-18"
+      },
+      {
+        "objet": "troisième séance",
+        "date": "2026-12-02"
+      }
+    ],
+    "pieces": [
+      "facture de la séance du 4 novembre",
+      "facture de la séance du 18 novembre",
+      "facture de la séance du 2 décembre"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-05"
+    ]
+  },
+  "difficultes": [
+    "plusieurs montants",
+    "total",
+    "trois pièces",
+    "trois dates"
+  ],
+  "regles": [
+    "R4",
+    "R6"
+  ]
+}

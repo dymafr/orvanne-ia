@@ -1,0 +1,41 @@
+{
+  "courrier": "courriers/17-camille-clement-detartrage.txt",
+  "fiche": {
+    "nom": "Camille Clément",
+    "numero": "57812",
+    "demande": "Remboursement du reste à charge d’un détartrage.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "détartrage",
+        "euros": 29
+      },
+      {
+        "objet": "part de la Sécurité sociale",
+        "euros": 17.4
+      }
+    ],
+    "dates": [
+      {
+        "objet": "détartrage",
+        "date": "2026-11-26"
+      }
+    ],
+    "pieces": [
+      "facture de la dentiste",
+      "relevé de la Sécurité sociale"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-07"
+    ]
+  },
+  "difficultes": [
+    "plusieurs montants",
+    "montant avec centimes",
+    "deux pièces dans une phrase"
+  ],
+  "regles": []
+}

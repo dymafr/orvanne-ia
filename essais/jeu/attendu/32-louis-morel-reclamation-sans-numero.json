@@ -1,0 +1,43 @@
+{
+  "courrier": "courriers/32-louis-morel-reclamation-sans-numero.txt",
+  "fiche": {
+    "nom": "Louis Morel",
+    "numero": null,
+    "demande": "Contester le remboursement d’une couronne dentaire.",
+    "categorie": "réclamation",
+    "montants": [
+      {
+        "objet": "couronne dentaire",
+        "euros": 550
+      },
+      {
+        "objet": "montant remboursé",
+        "euros": 78
+      }
+    ],
+    "dates": [
+      {
+        "objet": "pose de la couronne",
+        "date": "2026-10-24"
+      }
+    ],
+    "pieces": [],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "1985-04-26",
+      "2026-12-04"
+    ]
+  },
+  "difficultes": [
+    "sans numéro",
+    "code postal de cinq chiffres",
+    "date de naissance pour s’identifier",
+    "plusieurs montants"
+  ],
+  "regles": [
+    "R2",
+    "R5 bis"
+  ]
+}

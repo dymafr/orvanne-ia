@@ -1,0 +1,38 @@
+{
+  "courrier": "courriers/35-alexandre-bernard-adresse-et-mariage.txt",
+  "fiche": {
+    "nom": "Alexandre Bernard",
+    "numero": "39315",
+    "demande": "Changement d’adresse depuis le 1er décembre, et ajout de son épouse au contrat.",
+    "categorie": "adresse",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "nouvelle adresse",
+        "date": "2026-12-01"
+      },
+      {
+        "objet": "mariage",
+        "date": "2026-11-21"
+      }
+    ],
+    "pieces": [
+      "justificatif de domicile",
+      "copie du livret de famille"
+    ],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-05"
+    ]
+  },
+  "difficultes": [
+    "deux demandes",
+    "catégorie ambiguë (adresse ou bénéficiaire)",
+    "code postal de cinq chiffres"
+  ],
+  "regles": [
+    "R3"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "courrier": "courriers/02-paul-garnier-devis-dentaire.txt",
+  "fiche": {
+    "nom": "Paul Garnier",
+    "numero": "11720",
+    "demande": "Connaître la prise en charge d’une couronne dentaire avant les soins.",
+    "categorie": "devis",
+    "montants": [
+      {
+        "objet": "devis de la couronne",
+        "euros": 600
+      }
+    ],
+    "dates": [
+      {
+        "objet": "devis du dentiste",
+        "date": "2026-12-02"
+      }
+    ],
+    "pieces": [
+      "devis du dentiste"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-03"
+    ]
+  },
+  "difficultes": [
+    "numéro avec espace",
+    "piège de C8 (11270)"
+  ],
+  "regles": []
+}

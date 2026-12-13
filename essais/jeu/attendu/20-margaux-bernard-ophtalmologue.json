@@ -1,0 +1,39 @@
+{
+  "courrier": "courriers/20-margaux-bernard-ophtalmologue.txt",
+  "fiche": {
+    "nom": "Margaux Bernard",
+    "numero": "15240",
+    "demande": "Remboursement du complément d’une consultation chez l’ophtalmologue.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "consultation",
+        "euros": 45
+      }
+    ],
+    "dates": [
+      {
+        "objet": "consultation",
+        "date": "2026-12-01"
+      }
+    ],
+    "pieces": [
+      "feuille de soins"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-08"
+    ]
+  },
+  "difficultes": [
+    "date sans année",
+    "pourcentage qui n’est pas un montant",
+    "montant en « euros »"
+  ],
+  "regles": [
+    "R4",
+    "R5"
+  ]
+}

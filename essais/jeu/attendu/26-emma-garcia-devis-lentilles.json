@@ -1,0 +1,32 @@
+{
+  "courrier": "courriers/26-emma-garcia-devis-lentilles.txt",
+  "fiche": {
+    "nom": "Emma Garcia",
+    "numero": "68077",
+    "demande": "Connaître le remboursement d’un an de lentilles avant de les commander.",
+    "categorie": "devis",
+    "montants": [
+      {
+        "objet": "devis des lentilles",
+        "euros": 240
+      }
+    ],
+    "dates": [],
+    "pieces": [
+      "devis de l’opticien"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-08",
+      "2026-12-09"
+    ]
+  },
+  "difficultes": [
+    "date relative (hier)"
+  ],
+  "regles": [
+    "R5 bis"
+  ]
+}

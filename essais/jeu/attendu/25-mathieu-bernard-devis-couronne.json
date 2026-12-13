@@ -1,0 +1,46 @@
+{
+  "courrier": "courriers/25-mathieu-bernard-devis-couronne.txt",
+  "fiche": {
+    "nom": "Mathieu Bernard",
+    "numero": "18594",
+    "demande": "Connaître la prise en charge d’une couronne et d’un inlay-core.",
+    "categorie": "devis",
+    "montants": [
+      {
+        "objet": "couronne",
+        "euros": 650
+      },
+      {
+        "objet": "inlay-core",
+        "euros": 280
+      },
+      {
+        "objet": "total du devis",
+        "euros": 930
+      }
+    ],
+    "dates": [
+      {
+        "objet": "devis du dentiste",
+        "date": "2026-12-01"
+      }
+    ],
+    "pieces": [
+      "devis du dentiste"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-03"
+    ]
+  },
+  "difficultes": [
+    "numéro sans espace",
+    "plusieurs montants",
+    "total"
+  ],
+  "regles": [
+    "R4"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "courrier": "courriers/22-lea-andre-question-osteopathie.txt",
+  "fiche": {
+    "nom": "Léa André",
+    "numero": "41074",
+    "demande": "Savoir si sa formule rembourse l’ostéopathie, et pour combien de séances.",
+    "categorie": "devis",
+    "montants": [],
+    "dates": [],
+    "pieces": [],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-04"
+    ]
+  },
+  "difficultes": [
+    "catégorie ambiguë (devis ou autre)",
+    "aucun montant",
+    "aucune pièce"
+  ],
+  "regles": [
+    "R3"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "courrier": "courriers/21-elise-garcia-devis-implant.txt",
+  "fiche": {
+    "nom": "Élise Garcia",
+    "numero": "57763",
+    "demande": "Connaître la prise en charge d’un implant dentaire avant de l’accepter.",
+    "categorie": "devis",
+    "montants": [
+      {
+        "objet": "devis de l’implant",
+        "euros": 1800
+      }
+    ],
+    "dates": [
+      {
+        "objet": "devis du dentiste",
+        "date": "2026-11-30"
+      }
+    ],
+    "pieces": [
+      "devis du dentiste"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-02"
+    ]
+  },
+  "difficultes": [
+    "numéro sans espace",
+    "montant à quatre chiffres avec espace"
+  ],
+  "regles": []
+}

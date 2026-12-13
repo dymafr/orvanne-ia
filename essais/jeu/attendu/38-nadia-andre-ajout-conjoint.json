@@ -1,0 +1,36 @@
+{
+  "courrier": "courriers/38-nadia-andre-ajout-conjoint.txt",
+  "fiche": {
+    "nom": "Nadia André",
+    "numero": "33257",
+    "demande": "Ajouter son mari, Samir André, comme bénéficiaire au 1er janvier 2027.",
+    "categorie": "bénéficiaire",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "naissance de Samir André",
+        "date": "1955-03-04"
+      },
+      {
+        "objet": "début de la couverture",
+        "date": "2027-01-01"
+      }
+    ],
+    "pieces": [
+      "attestation de droits à l’Assurance maladie"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-01"
+    ]
+  },
+  "difficultes": [
+    "date de naissance d’un bénéficiaire",
+    "date future"
+  ],
+  "regles": [
+    "R5"
+  ]
+}

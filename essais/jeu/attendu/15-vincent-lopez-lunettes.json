@@ -1,0 +1,36 @@
+{
+  "courrier": "courriers/15-vincent-lopez-lunettes.txt",
+  "fiche": {
+    "nom": "Vincent Lopez",
+    "numero": "42104",
+    "demande": "Remboursement de lunettes de vue selon le forfait de sa formule.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "lunettes",
+        "euros": 1250
+      }
+    ],
+    "dates": [
+      {
+        "objet": "achat des lunettes",
+        "date": "2026-11-21"
+      }
+    ],
+    "pieces": [
+      "facture de l’opticien",
+      "ordonnance de l’ophtalmologue"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-03"
+    ]
+  },
+  "difficultes": [
+    "montant à quatre chiffres avec espace",
+    "deux pièces"
+  ],
+  "regles": []
+}

@@ -1,0 +1,28 @@
+{
+  "courrier": "courriers/47-manon-leroy-rib.txt",
+  "fiche": {
+    "nom": "Manon Leroy",
+    "numero": "56288",
+    "demande": "Verser ses remboursements sur son nouveau compte bancaire.",
+    "categorie": "autre",
+    "montants": [],
+    "dates": [],
+    "pieces": [
+      "relevé d’identité bancaire"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-11-30"
+    ]
+  },
+  "difficultes": [
+    "autre",
+    "« coordonnées » proche d’« adresse »",
+    "mot « remboursements » sans demande de remboursement"
+  ],
+  "regles": [
+    "R3"
+  ]
+}

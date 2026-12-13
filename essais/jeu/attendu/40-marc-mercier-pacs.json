@@ -1,0 +1,32 @@
+{
+  "courrier": "courriers/40-marc-mercier-pacs.txt",
+  "fiche": {
+    "nom": "Marc Mercier",
+    "numero": "10770",
+    "demande": "Ajouter sa compagne, Pauline Garcia, à son contrat.",
+    "categorie": "bénéficiaire",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "signature du PACS",
+        "date": "2026-11-14"
+      }
+    ],
+    "pieces": [
+      "attestation d’enregistrement du PACS"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-03"
+    ]
+  },
+  "difficultes": [
+    "date sans année",
+    "pas d’objet"
+  ],
+  "regles": [
+    "R5"
+  ]
+}

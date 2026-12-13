@@ -1,0 +1,35 @@
+{
+  "courrier": "courriers/01-anne-laurent-lunettes.txt",
+  "fiche": {
+    "nom": "Anne Laurent",
+    "numero": "18204",
+    "demande": "Remboursement de lunettes achetées le 24 novembre 2026.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "lunettes",
+        "euros": 420
+      }
+    ],
+    "dates": [
+      {
+        "objet": "achat des lunettes",
+        "date": "2026-11-24"
+      }
+    ],
+    "pieces": [
+      "facture de l’opticien"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-11-26"
+    ]
+  },
+  "difficultes": [
+    "numéro avec espace",
+    "la même date citée deux fois"
+  ],
+  "regles": []
+}

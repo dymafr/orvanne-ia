@@ -1,0 +1,29 @@
+{
+  "courrier": "courriers/06-hugo-bernard-naissance.txt",
+  "fiche": {
+    "nom": "Hugo Bernard",
+    "numero": "11846",
+    "demande": "Ajouter son fils Léo, né le 30 octobre 2026, comme bénéficiaire.",
+    "categorie": "bénéficiaire",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "naissance de Léo",
+        "date": "2026-10-30"
+      }
+    ],
+    "pieces": [
+      "copie de l’acte de naissance"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-02"
+    ]
+  },
+  "difficultes": [
+    "numéro avec espace"
+  ],
+  "regles": []
+}

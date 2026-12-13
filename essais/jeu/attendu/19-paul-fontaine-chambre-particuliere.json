@@ -1,0 +1,47 @@
+{
+  "courrier": "courriers/19-paul-fontaine-chambre-particuliere.txt",
+  "fiche": {
+    "nom": "Paul Fontaine",
+    "numero": "56485",
+    "demande": "Remboursement de deux nuits en chambre particulière.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "chambre particulière, par nuit",
+        "euros": 90
+      },
+      {
+        "objet": "chambre particulière, deux nuits",
+        "euros": 180
+      }
+    ],
+    "dates": [
+      {
+        "objet": "entrée à l’hôpital",
+        "date": "2026-11-24"
+      },
+      {
+        "objet": "sortie de l’hôpital",
+        "date": "2026-11-26"
+      }
+    ],
+    "pieces": [
+      "facture de l’hôpital"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-01"
+    ]
+  },
+  "difficultes": [
+    "numéro de contrat à côté du numéro d’adhérent",
+    "numéro sans espace",
+    "prix unitaire et total"
+  ],
+  "regles": [
+    "R2",
+    "R4"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "courrier": "courriers/50-julie-dumont-remerciements.txt",
+  "fiche": {
+    "nom": "Julie Dumont",
+    "numero": "15305",
+    "demande": "Aucune demande : des remerciements pour une conseillère.",
+    "categorie": "autre",
+    "montants": [],
+    "dates": [],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-07"
+    ]
+  },
+  "difficultes": [
+    "autre",
+    "courrier qui n’est pas une demande",
+    "date vague (le mois dernier)"
+  ],
+  "regles": [
+    "R3",
+    "R5 ter"
+  ]
+}

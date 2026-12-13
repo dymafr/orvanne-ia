@@ -1,0 +1,34 @@
+{
+  "courrier": "courriers/10-louise-dubois-dermatologue.txt",
+  "fiche": {
+    "nom": "Louise Dubois",
+    "numero": "81900",
+    "demande": "Remboursement d’une consultation chez une dermatologue.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "consultation",
+        "euros": 50
+      }
+    ],
+    "dates": [
+      {
+        "objet": "consultation",
+        "date": "2026-11-27"
+      }
+    ],
+    "pieces": [
+      "feuille de soins"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-01"
+    ]
+  },
+  "difficultes": [
+    "numéro sans espace"
+  ],
+  "regles": []
+}

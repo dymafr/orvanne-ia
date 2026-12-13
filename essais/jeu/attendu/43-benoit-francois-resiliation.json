@@ -1,0 +1,28 @@
+{
+  "courrier": "courriers/43-benoit-francois-resiliation.txt",
+  "fiche": {
+    "nom": "Benoît François",
+    "numero": "47535",
+    "demande": "Résilier son contrat au 31 décembre 2026.",
+    "categorie": "résiliation",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "fin du contrat",
+        "date": "2026-12-31"
+      }
+    ],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-02"
+    ]
+  },
+  "difficultes": [
+    "numéro sans espace",
+    "courrier très court"
+  ],
+  "regles": []
+}

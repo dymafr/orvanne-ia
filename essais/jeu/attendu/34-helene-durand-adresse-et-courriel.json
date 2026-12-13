@@ -1,0 +1,33 @@
+{
+  "courrier": "courriers/34-helene-durand-adresse-et-courriel.txt",
+  "fiche": {
+    "nom": "Hélène Durand",
+    "numero": "99290",
+    "demande": "Nouvelle adresse postale à partir du 20 décembre, et nouvelle adresse électronique.",
+    "categorie": "adresse",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "nouvelle adresse",
+        "date": "2026-12-20"
+      }
+    ],
+    "pieces": [
+      "justificatif de domicile"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-02"
+    ]
+  },
+  "difficultes": [
+    "date sans année",
+    "code postal de cinq chiffres",
+    "adresse électronique"
+  ],
+  "regles": [
+    "R5"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "courrier": "courriers/03-sophie-moreau-adresse.txt",
+  "fiche": {
+    "nom": "Sophie Moreau",
+    "numero": "12748",
+    "demande": "Changement d’adresse à partir du 15 janvier 2027.",
+    "categorie": "adresse",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "déménagement",
+        "date": "2027-01-15"
+      }
+    ],
+    "pieces": [
+      "justificatif de domicile"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": []
+  },
+  "difficultes": [
+    "numéro avec espace",
+    "courrier sans date",
+    "code postal de cinq chiffres",
+    "date future"
+  ],
+  "regles": []
+}

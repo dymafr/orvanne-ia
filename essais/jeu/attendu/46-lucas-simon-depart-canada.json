@@ -1,0 +1,30 @@
+{
+  "courrier": "courriers/46-lucas-simon-depart-canada.txt",
+  "fiche": {
+    "nom": "Lucas Simon",
+    "numero": "35165",
+    "demande": "Résilier son contrat au 15 janvier 2027, à son départ pour le Canada.",
+    "categorie": "résiliation",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "départ et fin du contrat",
+        "date": "2027-01-15"
+      }
+    ],
+    "pieces": [
+      "copie du contrat de travail"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-05"
+    ]
+  },
+  "difficultes": [
+    "adresse annoncée pour plus tard",
+    "date future"
+  ],
+  "regles": []
+}

@@ -1,0 +1,31 @@
+{
+  "courrier": "courriers/33-sophie-durand-adresse-sans-numero.txt",
+  "fiche": {
+    "nom": "Sophie Durand",
+    "numero": null,
+    "demande": "Changement d’adresse au 1er février 2027.",
+    "categorie": "adresse",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "déménagement",
+        "date": "2027-02-01"
+      }
+    ],
+    "pieces": [],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-06"
+    ]
+  },
+  "difficultes": [
+    "sans numéro",
+    "code postal de cinq chiffres seul nombre de cinq chiffres",
+    "date du courrier en bas"
+  ],
+  "regles": [
+    "R2"
+  ]
+}

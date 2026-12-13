@@ -1,0 +1,30 @@
+{
+  "courrier": "courriers/07-marc-lambert-resiliation.txt",
+  "fiche": {
+    "nom": "Marc Lambert",
+    "numero": "13716",
+    "demande": "Résilier son contrat au 1er janvier 2027 (mutuelle d’entreprise obligatoire).",
+    "categorie": "résiliation",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "fin du contrat",
+        "date": "2027-01-01"
+      }
+    ],
+    "pieces": [
+      "attestation de l’employeur"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-04"
+    ]
+  },
+  "difficultes": [
+    "numéro avec espace",
+    "date future"
+  ],
+  "regles": []
+}

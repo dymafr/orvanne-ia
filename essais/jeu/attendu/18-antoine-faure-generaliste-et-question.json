@@ -1,0 +1,37 @@
+{
+  "courrier": "courriers/18-antoine-faure-generaliste-et-question.txt",
+  "fiche": {
+    "nom": "Antoine Faure",
+    "numero": "30949",
+    "demande": "Remboursement d’une consultation, et une question sur la prise en charge d’une couronne.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "consultation",
+        "euros": 30
+      }
+    ],
+    "dates": [
+      {
+        "objet": "consultation",
+        "date": "2026-11-30"
+      }
+    ],
+    "pieces": [
+      "feuille de soins"
+    ],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-02"
+    ]
+  },
+  "difficultes": [
+    "deux demandes",
+    "catégorie ambiguë (remboursement ou devis)"
+  ],
+  "regles": [
+    "R3"
+  ]
+}

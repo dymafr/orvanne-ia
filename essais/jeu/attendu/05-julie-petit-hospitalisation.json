@@ -1,0 +1,44 @@
+{
+  "courrier": "courriers/05-julie-petit-hospitalisation.txt",
+  "fiche": {
+    "nom": "Julie Petit",
+    "numero": "15144",
+    "demande": "Remboursement du forfait journalier et de la chambre particulière d’une hospitalisation.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "forfait journalier",
+        "euros": 80
+      },
+      {
+        "objet": "chambre particulière",
+        "euros": 300
+      }
+    ],
+    "dates": [
+      {
+        "objet": "entrée à la clinique",
+        "date": "2026-11-14"
+      },
+      {
+        "objet": "sortie de la clinique",
+        "date": "2026-11-18"
+      }
+    ],
+    "pieces": [
+      "facture de la clinique"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-11-28"
+    ]
+  },
+  "difficultes": [
+    "numéro avec espace",
+    "plusieurs montants",
+    "période de deux dates"
+  ],
+  "regles": []
+}

@@ -1,0 +1,32 @@
+{
+  "courrier": "courriers/16-sarah-fournier-pediatre.txt",
+  "fiche": {
+    "nom": "Sarah Fournier",
+    "numero": "76500",
+    "demande": "Remboursement d’une consultation de son fils chez la pédiatre.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "consultation de la pédiatre",
+        "euros": 35
+      }
+    ],
+    "dates": [],
+    "pieces": [
+      "feuille de soins"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": []
+  },
+  "difficultes": [
+    "courrier sans date",
+    "date relative sans date de courrier",
+    "numéro sans espace",
+    "montant sans centimes"
+  ],
+  "regles": [
+    "R5 ter"
+  ]
+}

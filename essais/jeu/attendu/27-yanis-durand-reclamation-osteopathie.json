@@ -1,0 +1,42 @@
+{
+  "courrier": "courriers/27-yanis-durand-reclamation-osteopathie.txt",
+  "fiche": {
+    "nom": "Yanis Durand",
+    "numero": "33323",
+    "demande": "Contester le remboursement d’une séance d’ostéopathie et demander le remboursement complet.",
+    "categorie": "réclamation",
+    "montants": [
+      {
+        "objet": "séance d’ostéopathie",
+        "euros": 65
+      },
+      {
+        "objet": "montant remboursé",
+        "euros": 30
+      }
+    ],
+    "dates": [
+      {
+        "objet": "séance d’ostéopathie",
+        "date": "2026-11-07"
+      }
+    ],
+    "pieces": [
+      "copie de la facture"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-02"
+    ]
+  },
+  "difficultes": [
+    "ton fâché",
+    "signature d’une initiale",
+    "plusieurs montants"
+  ],
+  "regles": [
+    "R1"
+  ]
+}

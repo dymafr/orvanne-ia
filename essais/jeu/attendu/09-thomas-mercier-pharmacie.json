@@ -1,0 +1,33 @@
+{
+  "courrier": "courriers/09-thomas-mercier-pharmacie.txt",
+  "fiche": {
+    "nom": "Thomas Mercier",
+    "numero": null,
+    "demande": "Remboursement de médicaments achetés en pharmacie.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "médicaments",
+        "euros": 42.5
+      }
+    ],
+    "dates": [],
+    "pieces": [
+      "ticket de pharmacie"
+    ],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": []
+  },
+  "difficultes": [
+    "sans numéro",
+    "montant en lettres",
+    "date relative sans date de courrier",
+    "courrier sans date"
+  ],
+  "regles": [
+    "R2",
+    "R5 ter"
+  ]
+}

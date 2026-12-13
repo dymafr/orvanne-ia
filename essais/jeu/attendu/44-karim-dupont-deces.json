@@ -1,0 +1,35 @@
+{
+  "courrier": "courriers/44-karim-dupont-deces.txt",
+  "fiche": {
+    "nom": "Yasmine Dupont",
+    "numero": "60820",
+    "demande": "Mettre fin au contrat de son père, Karim Dupont, décédé, et savoir si des remboursements sont en attente.",
+    "categorie": "résiliation",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "décès de Karim Dupont",
+        "date": "2026-11-28"
+      }
+    ],
+    "pieces": [
+      "copie de l’acte de décès"
+    ],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-07"
+    ]
+  },
+  "difficultes": [
+    "courrier écrit pour un tiers",
+    "numéro dans l’objet",
+    "catégorie ambiguë (décès)"
+  ],
+  "regles": [
+    "R1",
+    "R2",
+    "R3"
+  ]
+}

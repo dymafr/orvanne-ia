@@ -1,0 +1,35 @@
+{
+  "courrier": "courriers/31-elise-muller-reclamation-lentilles.txt",
+  "fiche": {
+    "nom": "Élise Muller",
+    "numero": "30360",
+    "demande": "Faire vérifier l’absence de remboursement de ses lentilles.",
+    "categorie": "réclamation",
+    "montants": [
+      {
+        "objet": "lentilles",
+        "euros": 130
+      }
+    ],
+    "dates": [
+      {
+        "objet": "achat des lentilles",
+        "date": "2026-11-03"
+      }
+    ],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-01"
+    ]
+  },
+  "difficultes": [
+    "pas d’objet",
+    "« rien » n’est pas un montant"
+  ],
+  "regles": [
+    "R4"
+  ]
+}

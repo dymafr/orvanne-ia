@@ -1,0 +1,25 @@
+{
+  "courrier": "courriers/37-nicolas-clement-adresse-courriel.txt",
+  "fiche": {
+    "nom": "Nicolas Clément",
+    "numero": "33041",
+    "demande": "Nouvelle adresse à compter d’aujourd’hui.",
+    "categorie": "adresse",
+    "montants": [],
+    "dates": [],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": []
+  },
+  "difficultes": [
+    "message très court",
+    "numéro dans l’objet, sans espace",
+    "code postal de cinq chiffres",
+    "courrier sans date"
+  ],
+  "regles": [
+    "R5 ter"
+  ]
+}

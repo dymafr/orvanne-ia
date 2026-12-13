@@ -1,0 +1,45 @@
+{
+  "courrier": "courriers/29-lea-robert-reclamation-et-adresse.txt",
+  "fiche": {
+    "nom": "Léa Robert",
+    "numero": "67136",
+    "demande": "Faire vérifier le remboursement d’une couronne, et signaler une nouvelle adresse au 15 décembre.",
+    "categorie": "réclamation",
+    "montants": [
+      {
+        "objet": "couronne",
+        "euros": 650
+      },
+      {
+        "objet": "montant remboursé",
+        "euros": 78
+      }
+    ],
+    "dates": [
+      {
+        "objet": "pose de la couronne",
+        "date": "2026-11-08"
+      },
+      {
+        "objet": "nouvelle adresse",
+        "date": "2026-12-15"
+      }
+    ],
+    "pieces": [],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-06"
+    ]
+  },
+  "difficultes": [
+    "deux demandes",
+    "date sans année",
+    "code postal de cinq chiffres"
+  ],
+  "regles": [
+    "R3",
+    "R5"
+  ]
+}

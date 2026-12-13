@@ -1,0 +1,33 @@
+{
+  "courrier": "courriers/45-sophie-simon-resiliation-cotisation.txt",
+  "fiche": {
+    "nom": "Sophie Simon",
+    "numero": "55996",
+    "demande": "Résilier son contrat le mois prochain, faute de pouvoir payer la cotisation, sauf formule moins chère.",
+    "categorie": "résiliation",
+    "montants": [
+      {
+        "objet": "cotisation mensuelle",
+        "euros": 61.2
+      }
+    ],
+    "dates": [],
+    "pieces": [],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2027-01-01",
+      "2026-12-03"
+    ]
+  },
+  "difficultes": [
+    "date relative (le mois prochain)",
+    "montant qui n’est pas un soin",
+    "hésitation entre deux demandes"
+  ],
+  "regles": [
+    "R3",
+    "R5 bis"
+  ]
+}

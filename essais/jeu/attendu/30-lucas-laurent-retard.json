@@ -1,0 +1,43 @@
+{
+  "courrier": "courriers/30-lucas-laurent-retard.txt",
+  "fiche": {
+    "nom": "Lucas Laurent",
+    "numero": "56549",
+    "demande": "Savoir où en est le remboursement d’une séance d’ostéopathie envoyé il y a plus d’un mois.",
+    "categorie": "réclamation",
+    "montants": [
+      {
+        "objet": "séance d’ostéopathie",
+        "euros": 60
+      }
+    ],
+    "dates": [
+      {
+        "objet": "envoi de la facture",
+        "date": "2026-11-02"
+      },
+      {
+        "objet": "séance d’ostéopathie",
+        "date": "2026-10-28"
+      }
+    ],
+    "pieces": [
+      "copie de la facture"
+    ],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-07"
+    ]
+  },
+  "difficultes": [
+    "catégorie ambiguë (réclamation ou remboursement)",
+    "date sans année",
+    "pièce sans le mot « joint »"
+  ],
+  "regles": [
+    "R3",
+    "R6"
+  ]
+}

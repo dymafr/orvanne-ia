@@ -1,0 +1,48 @@
+{
+  "courrier": "courriers/13-eric-chevalier-chambre-particuliere.txt",
+  "fiche": {
+    "nom": "Hélène Chevalier",
+    "numero": "81769",
+    "demande": "Remboursement de trois nuits en chambre particulière pour son père, Éric Chevalier.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "chambre particulière, par nuit",
+        "euros": 70
+      },
+      {
+        "objet": "chambre particulière, trois nuits",
+        "euros": 210
+      }
+    ],
+    "dates": [
+      {
+        "objet": "entrée à la clinique",
+        "date": "2026-11-03"
+      },
+      {
+        "objet": "sortie de la clinique",
+        "date": "2026-11-06"
+      }
+    ],
+    "pieces": [
+      "facture de la clinique"
+    ],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-11-30"
+    ]
+  },
+  "difficultes": [
+    "courrier écrit pour un tiers",
+    "numéro dans l’objet",
+    "prix unitaire et total"
+  ],
+  "regles": [
+    "R1",
+    "R2",
+    "R4"
+  ]
+}

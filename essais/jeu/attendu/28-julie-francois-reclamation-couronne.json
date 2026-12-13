@@ -1,0 +1,53 @@
+{
+  "courrier": "courriers/28-julie-francois-reclamation-couronne.txt",
+  "fiche": {
+    "nom": "Julie François",
+    "numero": "98360",
+    "demande": "Faire revoir le remboursement d’une couronne dentaire, qu’elle pensait couverte en totalité.",
+    "categorie": "réclamation",
+    "montants": [
+      {
+        "objet": "couronne",
+        "euros": 450
+      },
+      {
+        "objet": "part de la Sécurité sociale",
+        "euros": 72
+      },
+      {
+        "objet": "part d’Orvanne",
+        "euros": 228
+      },
+      {
+        "objet": "reste à payer",
+        "euros": 150
+      }
+    ],
+    "dates": [
+      {
+        "objet": "pose de la couronne",
+        "date": "2026-09-17"
+      }
+    ],
+    "pieces": [
+      "relevé de la Sécurité sociale",
+      "décompte d’Orvanne"
+    ],
+    "confiance": "moyenne"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-05"
+    ]
+  },
+  "difficultes": [
+    "numéro sans espace",
+    "quatre montants",
+    "pourcentage",
+    "objet qui ressemble à un remboursement"
+  ],
+  "regles": [
+    "R3",
+    "R4"
+  ]
+}

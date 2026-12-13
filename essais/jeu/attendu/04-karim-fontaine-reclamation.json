@@ -1,0 +1,45 @@
+{
+  "courrier": "courriers/04-karim-fontaine-reclamation.txt",
+  "fiche": {
+    "nom": "Karim Fontaine",
+    "numero": "14498",
+    "demande": "Contester le remboursement d’une consultation de cardiologue et obtenir la différence.",
+    "categorie": "réclamation",
+    "montants": [
+      {
+        "objet": "consultation du cardiologue",
+        "euros": 60
+      },
+      {
+        "objet": "montant remboursé",
+        "euros": 12
+      }
+    ],
+    "dates": [
+      {
+        "objet": "consultation",
+        "date": "2026-11-03"
+      },
+      {
+        "objet": "relevé de remboursement",
+        "date": "2026-11-20"
+      }
+    ],
+    "pieces": [
+      "feuille de soins",
+      "relevé de remboursement"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-01"
+    ]
+  },
+  "difficultes": [
+    "numéro avec espace",
+    "plusieurs montants",
+    "date sans année"
+  ],
+  "regles": []
+}

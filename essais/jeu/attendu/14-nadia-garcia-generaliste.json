@@ -1,0 +1,33 @@
+{
+  "courrier": "courriers/14-nadia-garcia-generaliste.txt",
+  "fiche": {
+    "nom": "Nadia Garcia",
+    "numero": "96439",
+    "demande": "Remboursement de sa part d’une consultation chez le généraliste.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "consultation",
+        "euros": 30
+      }
+    ],
+    "dates": [],
+    "pieces": [
+      "feuille de soins"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-11-30",
+      "2026-12-04"
+    ]
+  },
+  "difficultes": [
+    "date relative",
+    "pas d’objet"
+  ],
+  "regles": [
+    "R5 bis"
+  ]
+}

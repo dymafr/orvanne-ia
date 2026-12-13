@@ -1,0 +1,41 @@
+{
+  "courrier": "courriers/49-alexandre-martinez-changement-formule.txt",
+  "fiche": {
+    "nom": "Alexandre Martinez",
+    "numero": "58219",
+    "demande": "Passer de la formule Confort à la formule Équilibre au 1er janvier 2027.",
+    "categorie": "autre",
+    "montants": [
+      {
+        "objet": "cotisation Confort",
+        "euros": 89.9
+      },
+      {
+        "objet": "cotisation Équilibre",
+        "euros": 61.2
+      }
+    ],
+    "dates": [
+      {
+        "objet": "changement de formule",
+        "date": "2027-01-01"
+      }
+    ],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-06"
+    ]
+  },
+  "difficultes": [
+    "autre",
+    "résiliation citée pour être écartée",
+    "montants qui ne sont pas des soins"
+  ],
+  "regles": [
+    "R3",
+    "R4"
+  ]
+}

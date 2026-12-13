@@ -1,0 +1,33 @@
+{
+  "courrier": "courriers/41-camille-mathieu-ajout-fille.txt",
+  "fiche": {
+    "nom": "Camille Mathieu",
+    "numero": "22851",
+    "demande": "Ajouter sa fille Jeanne à son contrat, et connaître le coût de cet ajout.",
+    "categorie": "bénéficiaire",
+    "montants": [
+      {
+        "objet": "cotisation mensuelle actuelle",
+        "euros": 61.2
+      }
+    ],
+    "dates": [],
+    "pieces": [
+      "certificat de scolarité"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-08"
+    ]
+  },
+  "difficultes": [
+    "numéro sans espace",
+    "montant qui n’est pas un soin",
+    "âge sans date"
+  ],
+  "regles": [
+    "R4"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "courrier": "courriers/39-antoine-david-naissance-jumelles.txt",
+  "fiche": {
+    "nom": "Antoine David",
+    "numero": "82645",
+    "demande": "Ajouter ses jumelles, Lina et Rose, comme bénéficiaires.",
+    "categorie": "bénéficiaire",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "naissance de Lina et Rose",
+        "date": "2026-11-21"
+      }
+    ],
+    "pieces": [
+      "copie du livret de famille"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-03"
+    ]
+  },
+  "difficultes": [
+    "deux bénéficiaires, une date"
+  ],
+  "regles": []
+}

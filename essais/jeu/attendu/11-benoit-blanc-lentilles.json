@@ -1,0 +1,41 @@
+{
+  "courrier": "courriers/11-benoit-blanc-lentilles.txt",
+  "fiche": {
+    "nom": "Benoît Blanc",
+    "numero": "46868",
+    "demande": "Remboursement de lentilles achetées le 2 décembre.",
+    "categorie": "remboursement",
+    "montants": [
+      {
+        "objet": "lentilles",
+        "euros": 180
+      }
+    ],
+    "dates": [
+      {
+        "objet": "achat des lentilles",
+        "date": "2026-12-02"
+      }
+    ],
+    "pieces": [
+      "facture"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-06"
+    ]
+  },
+  "difficultes": [
+    "ton familier",
+    "signature du prénom seul",
+    "date sans année",
+    "montant sans centimes",
+    "date du courrier en bas"
+  ],
+  "regles": [
+    "R1",
+    "R5"
+  ]
+}

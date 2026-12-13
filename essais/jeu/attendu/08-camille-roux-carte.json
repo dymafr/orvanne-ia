@@ -1,0 +1,23 @@
+{
+  "courrier": "courriers/08-camille-roux-carte.txt",
+  "fiche": {
+    "nom": "Camille Roux",
+    "numero": "11550",
+    "demande": "Recevoir une nouvelle carte de tiers payant après la perte de la sienne.",
+    "categorie": "autre",
+    "montants": [],
+    "dates": [],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-05"
+    ]
+  },
+  "difficultes": [
+    "numéro avec espace",
+    "autre"
+  ],
+  "regles": []
+}

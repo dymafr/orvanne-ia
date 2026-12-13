@@ -1,0 +1,46 @@
+{
+  "courrier": "courriers/23-pierre-chevalier-deux-devis-lunettes.txt",
+  "fiche": {
+    "nom": "Pierre Chevalier",
+    "numero": "78182",
+    "demande": "Comparer la prise en charge de deux devis de lunettes.",
+    "categorie": "devis",
+    "montants": [
+      {
+        "objet": "premier devis",
+        "euros": 380
+      },
+      {
+        "objet": "second devis",
+        "euros": 455
+      }
+    ],
+    "dates": [
+      {
+        "objet": "premier devis",
+        "date": "2026-12-01"
+      },
+      {
+        "objet": "second devis",
+        "date": "2026-12-03"
+      }
+    ],
+    "pieces": [
+      "premier devis",
+      "second devis"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-04"
+    ]
+  },
+  "difficultes": [
+    "plusieurs montants",
+    "deux pièces en un mot"
+  ],
+  "regles": [
+    "R6"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "courrier": "courriers/42-alexandre-francois-ajout-fils.txt",
+  "fiche": {
+    "nom": "Alexandre François",
+    "numero": "96718",
+    "demande": "Rattacher son fils Tom à son contrat au 1er janvier 2027.",
+    "categorie": "bénéficiaire",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "naissance de Tom",
+        "date": "2010-09-02"
+      },
+      {
+        "objet": "rattachement",
+        "date": "2027-01-01"
+      }
+    ],
+    "pieces": [
+      "copie du livret de famille"
+    ],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-04"
+    ]
+  },
+  "difficultes": [
+    "deux numéros d’adhérent",
+    "numéro sans espace",
+    "date de naissance d’un bénéficiaire"
+  ],
+  "regles": [
+    "R2"
+  ]
+}

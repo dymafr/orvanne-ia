@@ -1,0 +1,25 @@
+{
+  "courrier": "courriers/36-yasmine-robert-adresse-fin-du-mois.txt",
+  "fiche": {
+    "nom": "Yasmine Robert",
+    "numero": "77761",
+    "demande": "Changement d’adresse à la fin du mois.",
+    "categorie": "adresse",
+    "montants": [],
+    "dates": [],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-03"
+    ]
+  },
+  "difficultes": [
+    "date imprécise (fin du mois)",
+    "code postal de cinq chiffres"
+  ],
+  "regles": [
+    "R5 ter"
+  ]
+}

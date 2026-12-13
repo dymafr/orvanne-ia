@@ -1,0 +1,32 @@
+{
+  "courrier": "courriers/48-nicolas-martin-attestation.txt",
+  "fiche": {
+    "nom": "Nicolas Martin",
+    "numero": "85757",
+    "demande": "Recevoir une attestation de mutuelle avant le 15 décembre.",
+    "categorie": "autre",
+    "montants": [],
+    "dates": [
+      {
+        "objet": "date limite",
+        "date": "2026-12-15"
+      }
+    ],
+    "pieces": [],
+    "confiance": "haute"
+  },
+  "facultatives": {
+    "dates": [
+      "2026-12-01"
+    ]
+  },
+  "difficultes": [
+    "autre",
+    "numéro sans espace",
+    "date sans année"
+  ],
+  "regles": [
+    "R3",
+    "R5"
+  ]
+}
