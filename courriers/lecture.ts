@@ -1,0 +1,93 @@
+// La lecture d’un courrier : demander la fiche au modèle, la valider, la reprendre une fois.
+// Sortie de lire.ts pour que le script de comparaison des modèles s’en serve aussi.
+import type OpenAI from "openai";
+import * as z from "zod";
+
+import { client, modele } from "./client.ts";
+import { CONSIGNE } from "./consigne.ts";
+import { FORMAT_FICHE, Fiche, FicheInvalide } from "./fiche.ts";
+import { REGLAGES } from "./reglages.ts";
+
+type Message = OpenAI.ChatCompletionMessageParam;
+
+const ESSAIS = 2; // la première réponse, puis une reprise
+
+/** Ce que coûte une requête, mesuré côté programme (en millisecondes). */
+export type Mesure = {
+  premierJeton: number | null; // jusqu’au premier morceau de texte : la lecture du courrier
+  duree: number; // de l’envoi à la fin de la réponse
+  jetons: number | null; // jetons écrits, d’après le serveur
+  fin: string | null; // finish_reason : stop, ou length si la limite a coupé
+};
+
+/** afficher : où écrire la fiche au fil de l’écriture ; sans lui, rien ne s’affiche. */
+export type Options = { signal?: AbortSignal; afficher?: (bout: string) => void };
+
+async function demander(messages: Message[], { signal, afficher }: Options): Promise<{ texte: string; mesure: Mesure }> {
+  const debut = performance.now();
+  const flux = await client.chat.completions.create(
+    {
+      model: modele,
+      reasoning_effort: "none",
+      ...REGLAGES,
+      messages,
+      response_format: FORMAT_FICHE, // le serveur n’écrit que du JSON qui suit le schéma de la fiche
+      stream: true,
+      stream_options: { include_usage: true }, // le dernier morceau donne le nombre de jetons
+    },
+    { signal },
+  );
+  let texte = "";
+  let fin: string | null = null;
+  let premierJeton: number | null = null;
+  let jetons: number | null = null;
+  for await (const morceau of flux) {
+    const bout = morceau.choices[0]?.delta?.content ?? "";
+    if (bout && premierJeton === null) premierJeton = performance.now() - debut;
+    afficher?.(bout);
+    texte += bout;
+    fin = morceau.choices[0]?.finish_reason ?? fin;
+    jetons = morceau.usage?.completion_tokens ?? jetons;
+  }
+  afficher?.("\n");
+  // Annulé en cours de route, le SDK arrête la boucle sans erreur : on la lève ici.
+  signal?.throwIfAborted();
+  // length : la limite de jetons a coupé la réponse en cours de phrase.
+  if (fin === "length" && afficher) console.warn(`(réponse coupée à ${REGLAGES.max_tokens} jetons)`);
+  return { texte, mesure: { premierJeton, duree: performance.now() - debut, jetons, fin } };
+}
+
+/** Lit la réponse et la vérifie : JSON complet, puis chaque champ selon le schéma de la fiche. */
+function valider(texte: string): { fiche?: Fiche; erreurs: string } {
+  let donnees: unknown;
+  try {
+    donnees = JSON.parse(texte);
+  } catch {
+    return { erreurs: "La réponse n’est pas un JSON complet." };
+  }
+  const resultat = Fiche.safeParse(donnees);
+  return resultat.success ? { fiche: resultat.data, erreurs: "" } : { erreurs: z.prettifyError(resultat.error) };
+}
+
+/** La fiche d’un courrier, et la mesure de chaque requête (deux s’il a fallu reprendre). */
+export async function lireFiche(courrier: string, options: Options = {}): Promise<{ fiche: Fiche; mesures: Mesure[] }> {
+  const messages: Message[] = [
+    { role: "system", content: CONSIGNE },
+    { role: "user", content: courrier },
+  ];
+  const mesures: Mesure[] = [];
+  for (let essai = 1; ; essai++) {
+    const { texte, mesure } = await demander(messages, options);
+    mesures.push(mesure);
+    const { fiche, erreurs } = valider(texte);
+    if (fiche) return { fiche, mesures };
+    // Coupée par la limite, la fiche le serait encore : on ne la redemande pas.
+    if (mesure.fin === "length" || essai === ESSAIS) throw new FicheInvalide(erreurs, essai);
+    if (options.afficher) console.error(`(fiche à reprendre :\n${erreurs})`);
+    // On rend au modèle sa réponse et les erreurs de Zod : il corrige dans la même conversation.
+    messages.push(
+      { role: "assistant", content: texte },
+      { role: "user", content: `Ta fiche ne respecte pas le format attendu :\n${erreurs}\nRenvoie la fiche corrigée.` },
+    );
+  }
+}

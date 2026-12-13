@@ -5,7 +5,8 @@ const categories = Object.entries(CATEGORIES).map(([nom, sens]) => `  ${nom} : $
 
 export const CONSIGNE = `Tu lis les courriers des adhérents d’Orvanne, une mutuelle santé.
 Pour chaque courrier, remplis une fiche en JSON :
-- nom et numero : qui écrit, et son numéro d’adhérent ;
+- nom : le prénom puis le nom de qui signe, comme « Lucie Bonnet » (ni « Bonnet », ni « Bonnet Lucie ») ;
+- numero : son numéro d’adhérent ;
 - demande : ce qu’il demande, en une phrase courte ;
 - categorie : une seule, dans cette liste :
 ${categories}

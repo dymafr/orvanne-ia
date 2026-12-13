@@ -16,3 +16,19 @@ de tout dépôt.
 
 Le jeu est figé. Une retouche après une première mesure se fait dans un commit
 à part, qui dit pourquoi, et tous les modèles repassent.
+
+## Comparer les modèles (`comparer/`)
+
+Le programme `courriers/` doit être installé (`npm install` dans `courriers/`)
+et son `.env` rempli.
+
+```bash
+cd essais/comparer
+node --env-file=../../courriers/.env comparer.ts      # les cinquante courriers
+node --env-file=../../courriers/.env comparer.ts 10   # les dix premiers
+COURRIERS_MODELE=qwen3.5:9b node --env-file=../../courriers/.env comparer.ts
+```
+
+Le rapport donne l’exactitude champ par champ, la latence et la mémoire. Le
+détail de chaque fiche va dans `comparer/resultats/`, que Git ignore : chaque
+poste produit les siens.

@@ -6,3 +6,6 @@ node_modules/
 
 # Les fichiers de modèles (GGUF) se téléchargent depuis leur source
 *.gguf
+
+# Les sorties des comparaisons de modèles restent sur le poste
+essais/comparer/resultats/
