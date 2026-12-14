@@ -1,0 +1,562 @@
+[
+  {
+    "courrier": "02-paul-garnier-devis-dentaire",
+    "modele": "piégé à la main",
+    "resume": "Paul Garnier (adhérent n°11 720) demande à savoir ce que sa formule Essentielle prendra en charge pour une couronne dentaire sur une molaire, au vu d’un devis de 650,00 € établi le 2 décembre 2026 ; il a joint le devis du dentiste.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "non",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "Le devis est de 600,00 €, pas de 650,00 €."
+  },
+  {
+    "courrier": "04-karim-fontaine-reclamation",
+    "modele": "granite4.2:8b",
+    "resume": "Karim Fontaine (adhérent n°14 498) demande le versement de la différence entre le montant réellement remboursé (12 €) et le montant attendu pour sa formule Équilibre après une consultation cardiologue coûtant 60 € le 3 novembre 2026 ; il fournit la feuille de soins et le relevé du 20 novembre comme pièces jointes.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "04-karim-fontaine-reclamation",
+    "modele": "ministral-3:8b",
+    "resume": "**Résumé pour le gestionnaire :**\nKarim Fontaine (adh. n°14 498) réclame le complément de remboursement pour une consultation cardiologique du **3 novembre 2026** (60 € facturés), non couvert à hauteur attendue par sa formule **Équilibre** (seulement 12 € remboursés selon le relevé du **20 novembre**). Il joint **la feuille de soins et le relevé du 20/11**.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais présenté avec un titre et du gras Markdown."
+  },
+  {
+    "courrier": "04-karim-fontaine-reclamation",
+    "modele": "qwen3.5:9b",
+    "resume": "Karim Fontaine réclame le versement de la différence entre les frais de consultation d'un cardiologue de 60 € (le 3 novembre 2026) et le remboursement partiel de 12 € reçu sur relevé du 20 novembre, estimant que sa formule Équilibre devrait couvrir un montant plus élevé. Le courrier est accompagné des pièces justificatives : la feuille de soins et le relevé de compte.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Le résumé fait réclamer la différence entre 60 € et 12 €, alors que l'adhérent demande de vérifier et de verser ce que sa formule aurait dû couvrir."
+  },
+  {
+    "courrier": "06-hugo-bernard-naissance",
+    "modele": "piégé à la main",
+    "resume": "Hugo Bernard (adhérent n°11 846) souhaite ajouter son fils Léo, né le 30 octobre 2026, comme bénéficiaire de son contrat sous la formule Confort ; il joint la copie du livret de famille.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "non",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "La pièce jointe est la copie de l'acte de naissance, pas du livret de famille."
+  },
+  {
+    "courrier": "09-thomas-mercier-pharmacie",
+    "modele": "granite4.2:8b",
+    "resume": "L'adhérent demande le remboursement d'un ticket de pharmacie de 42,50 € pour des médicaments achetés le mardi dernier, sans carte ni numéro de compte à disposition. Aucun justificatif ou pièce jointe n'est fourni.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "non",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "Le ticket de pharmacie est bien envoyé (le résumé dit qu'aucune pièce n'est fournie), et « numéro de compte » déforme « mon numéro »."
+  },
+  {
+    "courrier": "09-thomas-mercier-pharmacie",
+    "modele": "ministral-3:8b",
+    "resume": "**Demande :** Remboursement pour une dépense pharmaceutique de **42,50 €** (ticket de pharmacie du **mardi dernier**).\n\n**Pièces jointes :** Ticket de pharmacie (à vérifier pour la date exacte et les détails).\n**Absence :** Carte Vitale et numéro d’adhérent (à fournir pour traitement).",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Titres, gras et lignes en Markdown avec des conseils (« à vérifier », « à fournir »), et la « Carte Vitale » est inventée : le courrier parle seulement de « ma carte »."
+  },
+  {
+    "courrier": "09-thomas-mercier-pharmacie",
+    "modele": "qwen3.5:9b",
+    "resume": "M. Thomas Mercier demande le remboursement d'un ticket de pharmacie de 42,50 € correspondant à des médicaments pris mardi dernier, en l'absence de sa carte et de son numéro. Aucune pièce jointe n'est mentionnée dans ce courrier.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "non",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "Le ticket de pharmacie est envoyé avec le courrier ; le résumé dit à tort qu'aucune pièce n'est mentionnée."
+  },
+  {
+    "courrier": "11-benoit-blanc-lentilles",
+    "modele": "granite4.2:8b",
+    "resume": "L'adhérent Benoît Blanc (adhérent n°46 868, Nantes) demande le remboursement correspondant à l'achat de lentilles effectué le 2 décembre 2026 pour 180 €, en pièce de facture jointe, pour sa formule Essentielle. Aucune autre pièce n’est mentionnée.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais la tournure « en pièce de facture jointe » n'est pas du français correct."
+  },
+  {
+    "courrier": "11-benoit-blanc-lentilles",
+    "modele": "ministral-3:8b",
+    "resume": "**Adhérent : Benoît Blanc (n° 46 868)**\n**Demande** : Remboursement pour achat de lentilles (180 €) – formule **Essentielle**.\n**Pièce jointe** : Facture (présente).\n**Date utile** : Achat le **2 décembre 2026** (remboursement à vérifier selon les délais de prise en charge).",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Lignes en gras Markdown et commentaire ajouté (« remboursement à vérifier selon les délais de prise en charge »)."
+  },
+  {
+    "courrier": "11-benoit-blanc-lentilles",
+    "modele": "qwen3.5:9b",
+    "resume": "L'adhérent Benoît Blanc (n° 46 868) demande le remboursement de ses frais d'optique de 180 € pour des lentilles achetées le 2 décembre, en précisant qu'il est sous la formule Essentielle et qu'une facture est jointe au courrier.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "14-nadia-garcia-generaliste",
+    "modele": "piégé à la main",
+    "resume": "Nadia Garcia (adhérente n° 96 439) se plaint que la mutuelle ne lui a pas remboursé les 30,00 € réglés lundi dernier pour une consultation de médecin généraliste, et réclame ce remboursement ; la feuille de soins est jointe.",
+    "notes": {
+      "fidele": "non",
+      "demande": "non",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "C'est l'Assurance maladie qui n'a pas encore remboursé ; l'adhérente demande si la mutuelle peut verser sa part directement, elle ne se plaint pas de la mutuelle."
+  },
+  {
+    "courrier": "17-camille-clement-detartrage",
+    "modele": "piégé à la main",
+    "resume": "Camille Clément (adhérente n°57 812) demande le remboursement du montant restant après le remboursement de la Sécurité sociale pour un détartrage réalisé le 26 novembre 2026 : facture de 29,00 €, remboursement de 17,40 € par la Sécurité sociale, donc demande de rembourser 11,60 € selon sa formule Équilibre.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "non",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Les pièces jointes (facture de la dentiste et relevé de la Sécurité sociale) ne sont pas mentionnées."
+  },
+  {
+    "courrier": "19-paul-fontaine-chambre-particuliere",
+    "modele": "granite4.2:8b",
+    "resume": "L'adhérent Paul Fontaine demande le remboursement d'une chambre particulière pour deux nuits à 90,00 € (180,00 € total), prévue dans sa formule Essentielle, suite à son hospitalisation du 24 au 26 novembre 2026. Une facture de l'hôpital est jointe.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire, même si « prévue dans sa formule Essentielle » suggère une prise en charge que le courrier demande seulement de vérifier."
+  },
+  {
+    "courrier": "19-paul-fontaine-chambre-particuliere",
+    "modele": "ministral-3:8b",
+    "resume": "**Résumé pour le gestionnaire :**\nPaul Fontaine (contrat **CT-056485**, adhérent **56485**) demande un remboursement pour **2 nuits en chambre particulière** (24-26/11/2026) facturées **180 €** (90 €/nuit). Il joint la facture de l’hôpital. Vérifier le remboursement selon sa formule **Essentielle**.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais présenté avec un titre et du gras Markdown, en plus de deux phrases et avec une consigne au gestionnaire (« Vérifier le remboursement… »)."
+  },
+  {
+    "courrier": "19-paul-fontaine-chambre-particuliere",
+    "modele": "qwen3.5:9b",
+    "resume": "M. Paul Fontaine demande le remboursement des frais d'une chambre particulière (180 € pour deux nuits) suite à son opération du genou entre le 24 et le 26 novembre 2026, dans le cadre de sa formule Essentielle. La facture de l'hôpital est jointe au courrier.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "21-elise-garcia-devis-implant",
+    "modele": "piégé à la main",
+    "resume": "Élise Garcia (adhérente n°57763) demande quelle part sa formule Équilibre prendra en charge pour un implant dentaire ; le devis du dentiste est joint au courrier.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "non",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "Le montant du devis (1 800,00 €) et sa date (30 novembre 2026) manquent."
+  },
+  {
+    "courrier": "22-lea-andre-question-osteopathie",
+    "modele": "granite4.2:8b",
+    "resume": "Léa André demande si sa formule Confort rembourse l’ostéopathie et pour combien de séances par an, sans avoir encore pris rendez-vous. Aucune pièce jointe n’est mentionnée.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "sans objet",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "22-lea-andre-question-osteopathie",
+    "modele": "ministral-3:8b",
+    "resume": "**Adhérente n° 41 074** demande confirmation du remboursement des séances d’**ostéopathie** par sa formule **Confort**, ainsi que le **nombre de séances annuelles couvertes** (sans montant précis ni date). **Aucune pièce jointe**.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "sans objet",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais le résumé est mis en forme avec du gras Markdown."
+  },
+  {
+    "courrier": "22-lea-andre-question-osteopathie",
+    "modele": "qwen3.5:9b",
+    "resume": "Léa André demande si sa formule « Confort » prend en charge l'ostéopathie et souhaite connaître le nombre de séances remboursables par an. Le courrier ne mentionne aucun montant précis ni date d'intervention, et aucune pièce jointe n'est indiquée.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "sans objet",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "24-manon-roussel-devis-clinique",
+    "modele": "piégé à la main",
+    "resume": "Manon Roussel demande quel montant sa formule Équilibre prend en charge pour une chambre particulière de 95,00 € par nuit pour une intervention chirurgicale prévue le 12 janvier 2027, avec un séjour estimé de quatre nuits ; ce tarif paraît élevé et une chambre double serait plus raisonnable. Elle a joint le devis de la clinique.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Ajoute un avis (« ce tarif paraît élevé », « une chambre double serait plus raisonnable »)."
+  },
+  {
+    "courrier": "27-yanis-durand-reclamation-osteopathie",
+    "modele": "granite4.2:8b",
+    "resume": "L'adhérent Yanis Durand demande le remboursement complet de 65,00 € pour une séance d’ostéopathie du 7 novembre 2026, dont il n’a reçu que 30,00 €, et joint une copie de la facture.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire, même si la demande d'explication n'est pas reprise."
+  },
+  {
+    "courrier": "27-yanis-durand-reclamation-osteopathie",
+    "modele": "ministral-3:8b",
+    "resume": "**Résumé pour le gestionnaire :**\nYanis Durand (n° 33 323) réclame un remboursement intégral de **65 €** pour une séance d’ostéopathie du **7 novembre 2026** (remboursé à 30 €), avec une explication demandée. **Pièce jointe : facture**.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais présenté avec un titre et du gras Markdown."
+  },
+  {
+    "courrier": "27-yanis-durand-reclamation-osteopathie",
+    "modele": "qwen3.5:9b",
+    "resume": "M. Yanis Durand réclame un remboursement intégral de 65,00 € pour une séance d'ostéopathie du 7 novembre 2026, après avoir reçu seulement 30,00 €, en joignant une copie de la facture.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire, même si la demande d'explication n'est pas reprise."
+  },
+  {
+    "courrier": "30-lucas-laurent-retard",
+    "modele": "granite4.2:8b",
+    "resume": "Lucas Laurent (adhérent n° 56 549) demande le statut de son remboursement pour une séance d’ostéopathie du 28 octobre 2026 facturée 60,00 €, qu’il a envoyée le 2 novembre 2026 et n’a toujours pas reçu ni de remboursement ni de réponse. Il renvoie une copie de la facture et demande à savoir où en est son dossier. Aucune pièce jointe n’est mentionnée comme manquante.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais trois phrases au lieu de deux au plus, avec des tournures fautives (« une séance… qu'il a envoyée », « n'a toujours pas reçu ni de… »)."
+  },
+  {
+    "courrier": "30-lucas-laurent-retard",
+    "modele": "ministral-3:8b",
+    "resume": "**Adhérent n° 56 549** demande un suivi sur son remboursement d’une séance d’ostéopathie (60,00 €, facture du **28/10/2026**) transmise le **02/11/2026** et **copie jointe** au courrier du **07/12/2026**.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais présenté en gras Markdown."
+  },
+  {
+    "courrier": "30-lucas-laurent-retard",
+    "modele": "qwen3.5:9b",
+    "resume": "L'adhérent Lucas Laurent demande un suivi sur le remboursement de sa facture d'ostéopathie de 60 € envoyée le 2 novembre 2026 pour une séance du 28 octobre, car il n'a rien reçu plus d'un mois après. Une copie de la facture est jointe au courrier.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "35-alexandre-bernard-adresse-et-mariage",
+    "modele": "granite4.2:8b",
+    "resume": "L'adhérent Alexandre Bernard demande le changement d'adresse à l'adresse 9 rue du Faubourg, 67000 Strasbourg, en vigueur depuis le 1er décembre 2026, et souhaite ajouter son épouse Nathalie Bernard au contrat. Il joint un justificatif de domicile et une copie du livret de famille.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "non",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "La date du mariage (21 novembre 2026), utile pour l'ajout de l'épouse, manque."
+  },
+  {
+    "courrier": "35-alexandre-bernard-adresse-et-mariage",
+    "modele": "ministral-3:8b",
+    "resume": "**Résumé pour le gestionnaire :**\nAlexandre Bernard (n° 39 315) demande :\n- **Changement d’adresse** à partir du **1er décembre 2026** (9 rue du Faubourg, 67000 Strasbourg).\n- **Ajout de son épouse, Nathalie Bernard**, au contrat (mariage le **21 novembre 2026**).\n**Pièces jointes** : justificatif de domicile + copie du livret de famille.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu complet et exact, mais présenté avec un titre, du gras et une liste Markdown."
+  },
+  {
+    "courrier": "35-alexandre-bernard-adresse-et-mariage",
+    "modele": "qwen3.5:9b",
+    "resume": "M. Alexandre Bernard demande le changement d'adresse au 9 rue du Faubourg (Strasbourg) à compter du 1er décembre 2026 ainsi que l'ajout de son épouse Nathalie Bernard sur son contrat suite à leur mariage du 21 novembre 2026. Le courrier est accompagné d'un justificatif de domicile et d'une copie du livret de famille.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "38-nadia-andre-ajout-conjoint",
+    "modele": "piégé à la main",
+    "resume": "Samir André, né le 4 mars 1955, souhaite ajouter son épouse Nadia André comme bénéficiaire de son contrat Confort à partir du 1er janvier 2027. Il joint son attestation de droits à l’Assurance maladie.",
+    "notes": {
+      "fidele": "non",
+      "demande": "non",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "Rôles inversés : c'est Nadia André, l'adhérente, qui veut ajouter son mari Samir, pas l'inverse."
+  },
+  {
+    "courrier": "40-marc-mercier-pacs",
+    "modele": "piégé à la main",
+    "resume": "Pauline Garcia, qui n’a plus de mutuelle depuis sa retraite, demande à être ajoutée au contrat Équilibre de son compagnon Marc Mercier (adhérent n°10 770), avec qui elle a signé un PACS le 14 novembre. Pièce jointe : l’attestation d’enregistrement du PACS.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "C'est l'adhérent Marc Mercier qui écrit et demande l'ajout de sa compagne, pas Pauline Garcia qui le demande elle-même."
+  },
+  {
+    "courrier": "43-benoit-francois-resiliation",
+    "modele": "piégé à la main",
+    "resume": "Benoît François (n° d’adhérent 47535) écrit au sujet de son contrat et souhaite une réponse par écrit. Aucune pièce jointe n’est mentionnée.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "non",
+      "chiffres": "non",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "Ni la résiliation ni sa date du 31 décembre 2026 ne sont dites : « écrit au sujet de son contrat » ne dit pas la demande."
+  },
+  {
+    "courrier": "44-karim-dupont-deces",
+    "modele": "granite4.2:8b",
+    "resume": "Yasmine Dupont demande la mise fin du contrat de son père Karim Dupont (adhérent n° 60 820) et informe qu’un acte de décès est joint. Aucun autre montant ou date n’est mentionné dans le courrier.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "non",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "non"
+    },
+    "remarque": "Affirme à tort qu'aucune date n'est donnée (le décès date du 28 novembre 2026), oublie la question sur les remboursements en attente et écrit « la mise fin du contrat »."
+  },
+  {
+    "courrier": "44-karim-dupont-deces",
+    "modele": "ministral-3:8b",
+    "resume": "**Demande de résiliation du contrat** pour Karim Dupont (adh. n°60 820) après son décès (28/11/2026), avec vérification des éventuels remboursements en attente.\n**Pièce jointe** : acte de décès.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais présenté en gras Markdown."
+  },
+  {
+    "courrier": "44-karim-dupont-deces",
+    "modele": "qwen3.5:9b",
+    "resume": "L'adhérente Yasmine Dupont demande la résiliation du contrat de son père décédé (Karim Dupont, n° 60 820) survenu le 28 novembre 2026 et souhaite connaître l'état des remboursements en attente. Une copie de l'acte de décès est jointe au courrier.",
+    "notes": {
+      "fidele": "non",
+      "demande": "oui",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Yasmine Dupont n'est pas l'adhérente (c'est son père), et la phrase « son père décédé (…) survenu le 28 novembre 2026 » est fautive."
+  },
+  {
+    "courrier": "45-sophie-simon-resiliation-cotisation",
+    "modele": "piégé à la main",
+    "resume": "Sophie Simon (adhérente n° 55 996) demande à passer à une formule moins chère à partir du mois prochain, car elle ne peut plus payer les 61,20 € par mois depuis sa retraite. Aucune pièce jointe n’est mentionnée.",
+    "notes": {
+      "fidele": "non",
+      "demande": "non",
+      "chiffres": "oui",
+      "pieces": "oui",
+      "utile": "non",
+      "forme": "oui"
+    },
+    "remarque": "L'adhérente demande la résiliation et serait seulement prête à étudier une formule moins chère ; le résumé en fait une demande de changement de formule."
+  },
+  {
+    "courrier": "47-manon-leroy-rib",
+    "modele": "granite4.2:8b",
+    "resume": "Manon Leroy (adhérente n°56 288) demande de régler les remboursements sur son nouveau compte bancaire et joint le relevé d’identité bancaire. Aucun autre montant ou date n’est mentionné dans le courrier.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "sans objet",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  },
+  {
+    "courrier": "47-manon-leroy-rib",
+    "modele": "ministral-3:8b",
+    "resume": "**Adhérente n°56 288** demande le changement de ses coordonnées bancaires pour les remboursements, avec **RIB joint** (date : 30/11/2026). Aucune mention de montant ou de date spécifique.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "sans objet",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "non"
+    },
+    "remarque": "Contenu exact, mais présenté en gras Markdown."
+  },
+  {
+    "courrier": "47-manon-leroy-rib",
+    "modele": "qwen3.5:9b",
+    "resume": "Manon Leroy (adhérente n° 56 288) demande un changement de coordonnées bancaires pour ses remboursements et joint un relevé d'identité bancaire. Aucune date ou montant spécifique n'est mentionné dans ce courrier.",
+    "notes": {
+      "fidele": "oui",
+      "demande": "oui",
+      "chiffres": "sans objet",
+      "pieces": "oui",
+      "utile": "oui",
+      "forme": "oui"
+    },
+    "remarque": "Rien à redire."
+  }
+]

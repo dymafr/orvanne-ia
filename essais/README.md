@@ -32,3 +32,23 @@ COURRIERS_MODELE=qwen3.5:9b node --env-file=../../courriers/.env comparer.ts
 Le rapport donne l’exactitude champ par champ, la latence et la mémoire. Le
 détail de chaque fiche va dans `comparer/resultats/`, que Git ignore : chaque
 poste produit les siens.
+
+## Noter les résumés (`comparer/`)
+
+Le résumé d’un courrier pour le gestionnaire est une réponse ouverte : il se
+note avec une grille (`comparer/grille.ts`), par un modèle juge, dont on mesure
+l’accord avec des notes humaines (`jeu/resumes-notes.json` : quarante résumés
+notés à la main, dont dix piégés, écrits à la main avec un seul défaut).
+
+`grille.ts` importe Zod : installez une fois les dépendances du dossier.
+
+```bash
+cd essais/comparer
+npm install
+node --env-file=../../courriers/.env resumer.ts                                  # résume les courriers
+JUGE_MODELE=gemma4:12b-it-qat node --env-file=../../courriers/.env juger.ts      # juge les résumés notés, puis l’accord
+node relire-accord.ts resultats/jugements-….json                                 # l’accord d’un passage gardé
+node relire-accord.ts resultats/jugements-….json fidele                          # ses désaccords sur un critère
+```
+
+Le juge trie les résumés pour un relecteur ; il ne décide jamais seul.
