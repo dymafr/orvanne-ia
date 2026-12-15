@@ -18,6 +18,9 @@ node --env-file=.env lire.ts exemples/julie-petit-hospitalisation.pdf --texte
 node --env-file=.env lire.ts exemples/hugo-bernard-naissance.jpg
 node --env-file=.env lire.ts exemples/julie-petit-hospitalisation-scan.pdf
 node --env-file=.env lire.ts exemples/anne-laurent-lunettes-scan.pdf --image
+node --env-file=.env lire-justificatif.ts exemples/paul-garnier-devis-couronne.pdf
+node --env-file=.env lire-justificatif.ts exemples/thomas-mercier-facture-pharmacie.pdf
+node --env-file=.env lire-justificatif.ts exemples/elise-garcia-facture-implant-scan.pdf
 ```
 
 Un courrier se lit en texte (`.txt`), en PDF (`.pdf`) ou en photo (`.png`, `.jpg`, `.webp`) ; une photo
@@ -27,6 +30,10 @@ sans appeler le modèle. Un PDF scanné est lu par reconnaissance de caractères
 processeur, données de langue installées avec les paquets) ; avec `--image`, un
 scan d’une page est lu par le modèle à vision. Un PDF protégé par un mot de passe
 ou de plus de 20 pages est refusé avec un message, avant tout appel au modèle.
+
+Un justificatif de soins (devis ou facture) se lit avec `lire-justificatif.ts` : un PDF natif par son
+texte, un scan d’une page en image. Le programme vérifie que les montants s’accordent (somme des lignes,
+parts et total) et, pour un PDF natif, qu’ils se lisent dans le document. Il ne calcule aucun remboursement.
 
 La fiche s’affiche en JSON, au fil de l’écriture, dans la forme que décrit son
 schéma. Une information que le courrier ne donne pas vaut `null`, ou une

@@ -4,12 +4,15 @@ import OpenAI from "openai";
 import { ModeleAbsent, client, modele } from "./client.ts";
 import { FormatInconnu, PAGES_MAX, PdfTropLong } from "./documents.ts";
 import { FicheInvalide } from "./fiche.ts";
+import { ScanTropLong } from "./justificatif.ts";
 import { TropDePages } from "./scan.ts";
 
 export function expliquer(erreur: unknown): string {
   // Le document, lu avant tout appel au modèle.
   if (erreur instanceof TropDePages)
     return `La voie image ne lit qu’une page, ce scan en a ${erreur.message} : lancez la lecture sans --image.`;
+  if (erreur instanceof ScanTropLong)
+    return `Justificatif scanné de ${erreur.message} pages : la voie image en lit une à la fois. Faites-le relire par un gestionnaire.`;
   if (erreur instanceof PdfTropLong) return `PDF de ${erreur.pages} pages : un courrier en compte ${PAGES_MAX} au plus.`;
   if (erreur instanceof FormatInconnu) return `Format non pris en charge (${erreur.message}) : le programme lit les fichiers .txt et .pdf, et les images .png, .jpg et .webp.`;
   // unpdf lève cette erreur quand le PDF demande un mot de passe.
