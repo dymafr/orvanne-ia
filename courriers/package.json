@@ -3,7 +3,11 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@tesseract.js-data/fra": "^1.0.0",
+    "@tesseract.js-data/osd": "^1.0.0",
     "openai": "^7.74.1",
+    "tesseract.js": "^7.0.0",
     "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   }

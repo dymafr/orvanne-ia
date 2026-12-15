@@ -1,22 +1,43 @@
-// Lit un courrier d’adhérent, en texte, en PDF ou en photo, en tire une fiche en JSON et le classe dans une catégorie.
+// Lit un courrier d’adhérent, en texte, en PDF (scan compris) ou en photo, en tire une fiche en JSON et le classe dans une catégorie.
 // Une fiche mal formée est redemandée une fois au modèle ; une fiche douteuse est signalée.
 // Avec --texte, le programme affiche le texte lu dans le fichier, sans appeler le modèle.
+// Avec --image, un scan d’une page est lu par le modèle à vision plutôt que par l’OCR.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { chauffer, modele } from "./client.ts";
 import { controler } from "./controle.ts";
-import { PdfSansTexte, lirePdf } from "./documents.ts";
+import { lirePdf } from "./documents.ts";
 import { expliquer } from "./erreurs.ts";
-import { partieImage } from "./image.ts";
+import { enPartie, partieImage } from "./image.ts";
 import { type Courrier, lireFiche } from "./lecture.ts";
+import { fermer, lireTexte } from "./ocr.ts";
+import { TropDePages, pageEnJpeg, pagesEnImages } from "./scan.ts";
 
 const annulation = new AbortController();
 process.once("SIGINT", () => annulation.abort());
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { texte: { type: "boolean" } } });
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { texte: { type: "boolean" }, image: { type: "boolean" } },
+});
 const fichier = positionals[0] ?? "exemples/anne-laurent-lunettes.txt";
+
+/** Un scan : chaque page rendue à 300 dpi, lue par l’OCR, puis les textes mis bout à bout. */
+async function lireScan(octets: Uint8Array): Promise<string> {
+  const textes: string[] = [];
+  try {
+    for (const [i, image] of (await pagesEnImages(octets, 300 / 72)).entries()) {
+      const { texte, confiance, angle } = await lireTexte(image);
+      console.error(`(page ${i + 1} : ${angle ? `redressée de ${angle}°, ` : ""}confiance ${Math.round(confiance)})`);
+      textes.push(texte);
+    }
+  } finally {
+    await fermer();
+  }
+  return textes.join("\n");
+}
 
 /** Ce que lit le modèle, et le texte où le contrôle cherche les numéros et montants (aucun pour une image). */
 async function lireCourrier(fichier: string): Promise<{ courrier: Courrier; temoin: string | null }> {
@@ -26,10 +47,18 @@ async function lireCourrier(fichier: string): Promise<{ courrier: Courrier; temo
     return { courrier: texte, temoin: texte };
   }
   if (extension === ".pdf") {
-    const { texte, pagesSansTexte } = await lirePdf(new Uint8Array(await fs.readFile(fichier)));
-    // Un scan n’a que des images : rien à envoyer au modèle, rien pour contrôler la fiche.
-    if (pagesSansTexte.length) throw new PdfSansTexte(pagesSansTexte);
-    return { courrier: texte, temoin: texte };
+    const octets = await fs.readFile(fichier); // PDF.js garde les octets qu’on lui passe : une copie par lecture
+    const { texte, pages, pagesSansTexte } = await lirePdf(new Uint8Array(octets));
+    if (!pagesSansTexte.length) return { courrier: texte, temoin: texte };
+    if (!values.image) {
+      console.error(`(scan de ${pages} page${pages > 1 ? "s" : ""} : reconnaissance de caractères)`);
+      const reconnu = await lireScan(new Uint8Array(octets));
+      return { courrier: reconnu, temoin: reconnu }; // le texte reconnu sert aussi de témoin au contrôle
+    }
+    // Une page par requête : plusieurs pages donneraient plusieurs fiches, qu’il faudrait réunir.
+    if (pages > 1) throw new TropDePages(String(pages));
+    console.error("(scan d’une page : lu en image par le modèle)");
+    return { courrier: enPartie(await pageEnJpeg(new Uint8Array(octets)), "image/jpeg"), temoin: null };
   }
   return { courrier: await partieImage(fichier), temoin: null }; // PNG, JPEG ou WebP ; le reste est refusé
 }

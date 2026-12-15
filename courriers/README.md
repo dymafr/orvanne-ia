@@ -16,13 +16,17 @@ node --env-file=.env lire.ts exemples/thomas-mercier-pharmacie.txt
 node --env-file=.env lire.ts exemples/julie-petit-hospitalisation.pdf
 node --env-file=.env lire.ts exemples/julie-petit-hospitalisation.pdf --texte
 node --env-file=.env lire.ts exemples/hugo-bernard-naissance.jpg
+node --env-file=.env lire.ts exemples/julie-petit-hospitalisation-scan.pdf
+node --env-file=.env lire.ts exemples/anne-laurent-lunettes-scan.pdf --image
 ```
 
 Un courrier se lit en texte (`.txt`), en PDF (`.pdf`) ou en photo (`.png`, `.jpg`, `.webp`) ; une photo
 est lue par le modèle à vision, et sa fiche part toujours en relecture. Le texte d’un PDF
 est extrait avec `unpdf`. Avec `--texte`, le programme affiche le texte lu,
-sans appeler le modèle. Un PDF scanné, protégé par un mot de passe ou de plus
-de 20 pages est refusé avec un message, avant tout appel au modèle.
+sans appeler le modèle. Un PDF scanné est lu par reconnaissance de caractères (`tesseract.js`, sur le
+processeur, données de langue installées avec les paquets) ; avec `--image`, un
+scan d’une page est lu par le modèle à vision. Un PDF protégé par un mot de passe
+ou de plus de 20 pages est refusé avec un message, avant tout appel au modèle.
 
 La fiche s’affiche en JSON, au fil de l’écriture, dans la forme que décrit son
 schéma. Une information que le courrier ne donne pas vaut `null`, ou une

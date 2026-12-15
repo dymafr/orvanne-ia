@@ -28,15 +28,6 @@ export async function lirePdf(octets: Uint8Array): Promise<Pdf> {
   }
 }
 
-/** Des pages sans texte : un scan, que ce programme ne sait pas lire. */
-export class PdfSansTexte extends Error {
-  pages: number[];
-  constructor(pages: number[]) {
-    super(`pages sans texte : ${pages.join(", ")}`);
-    this.pages = pages;
-  }
-}
-
 /** Plus de pages qu’un courrier n’en compte. */
 export class PdfTropLong extends Error {
   pages: number;
