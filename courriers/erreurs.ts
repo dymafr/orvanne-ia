@@ -10,7 +10,7 @@ export function expliquer(erreur: unknown): string {
   if (erreur instanceof PdfSansTexte)
     return `Aucun texte ${erreur.pages.length > 1 ? "aux pages" : "à la page"} ${erreur.pages.join(", ")} de ce PDF : c’est sans doute un scan. Ce programme ne lit que les PDF qui contiennent du texte.`;
   if (erreur instanceof PdfTropLong) return `PDF de ${erreur.pages} pages : un courrier en compte ${PAGES_MAX} au plus.`;
-  if (erreur instanceof FormatInconnu) return `Format non pris en charge (${erreur.message}) : le programme lit les fichiers .txt et .pdf.`;
+  if (erreur instanceof FormatInconnu) return `Format non pris en charge (${erreur.message}) : le programme lit les fichiers .txt et .pdf, et les images .png, .jpg et .webp.`;
   // unpdf lève cette erreur quand le PDF demande un mot de passe.
   if (erreur instanceof Error && erreur.name === "PasswordException")
     return "Ce PDF est protégé par un mot de passe : demandez une copie sans mot de passe.";

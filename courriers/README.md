@@ -15,9 +15,11 @@ node --env-file=.env lire.ts    # lit exemples/anne-laurent-lunettes.txt
 node --env-file=.env lire.ts exemples/thomas-mercier-pharmacie.txt
 node --env-file=.env lire.ts exemples/julie-petit-hospitalisation.pdf
 node --env-file=.env lire.ts exemples/julie-petit-hospitalisation.pdf --texte
+node --env-file=.env lire.ts exemples/hugo-bernard-naissance.jpg
 ```
 
-Un courrier se lit en texte (`.txt`) ou en PDF (`.pdf`). Le texte d’un PDF
+Un courrier se lit en texte (`.txt`), en PDF (`.pdf`) ou en photo (`.png`, `.jpg`, `.webp`) ; une photo
+est lue par le modèle à vision, et sa fiche part toujours en relecture. Le texte d’un PDF
 est extrait avec `unpdf`. Avec `--texte`, le programme affiche le texte lu,
 sans appeler le modèle. Un PDF scanné, protégé par un mot de passe ou de plus
 de 20 pages est refusé avec un message, avant tout appel au modèle.

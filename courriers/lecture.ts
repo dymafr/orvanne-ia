@@ -6,6 +6,7 @@ import * as z from "zod";
 import { client, modele } from "./client.ts";
 import { CONSIGNE } from "./consigne.ts";
 import { FORMAT_FICHE, Fiche, FicheInvalide } from "./fiche.ts";
+import type { PartieImage } from "./image.ts";
 import { REGLAGES } from "./reglages.ts";
 
 type Message = OpenAI.ChatCompletionMessageParam;
@@ -69,11 +70,20 @@ function valider(texte: string): { fiche?: Fiche; erreurs: string } {
   return resultat.success ? { fiche: resultat.data, erreurs: "" } : { erreurs: z.prettifyError(resultat.error) };
 }
 
+/** Ce que le modèle lit : le texte du courrier, ou son image. */
+export type Courrier = string | PartieImage;
+
+/** Le message de l’adhérent : son texte, ou une phrase courte puis l’image. */
+function messageDuCourrier(courrier: Courrier): Message {
+  if (typeof courrier === "string") return { role: "user", content: courrier };
+  return { role: "user", content: [{ type: "text", text: "Voici l’image du courrier." }, courrier] };
+}
+
 /** La fiche d’un courrier, et la mesure de chaque requête (deux s’il a fallu reprendre). */
-export async function lireFiche(courrier: string, options: Options = {}): Promise<{ fiche: Fiche; mesures: Mesure[] }> {
+export async function lireFiche(courrier: Courrier, options: Options = {}): Promise<{ fiche: Fiche; mesures: Mesure[] }> {
   const messages: Message[] = [
     { role: "system", content: CONSIGNE },
-    { role: "user", content: courrier },
+    messageDuCourrier(courrier),
   ];
   const mesures: Mesure[] = [];
   for (let essai = 1; ; essai++) {
