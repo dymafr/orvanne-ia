@@ -1,10 +1,19 @@
-// Traduit une erreur du SDK en message pour la personne qui lance le programme.
+// Traduit une erreur du document ou du SDK en message pour la personne qui lance le programme.
 import OpenAI from "openai";
 
 import { ModeleAbsent, client, modele } from "./client.ts";
+import { FormatInconnu, PAGES_MAX, PdfSansTexte, PdfTropLong } from "./documents.ts";
 import { FicheInvalide } from "./fiche.ts";
 
 export function expliquer(erreur: unknown): string {
+  // Le document, lu avant tout appel au modèle.
+  if (erreur instanceof PdfSansTexte)
+    return `Aucun texte ${erreur.pages.length > 1 ? "aux pages" : "à la page"} ${erreur.pages.join(", ")} de ce PDF : c’est sans doute un scan. Ce programme ne lit que les PDF qui contiennent du texte.`;
+  if (erreur instanceof PdfTropLong) return `PDF de ${erreur.pages} pages : un courrier en compte ${PAGES_MAX} au plus.`;
+  if (erreur instanceof FormatInconnu) return `Format non pris en charge (${erreur.message}) : le programme lit les fichiers .txt et .pdf.`;
+  // unpdf lève cette erreur quand le PDF demande un mot de passe.
+  if (erreur instanceof Error && erreur.name === "PasswordException")
+    return "Ce PDF est protégé par un mot de passe : demandez une copie sans mot de passe.";
   // La plus précise d’abord : un délai dépassé est aussi une erreur de connexion.
   if (erreur instanceof OpenAI.APIConnectionTimeoutError)
     return "Le serveur n’a pas répondu à temps. Le modèle est peut-être encore en chargement.";
