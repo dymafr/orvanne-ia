@@ -19,6 +19,7 @@ export type Mesure = {
   premierJeton: number | null; // jusqu’au premier morceau de texte : la lecture du courrier
   duree: number; // de l’envoi à la fin de la réponse
   jetons: number | null; // jetons écrits, d’après le serveur
+  entree: number | null; // jetons lus (consigne et document), d’après le serveur
   fin: string | null; // finish_reason : stop, ou length si la limite a coupé
 };
 
@@ -49,6 +50,7 @@ async function demander(messages: Message[], format: OpenAI.ResponseFormatJSONSc
   let fin: string | null = null;
   let premierJeton: number | null = null;
   let jetons: number | null = null;
+  let entree: number | null = null;
   for await (const morceau of flux) {
     const bout = morceau.choices[0]?.delta?.content ?? "";
     if (bout && premierJeton === null) premierJeton = performance.now() - debut;
@@ -56,13 +58,14 @@ async function demander(messages: Message[], format: OpenAI.ResponseFormatJSONSc
     texte += bout;
     fin = morceau.choices[0]?.finish_reason ?? fin;
     jetons = morceau.usage?.completion_tokens ?? jetons;
+    entree = morceau.usage?.prompt_tokens ?? entree;
   }
   afficher?.("\n");
   // Annulé en cours de route, le SDK arrête la boucle sans erreur : on la lève ici.
   signal?.throwIfAborted();
   // length : la limite de jetons a coupé la réponse en cours de phrase.
   if (fin === "length" && afficher) console.warn(`(réponse coupée à ${REGLAGES.max_tokens} jetons)`);
-  return { texte, mesure: { premierJeton, duree: performance.now() - debut, jetons, fin } };
+  return { texte, mesure: { premierJeton, duree: performance.now() - debut, jetons, entree, fin } };
 }
 
 /** Lit la réponse et la vérifie : JSON complet, puis chaque champ selon le schéma. */

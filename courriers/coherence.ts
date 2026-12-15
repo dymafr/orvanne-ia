@@ -1,5 +1,6 @@
 // Ce que Zod ne peut pas voir sur un justificatif : des montants bien formés, mais qui ne s’accordent pas
 // entre eux, ou qui ne se lisent pas dans le document.
+import type { Doute } from "./controle.ts";
 import type { Justificatif } from "./justificatif.ts";
 
 /** « 1250,00 » devient 125000 : on calcule en centimes entiers, jamais en euros à virgule. */
@@ -21,20 +22,20 @@ function lu(montant: string, texte: string): boolean {
 }
 
 /** Les doutes d’un justificatif. temoin : le texte du document, quand il en a un ; null pour une image. */
-export function verifier(justificatif: Justificatif, temoin: string | null): string[] {
+export function verifier(justificatif: Justificatif, temoin: string | null): Doute[] {
   const { lignes, total, partAssuranceMaladie: part, resteACharge: reste } = justificatif;
-  const doutes: string[] = [];
+  const doutes: Doute[] = [];
   const somme = lignes.reduce((s, ligne) => s + centimes(ligne.montant), 0);
-  if (somme !== centimes(total)) doutes.push(`La somme des lignes (${ecrire(somme)} €) ne fait pas le total (${total} €).`);
+  if (somme !== centimes(total)) doutes.push({ sur: "somme", message: `La somme des lignes (${ecrire(somme)} €) ne fait pas le total (${total} €).` });
   // Les deux parts ne se comparent au total que si le document imprime les deux.
   if (part !== null && reste !== null && centimes(part) + centimes(reste) !== centimes(total)) {
-    doutes.push(`La part de l’Assurance maladie et le reste à charge font ${ecrire(centimes(part) + centimes(reste))} €, pas ${total} €.`);
+    doutes.push({ sur: "parts", message: `La part de l’Assurance maladie et le reste à charge font ${ecrire(centimes(part) + centimes(reste))} €, pas ${total} €.` });
   }
   // Deux dates AAAA-MM-JJ se comparent comme deux chaînes. Aujourd’hui, en temps universel : à quelques heures près.
-  if (justificatif.date > new Date().toISOString().slice(0, 10)) doutes.push(`La date ${justificatif.date} est dans le futur.`);
+  if (justificatif.date > new Date().toISOString().slice(0, 10)) doutes.push({ sur: "date", message: `La date ${justificatif.date} est dans le futur.` });
   if (temoin !== null) {
     for (const montant of [...lignes.map((l) => l.montant), total, part, reste]) {
-      if (montant !== null && !lu(montant, temoin)) doutes.push(`Le montant ${montant} € n’apparaît pas dans le document.`);
+      if (montant !== null && !lu(montant, temoin)) doutes.push({ sur: "montant", message: `Le montant ${montant} € n’apparaît pas dans le document.` });
     }
   }
   return doutes;
