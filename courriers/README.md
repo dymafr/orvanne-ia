@@ -42,7 +42,7 @@ liste vide.
 ## Le traitement des courriers reçus
 
 Chaque courrier reçu est inscrit dans une base PostgreSQL, le service `courriers-base` du `compose.yaml`,
-avec son état (`recu`, `lu`, `a_relire`, `erreur`) et sa fiche. La table se crée par des migrations, des
+avec son état (`recu`, `en_file`, `lu`, `a_relire`, `erreur`) et sa fiche. La table se crée par des migrations, des
 fichiers SQL du dossier `migrations/`, appliqués dans l’ordre par node-pg-migrate.
 
 ```bash
@@ -50,8 +50,13 @@ docker compose up -d courriers-base          # à la racine du dépôt
 cd courriers
 npm run migrer                               # crée ou met à jour les tables
 node --env-file=.env inscrire.ts exemples/lot
-node --env-file=.env traiter.ts              # lit les courriers reçus, un par un
+node --env-file=.env mettre-en-file.ts       # une tâche par courrier reçu
+node --env-file=.env travailleur.ts          # traite les tâches une à une ; Ctrl+C l’arrête proprement
 ```
 
 Un fichier déjà inscrit (même empreinte) ne l’est pas deux fois. Une migration déjà appliquée ne se modifie
 jamais : un changement de la base s’écrit dans une nouvelle migration (`npx node-pg-migrate create <nom> -j sql`).
+
+Les courriers à traiter passent par une file de traitement, gérée par pg-boss dans la même base (schéma
+`pgboss`, créé au premier lancement) : une tâche par courrier, qui ne porte que son identifiant. Le
+travailleur prend les tâches une à une ; s’il s’arrête, celles qui restent l’attendent dans la file.
