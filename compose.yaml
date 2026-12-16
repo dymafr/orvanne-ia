@@ -22,6 +22,21 @@ services:
     depends_on:
       - si-base
 
+  # La base des courriers : l’état de chaque courrier et sa fiche
+  courriers-base:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: courriers
+      POSTGRES_PASSWORD: courriers-poste # base fictive, sur le poste seulement
+      POSTGRES_DB: courriers
+    volumes:
+      - courriers-donnees:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "courriers", "-d", "courriers"]
+      interval: 5s # toutes les 5 secondes (30 par défaut)
+
   # Ollama, le serveur des modèles, sur la carte graphique
   ollama:
     image: ollama/ollama
@@ -48,6 +63,7 @@ services:
 
 volumes:
   si-donnees:
+  courriers-donnees:
   # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
   modeles:
     name: ollama-ia-locale

@@ -2,11 +2,16 @@
   "name": "courriers",
   "private": true,
   "type": "module",
+  "scripts": {
+    "migrer": "node --env-file=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up"
+  },
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",
     "@tesseract.js-data/fra": "^1.0.0",
     "@tesseract.js-data/osd": "^1.0.0",
+    "node-pg-migrate": "^9.0.1",
     "openai": "^7.74.1",
+    "pg": "^8.23.1",
     "tesseract.js": "^7.0.0",
     "unpdf": "^3.1.0",
     "zod": "^4.6.7"

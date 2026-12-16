@@ -38,3 +38,20 @@ parts et total) et, pour un PDF natif, qu’ils se lisent dans le document. Il n
 La fiche s’affiche en JSON, au fil de l’écriture, dans la forme que décrit son
 schéma. Une information que le courrier ne donne pas vaut `null`, ou une
 liste vide.
+
+## Le traitement des courriers reçus
+
+Chaque courrier reçu est inscrit dans une base PostgreSQL, le service `courriers-base` du `compose.yaml`,
+avec son état (`recu`, `lu`, `a_relire`, `erreur`) et sa fiche. La table se crée par des migrations, des
+fichiers SQL du dossier `migrations/`, appliqués dans l’ordre par node-pg-migrate.
+
+```bash
+docker compose up -d courriers-base          # à la racine du dépôt
+cd courriers
+npm run migrer                               # crée ou met à jour les tables
+node --env-file=.env inscrire.ts exemples/lot
+node --env-file=.env traiter.ts              # lit les courriers reçus, un par un
+```
+
+Un fichier déjà inscrit (même empreinte) ne l’est pas deux fois. Une migration déjà appliquée ne se modifie
+jamais : un changement de la base s’écrit dans une nouvelle migration (`npx node-pg-migrate create <nom> -j sql`).
