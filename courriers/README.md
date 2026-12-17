@@ -86,3 +86,26 @@ Les réglages de la file sont dans `file.ts` (`REGLAGES`). Qui rattrape quoi :
 - un programme arrêté net : le signe de vie manque, la tâche est relancée sans attendre l’expiration ;
 - une fiche toujours invalide, un document refusé : erreur métier, le courrier passe à `a_relire` ou
   `erreur` avec un code, sans nouvelle tentative.
+
+## La relecture par un gestionnaire
+
+Après chaque courrier, la règle de passage (`relecture.ts`) décide si sa fiche est relue. Elle donne des
+motifs, en codes : `fiche-invalide` (le modèle n’a pas rendu de fiche valide), `doute` (un numéro ou un
+montant que le contrôle ne retrouve pas dans le courrier), `sans-temoin` (une image, sans texte où
+vérifier), `sans-numero` (aucun numéro d’adhérent). Sans motif, le courrier est `lu` ; avec un motif au
+moins, il est `a_relire`. La règle n’attrape qu’une partie des fiches fausses : une catégorie fausse,
+par exemple, ne laisse aucun signal.
+
+```bash
+npm run migrer                                 # les colonnes et les états de la relecture
+node --env-file=.env relecture-web.ts          # http://127.0.0.1:3200
+```
+
+L’écran liste les courriers `a_relire`, le plus ancien en tête. Pour chacun, le document à gauche, la
+fiche du modèle à droite, modifiable, avec ses motifs et les doutes du contrôle. « Valider » garde la fiche
+du modèle (état `valide`) ; « Enregistrer la correction » range la fiche du gestionnaire dans
+`fiche_corrigee` (état `corrige`), sans toucher à celle du modèle. Les deux décisions gardent qui a relu
+(`relu_par`, la variable `RELECTURE_GESTIONNAIRE`) et quand (`relu_le`).
+
+Le serveur n’écoute que sur l’adresse locale du poste (`127.0.0.1`) : il n’a pas de connexion par
+gestionnaire. Son journal ne porte que des noms d’erreur, jamais une valeur du courrier.

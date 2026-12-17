@@ -8,6 +8,7 @@ import { FormatInconnu, PdfTropLong } from "./documents.ts";
 import { FicheInvalide } from "./fiche.ts";
 import { nomErreur } from "./journal.ts";
 import { lireFiche } from "./lecture.ts";
+import { motifsDeRelecture } from "./relecture.ts";
 
 export type EtatFinal = "lu" | "a_relire" | "erreur";
 
@@ -24,15 +25,22 @@ export async function traiterCourrier(id: string, signal?: AbortSignal): Promise
     // Sans texte témoin (une photo), rien à vérifier : la fiche part en relecture.
     const doutes: Doute[] = document.temoin === null ? [{ sur: "temoin", message: "" }] : controler(fiche, document.temoin);
     if (doutes.length) fiche.confiance = "basse";
-    etat = doutes.length ? "a_relire" : "lu";
+    // La règle de passage : un motif au moins, et la fiche attend un gestionnaire.
+    const motifs = motifsDeRelecture(fiche, doutes);
+    etat = motifs.length ? "a_relire" : "lu";
+    // Les messages des doutes restent avec la fiche, pour l’écran du gestionnaire ; jamais dans un journal.
     await base.query(
-      "UPDATE courriers SET etat = $2, fiche = $3, categorie = $4, confiance = $5, lu_le = now(), erreur = NULL WHERE id = $1",
-      [id, etat, fiche, fiche.categorie, fiche.confiance],
+      `UPDATE courriers SET etat = $2, fiche = $3, categorie = $4, confiance = $5, motifs = $6, doutes = $7,
+         lu_le = now(), erreur = NULL WHERE id = $1`,
+      [id, etat, fiche, fiche.categorie, fiche.confiance, motifs, JSON.stringify(doutes)],
     );
   } catch (erreur) {
     if (erreur instanceof FicheInvalide || refuse(erreur)) {
-      etat = erreur instanceof FicheInvalide ? "a_relire" : "erreur";
-      await base.query("UPDATE courriers SET etat = $2, erreur = $3, lu_le = now() WHERE id = $1", [id, etat, nomErreur(erreur)]);
+      // Une fiche toujours invalide : pas de fiche, le gestionnaire la remplit à partir du document.
+      const invalide = erreur instanceof FicheInvalide;
+      etat = invalide ? "a_relire" : "erreur";
+      const motifs = invalide ? ["fiche-invalide"] : [];
+      await base.query("UPDATE courriers SET etat = $2, erreur = $3, motifs = $4, lu_le = now() WHERE id = $1", [id, etat, nomErreur(erreur), motifs]);
     } else {
       // Serveur injoignable, délai dépassé : une erreur technique. Le courrier reste en file, avec le code de l’erreur ;
       // la tâche échoue, et la file réessaiera. pg-boss garde l’erreur 7 jours : son nom seulement, rien du courrier.

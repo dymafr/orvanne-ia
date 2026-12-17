@@ -6,9 +6,11 @@
     "migrer": "node --env-file=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up"
   },
   "dependencies": {
+    "@hono/node-server": "^2.1.13",
     "@napi-rs/canvas": "^1.2.1",
     "@tesseract.js-data/fra": "^1.0.0",
     "@tesseract.js-data/osd": "^1.0.0",
+    "hono": "^5.0.3",
     "node-pg-migrate": "^9.0.1",
     "openai": "^7.74.1",
     "pg": "^8.23.1",
