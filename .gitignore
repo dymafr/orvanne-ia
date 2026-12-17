@@ -12,3 +12,7 @@ essais/comparer/resultats/
 
 # Le journal des traitements reste sur le poste
 courriers/journal/
+
+# Les courriers déposés pour la nuit restent sur la machine
+courriers/arrivee/*
+!courriers/arrivee/.gitkeep

@@ -6,7 +6,7 @@ import type { Doute } from "./controle.ts";
 import type { Fiche } from "./fiche.ts";
 
 /** Les motifs de relecture, en codes : ils vont en base et dans les comptes, jamais un texte du courrier. */
-export type Motif = "fiche-invalide" | "doute" | "sans-temoin" | "sans-numero";
+export type Motif = "fiche-invalide" | "doute" | "sans-temoin" | "sans-numero" | "echantillon"; // echantillon : tiré par le rapport du matin
 
 /** Les motifs d’une fiche bien formée. Une fiche invalide n’arrive pas ici : son motif est « fiche-invalide ». */
 export function motifsDeRelecture(fiche: Fiche, doutes: Doute[]): Motif[] {

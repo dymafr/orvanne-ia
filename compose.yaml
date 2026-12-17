@@ -37,6 +37,36 @@ services:
       test: ["CMD", "pg_isready", "-U", "courriers", "-d", "courriers"]
       interval: 5s # toutes les 5 secondes (30 par défaut)
 
+  # Les migrations de la base des courriers : une fois, puis le conteneur s’arrête
+  courriers-migrations:
+    build: ./courriers
+    command: ["npx", "node-pg-migrate", "up"]
+    environment:
+      DATABASE_URL: postgres://courriers:courriers-poste@courriers-base:5432/courriers
+    depends_on:
+      courriers-base:
+        condition: service_healthy
+
+  # Le traitement de nuit : le travailleur, les horaires, le rapport du matin
+  courriers:
+    build: ./courriers
+    environment:
+      DATABASE_URL: postgres://courriers:courriers-poste@courriers-base:5432/courriers
+      OPENAI_BASE_URL: http://ollama:11434/v1   # le service ollama, par son nom : localhost serait le conteneur
+      OPENAI_API_KEY: ollama
+      COURRIERS_MODELE: ministral-3:8b-instruct-2512-q4_K_M
+    volumes:
+      - ./courriers/arrivee:/app/arrivee:ro    # les courriers numérisés, déposés là
+      - courriers-rapports:/app/rapports
+      - courriers-journal:/app/journal
+    restart: unless-stopped
+    stop_grace_period: 210s   # plus que boss.stop (200 s)
+    depends_on:
+      courriers-base:
+        condition: service_healthy
+      courriers-migrations:
+        condition: service_completed_successfully
+
   # Ollama, le serveur des modèles, sur la carte graphique
   ollama:
     image: ollama/ollama
@@ -68,6 +98,8 @@ services:
 volumes:
   si-donnees:
   courriers-donnees:
+  courriers-rapports:
+  courriers-journal:
   # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
   modeles:
     name: ollama-ia-locale

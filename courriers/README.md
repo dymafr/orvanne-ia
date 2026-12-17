@@ -109,3 +109,26 @@ du modèle (état `valide`) ; « Enregistrer la correction » range la fiche du 
 
 Le serveur n’écoute que sur l’adresse locale du poste (`127.0.0.1`) : il n’a pas de connexion par
 gestionnaire. Son journal ne porte que des noms d’erreur, jamais une valeur du courrier.
+
+## Chaque nuit, en conteneur
+
+Le service `courriers` du `compose.yaml` fait tourner le programme sans s’arrêter (`nuit.ts`) : le travailleur
+de la file, et deux horaires que pg-boss garde dans la base, à l’heure de Paris. À 22 h, la tâche `nuit`
+inscrit les courriers déposés dans `courriers/arrivee/`, les met en file et rouvre la file. À 7 h, la tâche
+`rapport-du-matin` met la file en pause (la carte revient à l’assistant), écrit le rapport et tire
+l’échantillon contrôlé : une fiche acceptée sur cent, au moins une, envoyée en relecture avec le motif
+`echantillon` (cinquième motif, « échantillon contrôlé » sur l’écran de relecture). Un horaire manqué (conteneur arrêté à l’heure dite) part une fois au redémarrage ; une nuit
+rattrapée en plein jour attend 22 h.
+
+```bash
+docker compose up -d --build courriers           # la base, les migrations, puis le programme
+docker compose logs courriers                    # les horaires, puis une ligne par courrier
+cp courriers/exemples/lot/* courriers/arrivee/   # des courriers à lire (exemples fictifs)
+docker compose exec courriers node lancer.ts nuit              # la nuit, tout de suite
+docker compose exec courriers node lancer.ts rapport-du-matin  # le rapport, tout de suite
+docker compose exec courriers ls rapports        # un rapport par matin, gardé un an
+docker compose stop courriers                    # la lecture en cours finit d’abord
+```
+
+Le rapport ne contient que des nombres et des identifiants de courriers. Dans le conteneur, Ollama est le
+service `ollama` (`http://ollama:11434/v1`), pas `localhost`.

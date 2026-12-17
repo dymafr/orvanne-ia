@@ -35,6 +35,7 @@ type Saisie = {
 
 const LIBELLES: Record<string, string> = {
   "fiche-invalide": "fiche invalide", doute: "doute du contrôle", "sans-temoin": "image sans texte", "sans-numero": "sans numéro",
+  echantillon: "échantillon contrôlé",
 };
 const TYPES: Record<string, string> = {
   ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
