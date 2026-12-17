@@ -93,3 +93,22 @@ dans les trois premières. Carte de 8 Go, Ollama 0.40.22, 16/12/2026.
 - Les fiches s’allongent, ou d’autres documents s’ajoutent.
 - La version d’Ollama, le serveur ou la carte changent.
 - Au plus tard le 16/03/2027.
+
+## Vectoriser les fiches de garanties
+
+Les fiches sont dans `documents/garanties/` : une par garantie et par formule,
+plus les fiches communes. Le modèle d’embedding tourne dans Ollama.
+
+```bash
+cd assistant
+npm install                          # le SDK openai
+cp .env.example .env                 # OPENAI_BASE_URL, OPENAI_API_KEY, MODELE_EMBEDDING
+node --env-file=.env vectoriser.ts   # toutes les fiches, par lots ; rien n’est stocké
+```
+
+- `fiches.ts` lit les fiches ; `embeddings.ts` ajoute le préfixe du modèle
+  (`pourQuestion`, `pourFiche`) et envoie les textes par lots de 32.
+- Le modèle a appris avec ces préfixes (sa fiche) : une question prend
+  toujours `pourQuestion`, une fiche toujours `pourFiche`, sans les mélanger.
+- La route compatible OpenAI d’Ollama coupe un texte trop long sans erreur :
+  seul `usage.prompt_tokens` le montre.

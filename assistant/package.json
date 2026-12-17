@@ -4,5 +4,8 @@
   "type": "module",
   "engines": {
     "node": ">=24.12"
+  },
+  "dependencies": {
+    "openai": "^7.77.0"
   }
 }
