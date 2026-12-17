@@ -133,3 +133,25 @@ node --env-file=.env indexer.ts               # vectorise les fiches et les enre
 - La colonne `embedding` n’accepte que des vecteurs de 768 nombres. Changer de
   modèle d’embedding oblige à tout recalculer : la colonne `modele` dit lequel
   a calculé chaque vecteur.
+
+## Chercher les fiches par le sens
+
+`chercher.ts` vectorise la question avec son préfixe, puis demande à la base
+les fiches les plus proches : un tri sur la distance cosinus (`<=>`), limité
+à `k` fiches (5 par défaut). Avec un numéro d’adhérent, il lit la formule de
+son contrat dans le SI et ne garde que les fiches de cette formule, plus les
+fiches communes.
+
+```bash
+docker compose up -d si assistant-base         # à la racine du dépôt
+cd assistant
+node --env-file=.env chercher.ts "Ma chambre seule à l’hôpital est-elle prise en charge ?"
+node --env-file=.env chercher.ts "Ma chambre seule à l’hôpital est-elle prise en charge ?" --adherent 18204
+node --env-file=.env chercher.ts "Une cure thermale est-elle prise en charge ?" -k 3
+```
+
+- La similarité affichée vaut 1 moins la distance cosinus. Elle classe les
+  fiches d’une même question ; elle ne dit pas si une réponse existe : une
+  question sans réponse dans les fiches en rend quand même `k`.
+- Le filtre compare le code de la formule (`equilibre`), pas son nom
+  (« Équilibre ») : `si.ts` passe de l’un à l’autre par `GET /formules`.
