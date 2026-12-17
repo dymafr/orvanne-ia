@@ -60,3 +60,16 @@ jamais : un changement de la base s’écrit dans une nouvelle migration (`npx n
 Les courriers à traiter passent par une file de traitement, gérée par pg-boss dans la même base (schéma
 `pgboss`, créé au premier lancement) : une tâche par courrier, qui ne porte que son identifiant. Le
 travailleur prend les tâches une à une ; s’il s’arrête, celles qui restent l’attendent dans la file.
+
+## Plusieurs courriers à la fois, et le débit
+
+Le travailleur lit `COURRIERS_TRAVAILLEURS` courriers à la fois (1 par défaut). Gardez-en un par place du
+serveur de modèles : sur le poste, Ollama a une place (`OLLAMA_NUM_PARALLEL` dans le `compose.yaml`), avec
+un cache en `q8_0`. Sur une autre carte, le nombre de places se remesure (`ollama ps`, puis le débit).
+
+```bash
+npm run migrer                                           # en_file_le et pris_le
+node --env-file=.env mettre-en-file.ts
+COURRIERS_TRAVAILLEURS=2 node --env-file=.env travailleur.ts
+node --env-file=.env debit.ts                            # un passage par mise en file : durée, débit, médiane
+```

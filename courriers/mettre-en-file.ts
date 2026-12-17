@@ -8,7 +8,7 @@ await preparerFiles();
 const client = await base.connect();
 try {
   await client.query("BEGIN");
-  const { rows } = await client.query<{ id: string }>("UPDATE courriers SET etat = 'en_file' WHERE etat = 'recu' RETURNING id");
+  const { rows } = await client.query<{ id: string }>("UPDATE courriers SET etat = 'en_file', en_file_le = now() WHERE etat = 'recu' RETURNING id");
   if (rows.length) {
     // db : pg-boss écrit les tâches par ce client, donc dans la même transaction.
     await boss.insert(FILE, rows.map(({ id }) => ({ data: { courrier: id } })), {

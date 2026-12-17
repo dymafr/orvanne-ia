@@ -15,7 +15,7 @@ const refuse = (e: unknown) => e instanceof PdfTropLong || e instanceof FormatIn
 
 /** Traite le courrier `id` ; `signal` interrompt la lecture. Rend l’identifiant et l’état, rien du courrier. */
 export async function traiterCourrier(id: string, signal?: AbortSignal): Promise<{ courrier: string; etat: EtatFinal }> {
-  const { rows } = await base.query<{ fichier: string }>("SELECT fichier FROM courriers WHERE id = $1", [id]);
+  const { rows } = await base.query<{ fichier: string }>("UPDATE courriers SET pris_le = now() WHERE id = $1 RETURNING fichier", [id]);
   let etat: EtatFinal;
   try {
     const document = await lireDocument(rows[0].fichier);
