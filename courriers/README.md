@@ -73,3 +73,16 @@ node --env-file=.env mettre-en-file.ts
 COURRIERS_TRAVAILLEURS=2 node --env-file=.env travailleur.ts
 node --env-file=.env debit.ts                            # un passage par mise en file : durée, débit, médiane
 ```
+
+## Reprendre après une panne
+
+Les réglages de la file sont dans `file.ts` (`REGLAGES`). Qui rattrape quoi :
+
+- une coupure brève du serveur : le SDK réessaie deux fois (`maxRetries` de `client.ts`) ;
+- un serveur redémarré en quelques minutes : la file réessaie trois fois, après un délai qui double ;
+- une panne plus longue : la tâche finit dans la file `courriers-en-erreur` (gardée 14 jours au plus,
+  `retentionSeconds` par défaut) ; une fois la cause réglée, `node --env-file=.env reprendre.ts` la relance,
+  mille tâches par appel de `redrive`, jusqu’à vider la file ;
+- un programme arrêté net : le signe de vie manque, la tâche est relancée sans attendre l’expiration ;
+- une fiche toujours invalide, un document refusé : erreur métier, le courrier passe à `a_relire` ou
+  `erreur` avec un code, sans nouvelle tentative.

@@ -1,5 +1,6 @@
 // Le traitement d’un courrier inscrit en base : lire le document, demander la fiche, la contrôler,
-// puis écrire la fiche et l’état du courrier.
+// puis écrire la fiche et l’état du courrier. Idempotent : rejoué, il réécrit la même ligne (UPDATE … WHERE id),
+// il n’en ajoute jamais une.
 import { base } from "./base.ts";
 import { type Doute, controler } from "./controle.ts";
 import { lireDocument } from "./document.ts";
@@ -25,7 +26,7 @@ export async function traiterCourrier(id: string, signal?: AbortSignal): Promise
     if (doutes.length) fiche.confiance = "basse";
     etat = doutes.length ? "a_relire" : "lu";
     await base.query(
-      "UPDATE courriers SET etat = $2, fiche = $3, categorie = $4, confiance = $5, lu_le = now() WHERE id = $1",
+      "UPDATE courriers SET etat = $2, fiche = $3, categorie = $4, confiance = $5, lu_le = now(), erreur = NULL WHERE id = $1",
       [id, etat, fiche, fiche.categorie, fiche.confiance],
     );
   } catch (erreur) {
@@ -33,7 +34,9 @@ export async function traiterCourrier(id: string, signal?: AbortSignal): Promise
       etat = erreur instanceof FicheInvalide ? "a_relire" : "erreur";
       await base.query("UPDATE courriers SET etat = $2, erreur = $3, lu_le = now() WHERE id = $1", [id, etat, nomErreur(erreur)]);
     } else {
-      // Serveur injoignable, délai dépassé : la tâche échoue. pg-boss garde l’erreur : son nom seulement, rien du courrier.
+      // Serveur injoignable, délai dépassé : une erreur technique. Le courrier reste en file, avec le code de l’erreur ;
+      // la tâche échoue, et la file réessaiera. pg-boss garde l’erreur 7 jours : son nom seulement, rien du courrier.
+      await base.query("UPDATE courriers SET erreur = $2 WHERE id = $1", [id, nomErreur(erreur)]);
       throw new Error(nomErreur(erreur));
     }
   }
