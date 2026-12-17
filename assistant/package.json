@@ -5,7 +5,13 @@
   "engines": {
     "node": ">=24.12"
   },
+  "scripts": {
+    "migrer": "node --env-file=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up"
+  },
   "dependencies": {
-    "openai": "^7.77.0"
+    "node-pg-migrate": "^9.0.1",
+    "openai": "^7.77.0",
+    "pg": "^8.23.1",
+    "pgvector": "^0.3.1"
   }
 }

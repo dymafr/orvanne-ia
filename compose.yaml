@@ -67,6 +67,21 @@ services:
       courriers-migrations:
         condition: service_completed_successfully
 
+  # La base de l’assistant : les fiches de garanties et leurs vecteurs
+  assistant-base:
+    image: pgvector/pgvector:pg19   # PostgreSQL 19, avec l’extension pgvector installée
+    environment:
+      POSTGRES_USER: assistant
+      POSTGRES_PASSWORD: assistant-poste # base fictive, sur le poste seulement
+      POSTGRES_DB: assistant
+    volumes:
+      - assistant-donnees:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5433:5432"   # 5432 est déjà pris par courriers-base
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "assistant", "-d", "assistant"]
+      interval: 5s # toutes les 5 secondes (30 par défaut)
+
   # Ollama, le serveur des modèles, sur la carte graphique
   ollama:
     image: ollama/ollama
@@ -100,6 +115,7 @@ volumes:
   courriers-donnees:
   courriers-rapports:
   courriers-journal:
+  assistant-donnees:
   # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
   modeles:
     name: ollama-ia-locale

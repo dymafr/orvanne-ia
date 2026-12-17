@@ -112,3 +112,24 @@ node --env-file=.env vectoriser.ts   # toutes les fiches, par lots ; rien n’es
   toujours `pourQuestion`, une fiche toujours `pourFiche`, sans les mélanger.
 - La route compatible OpenAI d’Ollama coupe un texte trop long sans erreur :
   seul `usage.prompt_tokens` le montre.
+
+## Les fiches et leurs vecteurs dans PostgreSQL
+
+Les fiches et leurs vecteurs sont rangés dans une base PostgreSQL, le service
+`assistant-base` du `compose.yaml` : l’image `pgvector/pgvector:pg19`, PostgreSQL
+avec l’extension pgvector installée. La migration du dossier `migrations/` crée
+l’extension `vector`, la table `passages` et son index HNSW.
+
+```bash
+docker compose up -d --wait assistant-base   # à la racine du dépôt
+cd assistant
+npm install                                   # pg, pgvector et node-pg-migrate
+npm run migrer                                # l’extension, la table passages, ses index
+node --env-file=.env indexer.ts               # vectorise les fiches et les enregistre
+```
+
+- `indexer.ts` se relance sans créer de doublon : une fiche déjà enregistrée
+  est mise à jour.
+- La colonne `embedding` n’accepte que des vecteurs de 768 nombres. Changer de
+  modèle d’embedding oblige à tout recalculer : la colonne `modele` dit lequel
+  a calculé chaque vecteur.
