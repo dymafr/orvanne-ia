@@ -27,3 +27,69 @@ plus proche au plus loin : ce n’est ni une probabilité ni une preuve.
 
 Ne comparez que des vecteurs calculés par le même modèle. Le dossier
 `vecteurs/` reste sur votre poste : il n’entre pas dans le dépôt.
+
+## Le modèle d’embedding
+
+Décidé le 16/12/2026. À revoir à chaque nouveau modèle candidat (voir la fin).
+
+### Le choix
+
+- **Modèle** : EmbeddingGemma 2 270M, texte seul, de Google.
+- **Chez Ollama** : `embeddinggemma-2:270m`, ID `c21dd30c1e38` (304 Mo). Toujours
+  avec l’étiquette : `embeddinggemma-2` seul désigne la version texte et image,
+  de 1,3 Go.
+- **Vecteurs** : 768 dimensions, la dimension native, sans raccourcir.
+- **Licence** : Apache 2.0. La fiche demande de respecter la politique d’usage
+  de Gemma, sa liste d’usages interdits (Gemma Prohibited Use Policy) : lue avec
+  le juriste.
+- **Préfixes** : la question s’écrit `task: search result | query: <question>`,
+  une fiche `title: <titre> | text: <texte>`. Les vecteurs des fiches et des
+  questions viennent toujours de ce modèle.
+- **Variable** : `MODELE_EMBEDDING` (`.env.example`).
+
+### La règle
+
+Sur la carte à côté de Ministral sans le chasser, puis le mieux placé sur les
+questions d’Orvanne ; une ou deux questions d’écart ne départagent pas.
+
+### Les mesures
+
+34 fiches (24 de garantie, 10 communes), 26 questions de conseillers qui ont
+une réponse dans les fiches. On compte les questions dont la bonne fiche arrive en tête, et
+dans les trois premières. Carte de 8 Go, Ollama 0.40.22, 16/12/2026.
+
+| | EmbeddingGemma 2 270M | Qwen3-Embedding 0.6B | BGE-M3 |
+| --- | --- | --- | --- |
+| licence | Apache 2.0 | Apache 2.0 | MIT |
+| dimension | 768 | 1 024 | 1 024 |
+| en tête, sans préfixe | 24 sur 26 | 23 sur 26 | 23 sur 26 |
+| dans les 3, sans préfixe | 24 sur 26 | 25 sur 26 | 26 sur 26 |
+| en tête, avec préfixes | 24 sur 26 | 24 sur 26 | sans préfixe |
+| dans les 3, avec préfixes | 24 sur 26 | 25 sur 26 | sans préfixe |
+| place restante sur la carte, Ministral chargé | 1 060 Mio | 460 Mio | 784 Mio |
+
+### Pourquoi
+
+- Les trois modèles font jeu égal sur les questions d’Orvanne, à une ou deux
+  questions près.
+- EmbeddingGemma 2 est le plus petit : il laisse le plus de place à côté de
+  Ministral.
+- Son format de fiche prévoit un titre, et chaque fiche d’Orvanne en a un.
+
+### Les risques, et ce qui les couvre
+
+- Chargé avant Ministral, le modèle d’embedding est déchargé quand Ministral
+  arrive ; il se recharge à la question suivante. Ministral n’est pas chassé,
+  parce que le modèle d’embedding tient à côté de lui.
+- Une question formulée sans aucun mot de la fiche peut manquer sa fiche :
+  les questions d’essai se repassent à chaque changement des fiches.
+- Le français n’est qu’une des langues du modèle : la fiche prévient que les
+  langues ne sont pas toutes servies également.
+
+### Quand revoir ce choix
+
+- Un nouveau modèle candidat sort : les questions d’essai se repassent sur lui
+  et sur le modèle retenu. Changer de modèle oblige à recalculer tous les vecteurs.
+- Les fiches s’allongent, ou d’autres documents s’ajoutent.
+- La version d’Ollama, le serveur ou la carte changent.
+- Au plus tard le 16/03/2027.
