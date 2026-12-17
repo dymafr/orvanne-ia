@@ -16,3 +16,6 @@ courriers/journal/
 # Les courriers déposés pour la nuit restent sur la machine
 courriers/arrivee/*
 !courriers/arrivee/.gitkeep
+
+# Les vecteurs des essais de cosinus.ts restent sur le poste
+assistant/vecteurs/
