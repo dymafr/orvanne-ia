@@ -42,3 +42,21 @@ export async function dossierDe(numero: number): Promise<Dossier | null> {
   if (!reponse.ok) throw new Error(`Le SI a répondu ${reponse.status}`);
   return (await reponse.json()) as Dossier;
 }
+
+/** Un remboursement, tel que le SI le rend. */
+export type Remboursement = {
+  dateSoins: string;
+  acte: string;
+  categorie: string;
+  depense: number;
+  partSecu: number;
+  partOrvanne: number;
+  statut: string;
+};
+
+/** Les remboursements de l’adhérent, du plus récent au plus ancien : une liste vide s’il n’en a aucun. */
+export async function remboursementsDe(numero: number): Promise<Remboursement[]> {
+  const reponse = await fetch(`${SI_URL}/adherents/${numero}/remboursements`, { signal: AbortSignal.timeout(5000) });
+  if (!reponse.ok) throw new Error(`Le SI a répondu ${reponse.status}`);
+  return (await reponse.json()) as Remboursement[];
+}

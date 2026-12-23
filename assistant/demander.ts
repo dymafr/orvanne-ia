@@ -1,38 +1,75 @@
 // Pose une question à l’assistant : la réponse s’écrit au fil de la génération, puis ce que le code a vérifié et
 // les sources citées, lues en base.
-//   node --env-file=.env demander.ts "<question>" [--adherent 18204] [-k 5]
+//   node --env-file=.env demander.ts "<question>" [-k 5]                      les garanties, par la recherche seule
+//   node --env-file=.env demander.ts --adherent 18204 "<question>" [--tours 5]   le dossier ouvert, avec les outils
 import { parseArgs } from "node:util";
 
+import { PHRASES, repondreAvecOutils, TOURS_MAX } from "./agent.ts";
 import { base } from "./base.ts";
-import { PASSAGES, REGLAGES, type FormuleDuContrat, repondre, source } from "./repondre.ts";
-import { formuleDe } from "./si.ts";
+import { consigneAssistant } from "./consigne.ts";
+import { type Contexte, OUTILS } from "./outils/index.ts";
+import { citations, PASSAGES, refus, repondre, REGLAGES, source } from "./repondre.ts";
+import { dossierDe } from "./si.ts";
+
+/** Arrête le programme sur un message clair, sans pile d’erreur. */
+function arreter(message: string): never {
+  console.error(message);
+  process.exit(1);
+}
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    adherent: { type: "string" }, // un numéro d’adhérent : sa formule filtre les passages
-    k: { type: "string", short: "k", default: String(PASSAGES) }, // le nombre de passages envoyés au modèle
+    adherent: { type: "string" }, // le dossier ouvert par le conseiller
+    tours: { type: "string", default: String(TOURS_MAX) }, // le nombre de tours de la boucle, au plus
+    k: { type: "string", short: "k", default: String(PASSAGES) }, // le nombre de passages, sans dossier ouvert
   },
 });
 const question = positionals.join(" ");
-if (!question) throw new Error('Posez une question, entre guillemets : node --env-file=.env demander.ts "…"');
+if (!question) arreter('Posez une question, entre guillemets : node --env-file=.env demander.ts "…"');
+const ecrire = (bout: string) => process.stdout.write(bout);
 
-let formule: FormuleDuContrat | undefined;
-if (values.adherent) {
-  const contrat = await formuleDe(Number(values.adherent));
-  formule = contrat;
-  console.log(`${contrat.adherent}, n° ${values.adherent} : formule ${contrat.nom}\n`);
+/** Sous la réponse : ce que le code a vérifié, puis les sources, lues en base. */
+function verifier(texte: string, passages: Contexte["passages"], remarques: string[] = []) {
+  const { cites, inconnus } = citations(texte, passages.length);
+  const phrase = refus(texte);
+  if (phrase === "melee") remarques.push("Attention : la phrase fixe, suivie d’autre chose. À vérifier.");
+  for (const n of inconnus) remarques.push(`Attention : [${n}] ne renvoie à aucun passage envoyé.`);
+  if (phrase === "seule") remarques.push("Pas de réponse dans les passages trouvés : aucune source.");
+  else if (passages.length && !cites.length) remarques.push("Attention : aucune source citée. À vérifier.");
+  console.log(`\n\n${remarques.join("\n")}`.trimEnd());
+  if (cites.length) console.log(`\nSources :\n${cites.map((n) => `[${n}] ${source(passages[n - 1])}`).join("\n")}`);
 }
 
-const reponse = await repondre(question, { formule, k: Number(values.k), ecrire: (bout) => process.stdout.write(bout) });
-await base.end();
+if (values.adherent) {
+  const numero = Number(values.adherent);
+  const ouvert = Number.isInteger(numero) ? await dossierDe(numero).catch(() => arreter("Le SI d’Orvanne ne répond pas : impossible d’ouvrir le dossier.")) : null;
+  if (!ouvert) arreter(`Aucun adhérent n° ${values.adherent} dans le SI.`);
+  console.log(`Dossier ouvert : ${ouvert.prenom} ${ouvert.nom}, n° ${numero}\n`);
 
-// Sous la réponse : ce que le code a vérifié, puis les sources.
-const remarques: string[] = [];
-if (reponse.fin === "length") remarques.push(`Attention : réponse coupée à ${REGLAGES.max_completion_tokens} jetons.`);
-if (reponse.refus === "melee") remarques.push("Attention : la phrase fixe, suivie d’autre chose. À vérifier.");
-for (const n of reponse.inconnus) remarques.push(`Attention : [${n}] ne renvoie à aucun passage envoyé.`);
-if (reponse.refus === "seule") remarques.push("Pas de réponse dans les passages trouvés : aucune source.");
-else if (reponse.cites.length === 0) remarques.push("Attention : aucune source citée. À vérifier.");
-console.log(`\n\n${remarques.join("\n")}`.trimEnd());
-if (reponse.cites.length) console.log(`\nSources :\n${reponse.cites.map((n) => `[${n}] ${source(reponse.passages[n - 1])}`).join("\n")}`);
+  const contexte: Contexte = { dossierOuvert: numero, passages: [] };
+  let debutDeLigne = true;
+  const { texte, arret, tours } = await repondreAvecOutils(
+    [{ role: "system", content: consigneAssistant(numero, new Date()) }, { role: "user", content: question }],
+    contexte,
+    {
+      outils: OUTILS,
+      toursMax: Number(values.tours),
+      ecrire: (bout) => { ecrire(bout); debutDeLigne = false; },
+      // Une sortie de développement, pas un journal : le numéro d’adhérent s’y voit.
+      suivre: (appel, tour) => {
+        console.log(`${debutDeLigne ? "" : "\n"}[tour ${tour.tour}, ${tour.invite} jetons] ${appel.nom} ${appel.arguments} : ${appel.statut}, ${appel.ms} ms`);
+        debutDeLigne = true;
+      },
+    },
+  );
+  await base.end();
+  if (arret !== "reponse") console.log(`\n${PHRASES[arret]}`);
+  if (arret === "reponse") verifier(texte, contexte.passages);
+  console.log(`\nFin : ${arret === "reponse" ? "le modèle a répondu" : `arrêt du code (${arret})`}, ${tours.length} tour${tours.length > 1 ? "s" : ""}.`);
+} else {
+  const reponse = await repondre(question, { k: Number(values.k), ecrire });
+  await base.end();
+  const coupee = reponse.fin === "length" ? [`Attention : réponse coupée à ${REGLAGES.max_completion_tokens} jetons.`] : [];
+  verifier(reponse.texte, reponse.passages, coupee);
+}

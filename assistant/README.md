@@ -321,30 +321,32 @@ Dans `assistant/.env`, `RERANKER_URL` donne l’adresse du reranker et
 llama-server télécharge le modèle (639 Mo) sans afficher de progression ;
 `docker compose logs assistant-reranker` montre quand il est prêt.
 
-## Consulter le dossier de l’adhérent
+## Répondre avec le dossier de l’adhérent
 
-`consulter.ts` répond à une question sur l’adhérent du dossier ouvert. Le
-modèle reçoit la question et un outil, `dossier_adherent` ; s’il demande à
-l’appeler, le programme lit le dossier dans le SI et lui renvoie le résultat,
-puis la réponse s’écrit au fil de la génération.
+`demander.ts --adherent <n°>` répond avec des outils : le modèle choisit
+lesquels appeler, le programme les exécute, et recommence jusqu’à la réponse.
+Sans `--adherent`, `demander.ts` répond d’après les documents seuls.
 
 ```bash
 cd assistant
-npm install                     # zod s’ajoute aux dépendances
-node --env-file=.env consulter.ts --adherent 18204 "Quelle est la formule d’Anne Laurent ?"
+node --env-file=.env demander.ts --adherent 18204 "Donnez la formule d’Anne Laurent et ses remboursements en cours."
 ```
 
-- **L’outil** : `outils/dossier.ts`. Un schéma Zod décrit son paramètre
-  (`numero`) au modèle, par `z.toJSONSchema`, et valide ce que le modèle
-  écrit, par `safeParse`. La description dit quand l’appeler et ce qu’il rend.
-- **Le dossier ouvert seul** : `--adherent` donne le dossier que le conseiller
-  a ouvert. Le programme le vérifie au lancement, et l’outil refuse tout autre
-  numéro : le code décide quel dossier se lit, jamais le modèle.
-- **Un résultat réduit** : numéro, nom, formule, statut et date d’effet du
-  contrat, date d’adhésion. Ni date de naissance ni adresse : la réponse n’en
-  a pas besoin.
-- **Les erreurs vont au modèle** : un numéro refusé, des arguments invalides
-  ou un SI qui ne répond pas deviennent une phrase, que le modèle redit au
-  conseiller. Le programme ne s’arrête pas sur une exception.
-- Le programme affiche chaque appel et son résultat : c’est une sortie de
-  développement, pas un journal.
+- **La boucle** : `agent.ts`. Un tour, c’est une requête au modèle. S’il
+  demande des outils, le code les exécute dans l’ordre, ajoute leurs résultats
+  et recommence ; s’il répond, la boucle est finie.
+- **Les arrêts du code** : cinq tours (`TOURS_MAX`), 3 400 jetons d’invite
+  (`BUDGET_JETONS`, comptés avant l’envoi), deux minutes (`DELAI_MS`). Chacun
+  rend une phrase fixe au conseiller. Un appel déjà fait n’est pas refait.
+- **Pourquoi un budget** : au-delà des 4 096 jetons du serveur, Ollama retire
+  les premiers messages sans prévenir, question comprise.
+- **Les outils** : `outils/index.ts` en donne la liste. `outils/commun.ts`
+  fait les contrôles communs (JSON, schéma, dossier ouvert, erreur en une
+  phrase) ; chaque outil n’écrit que sa lecture.
+  - `dossier_adherent` : la formule, le contrat, l’ancienneté ;
+  - `remboursements_adherent` : cinq lignes au plus, filtrées par catégorie,
+    statut ou date ;
+  - `chercher_garanties` : la recherche dans les documents, filtrée par la
+    formule du contrat ; ses passages sont numérotés d’un appel à l’autre.
+- Le programme affiche chaque appel, ses arguments et sa durée : c’est une
+  sortie de développement, pas un journal.
