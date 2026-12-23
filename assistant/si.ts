@@ -21,3 +21,24 @@ export async function formuleDe(numero: number): Promise<{ code: Formule; nom: s
   if (!formule) throw new Error(`Formule inconnue du SI : ${contrat.formule}`);
   return { code: formule.code, nom: formule.nom, adherent: `${prenom} ${nom}` };
 }
+
+/** Le dossier d’un adhérent, tel que le SI le rend. */
+export type Dossier = {
+  numero: number;
+  civilite: string;
+  prenom: string;
+  nom: string;
+  dateNaissance: string;
+  codePostal: string;
+  ville: string;
+  adherentDepuis: string;
+  contrat: { numero: string; formule: string; statut: string; dateEffet: string };
+};
+
+/** Le dossier de l’adhérent, ou null s’il n’existe pas. Un SI qui ne répond pas en 5 secondes lève une erreur. */
+export async function dossierDe(numero: number): Promise<Dossier | null> {
+  const reponse = await fetch(`${SI_URL}/adherents/${numero}`, { signal: AbortSignal.timeout(5000) });
+  if (reponse.status === 404) return null;
+  if (!reponse.ok) throw new Error(`Le SI a répondu ${reponse.status}`);
+  return (await reponse.json()) as Dossier;
+}

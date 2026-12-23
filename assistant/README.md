@@ -320,3 +320,31 @@ Dans `assistant/.env`, `RERANKER_URL` donne l’adresse du reranker et
 `LLAMA_API_KEY` la même clé que le `.env` de la racine. Au premier lancement,
 llama-server télécharge le modèle (639 Mo) sans afficher de progression ;
 `docker compose logs assistant-reranker` montre quand il est prêt.
+
+## Consulter le dossier de l’adhérent
+
+`consulter.ts` répond à une question sur l’adhérent du dossier ouvert. Le
+modèle reçoit la question et un outil, `dossier_adherent` ; s’il demande à
+l’appeler, le programme lit le dossier dans le SI et lui renvoie le résultat,
+puis la réponse s’écrit au fil de la génération.
+
+```bash
+cd assistant
+npm install                     # zod s’ajoute aux dépendances
+node --env-file=.env consulter.ts --adherent 18204 "Quelle est la formule d’Anne Laurent ?"
+```
+
+- **L’outil** : `outils/dossier.ts`. Un schéma Zod décrit son paramètre
+  (`numero`) au modèle, par `z.toJSONSchema`, et valide ce que le modèle
+  écrit, par `safeParse`. La description dit quand l’appeler et ce qu’il rend.
+- **Le dossier ouvert seul** : `--adherent` donne le dossier que le conseiller
+  a ouvert. Le programme le vérifie au lancement, et l’outil refuse tout autre
+  numéro : le code décide quel dossier se lit, jamais le modèle.
+- **Un résultat réduit** : numéro, nom, formule, statut et date d’effet du
+  contrat, date d’adhésion. Ni date de naissance ni adresse : la réponse n’en
+  a pas besoin.
+- **Les erreurs vont au modèle** : un numéro refusé, des arguments invalides
+  ou un SI qui ne répond pas deviennent une phrase, que le modèle redit au
+  conseiller. Le programme ne s’arrête pas sur une exception.
+- Le programme affiche chaque appel et son résultat : c’est une sortie de
+  développement, pas un journal.
