@@ -9,6 +9,7 @@ node_modules/
 
 # Les sorties des comparaisons de modèles restent sur le poste
 essais/comparer/resultats/
+essais/rag/resultats/
 
 # Le journal des traitements reste sur le poste
 courriers/journal/

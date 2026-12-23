@@ -52,3 +52,43 @@ node relire-accord.ts resultats/jugements-….json fidele                       
 ```
 
 Le juge trie les résumés pour un relecteur ; il ne décide jamais seul.
+
+## Évaluer l’assistant (`rag/`)
+
+Quarante questions de référence posées comme un conseiller (`rag/questions.json`), écrites avant tout réglage :
+pour chacune, sa famille (avec le mot du document, avec un autre mot, avec une formule nommée, avec un mot exact,
+sans réponse dans les documents), la formule de l’adhérent, les passages qui donnent la réponse et les faits
+attendus. Elles mesurent l’assistant ; elles ne servent jamais à le régler.
+
+Le programme `assistant/` doit être installé et son `.env` rempli ; la base est ingérée, et le reranker tourne pour
+une passe reclassée (`docker compose up -d assistant-reranker`).
+
+```bash
+cd essais/rag
+npm install
+node --env-file=../../assistant/.env evaluer.ts --mode sens                    # une passe, recherche par le sens
+node --env-file=../../assistant/.env evaluer.ts --mode hybride --reclasser     # la configuration de l’assistant
+node --env-file=../../assistant/.env relire.ts resultats/passe-….json resultats/passe-….json   # deux passes côte à côte
+```
+
+Une passe mesure deux étages, sur les mêmes cinq passages : la recherche (le bon passage est-il parmi les cinq
+envoyés, à quel rang) et la réponse (les faits attendus, la phrase fixe, les citations). Chaque passe est gardée dans
+`rag/resultats/`, que Git ignore, avec ses passages et ses réponses.
+
+La fidélité aux passages se note par un modèle juge, avec une grille de trois questions fermées (`rag/grille.ts`),
+dont on mesure l’accord avec les notes de Malik (`rag/notes-de-reference.json` : quarante réponses notées à la main,
+dont dix piégées, écrites à la main avec un seul défaut). `afficher.ts` reprend `accord.ts` de `comparer/` : installez
+aussi ses dépendances.
+
+```bash
+JUGE_MODELE=gemma4:12b-it-qat node --env-file=../../assistant/.env juger.ts                     # les réponses notées par Malik, puis l’accord
+JUGE_MODELE=gemma4:12b-it-qat node --env-file=../../assistant/.env juger.ts r03 r17             # seulement celles-ci, dans cet ordre
+JUGE_MODELE=gemma4:12b-it-qat node --env-file=../../assistant/.env juger.ts --suite resultats/jugements-….json r10 r11   # un lot de plus pour cette passe
+JUGE_MODELE=gemma4:12b-it-qat node --env-file=../../assistant/.env juger.ts resultats/passe-….json   # les réponses d’une passe
+node --env-file=../../assistant/.env relire.ts resultats/jugements-….json resultats/jugements-….json   # l’accord, et la stabilité du juge
+```
+
+Le juge prend la place de Ministral sur la carte : il travaille en lot, quand personne n’attend de réponse. Ollama
+garde en mémoire l’invite de chaque jugement : sur un poste juste en mémoire, jugez par lots de quelques réponses
+(`--suite` pour les suivants) et déchargez le juge entre deux lots (`ollama stop gemma4:12b-it-qat`). Un juge se
+mesure deux fois, dans des conditions différentes : une seconde passe dans l’ordre inverse, par exemple.

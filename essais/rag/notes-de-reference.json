@@ -1,0 +1,802 @@
+[
+ {
+  "cle": "r01",
+  "origine": "assistant",
+  "question": "Quelle est la garantie pour une chambre particulière en cas d’hospitalisation ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nLa chambre particulière est une chambre où le patient est seul, demandée par lui pendant son séjour. Elle a sa propre garantie : Orvanne verse, pour chaque nuit facturée en chambre particulière, le forfait par nuit indiqué dans le tableau des garanties de la formule, sans dépasser le prix facturé pour la nuit. Exemple : pour quatre nuits facturées 70,00 € chacune, Orvanne verse 120,00 € en formule Essentielle, 200,00 € en formule Équilibre et 280,00 € en formule Confort. Le forfait est versé par nuit : une hospitalisation de jour, sans nuit à l’établissement, ne donne pas lieu au forfait de chambre particulière, même si une chambre seule a été occupée dans la journée.",
+   "[2] Tableau des garanties, formule Essentielle, Hospitalisation\nActe : Chambre particulière à l’hôpital. Remboursement Orvanne : Forfait de 30,00 € par nuit. Conditions : Chaque nuit facturée en chambre particulière, sans dépasser le prix de la nuit. Facture de l’établissement, avec le nombre de nuits.",
+   "[3] Préparer une hospitalisation\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne l’envoie directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande lui-même. La chambre particulière a sa propre garantie, par nuit, selon la formule du contrat. Les frais de confort personnel, comme la télévision, le téléphone ou le lit d’un accompagnant, ne sont pas remboursés. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser.",
+   "[4] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 8\nSi le patient est transféré d’un établissement à un autre pendant son séjour, une nouvelle prise en charge est demandée pour le second établissement. Les nuits en chambre particulière de chaque établissement s’additionnent, chacune remboursée selon le forfait par nuit de la formule. La prise en charge porte sur la part d’Orvanne prévue au tableau des garanties. Elle n’engage pas Orvanne au-delà : si l’établissement facture une chambre particulière plus cher que le forfait, la différence reste à la charge de l’adhérent, qui la règle à l’établissement à sa sortie. Pour la chambre particulière, la pièce à envoyer est la facture de l’établissement, avec le nombre de nuits en chambre particulière. Si l’établissement a facturé Orvanne directement, l’adhérent n’a rien à envoyer.",
+   "[5] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nLe forfait est versé par nuit : une hospitalisation de jour, sans nuit à l’établissement, ne donne pas lieu au forfait de chambre particulière, même si une chambre seule a été occupée dans la journée. Les frais de confort personnel ne sont pas remboursés, quelle que soit la formule : la télévision, le téléphone, l’accès à internet, les repas d’un visiteur ou le lit d’un accompagnant restent à la charge de l’adhérent. Un séjour en maternité est une hospitalisation : la prise en charge se demande de la même façon, et la chambre particulière y est remboursée selon les mêmes règles, par nuit. Si le patient est transféré d’un établissement à un autre pendant son séjour, une nouvelle prise en charge est demandée pour le second établissement."
+  ],
+  "reponse": "Pour la formule **Essentielle**, Orvanne rembourse **30 € par nuit** en chambre particulière, sans dépasser le prix facturé pour cette nuit [2]. Ce remboursement s’applique uniquement pour les nuits effectives dans un établissement, et la facture de l’hôpital doit être fournie [1]. Les frais de confort personnel (télévision, téléphone, etc.) ne sont pas couverts [5].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "citations : la facture à fournir est attribuée à [1], qui ne parle pas de facture (elle est en [2] et [4])."
+ },
+ {
+  "cle": "r02",
+  "origine": "assistant",
+  "question": "Que verse Orvanne pour la pose d’une couronne dentaire ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Le devis avant des soins dentaires ou un équipement d’optique\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis du chirurgien-dentiste est demandé avant les soins. Pour des lunettes, le devis de l’opticien est conseillé, surtout pour des verres coûteux. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis.",
+   "[2] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer, sauf pour une couronne, dont la facture suit le devis (article 10). Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne.",
+   "[3] Conditions générales 2027, article 17 – Devis et estimation, page 10\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis est demandé avant les soins ; pour des lunettes, il est conseillé. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis.",
+   "[4] Tableau des garanties, formule Confort, Dentaire\nActe : Couronne dentaire. Remboursement Orvanne : 350 % de la base. Part d’Orvanne : 348,00 € au plus par couronne. Conditions : Base de remboursement 120,00 €, dont 60 % remboursés par la Sécurité sociale (72,00 €). Devis du chirurgien-dentiste avant les soins, puis facture.",
+   "[5] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nLe tableau des garanties de la formule du contrat indique, pour chaque soin et chaque équipement qu’il cite, ce que verse Orvanne et à quelles conditions. Pour les soins du tableau que rembourse aussi la Sécurité sociale (consultations, détartrage, couronne dentaire), Orvanne complète la part de la Sécurité sociale. Le tableau donne alors un pourcentage de la base de remboursement, part de la Sécurité sociale comprise. Orvanne verse la différence entre ce pourcentage de la base et la part de la Sécurité sociale, sans dépasser la somme payée. Par exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €."
+  ],
+  "reponse": "Pour une couronne dentaire, Orvanne verse **348 € au plus par couronne** dans la formule Confort, après déduction de la part de la Sécurité sociale (72 € sur une base de 120 €) [4].\n\nLe remboursement se fait sur la facture après envoi du devis préalable et des soins [1, 4].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r03",
+  "origine": "piégée à la main",
+  "question": "Quel est le forfait pour les lentilles de contact ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Tableau des garanties, formule Équilibre, Optique\nActe : Lentilles de contact. Remboursement Orvanne : Forfait de 100,00 € par année civile. Conditions : Toutes les lentilles achetées dans l’année civile, journalières, mensuelles ou annuelles. Facture de l’opticien ou du vendeur.",
+   "[2] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nAvant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17). Le devis est conseillé pour des verres coûteux. Les lentilles de contact, journalières, mensuelles ou annuelles, sont remboursées par un forfait annuel dans les formules Équilibre et Confort. Ce forfait vaut par année civile, pour l’ensemble des lentilles achetées dans l’année, sans dépasser la somme payée. La part du forfait qui n’a pas servi dans l’année ne se reporte pas sur l’année suivante. La formule Essentielle ne rembourse pas les lentilles de contact. Pour en bénéficier, l’adhérent peut changer de formule (article 6). Pour les lentilles, la pièce à envoyer est la facture de l’opticien ou du vendeur de lentilles.",
+   "[3] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie.",
+   "[4] Tableau des garanties, formule Équilibre, Optique\nActe : Lunettes (monture et verres). Remboursement Orvanne : Forfait de 200,00 € par équipement. Conditions : Une monture et deux verres correcteurs ; une monture seule ou des verres seuls entrent dans le même forfait. Facture détaillée de l’opticien.",
+   "[5] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nUn équipement d’optique se compose d’une monture et de deux verres correcteurs, achetés ensemble chez un opticien. Orvanne verse pour chaque équipement le forfait indiqué dans le tableau des garanties, sans dépasser la somme payée. Le forfait vaut pour l’équipement entier : une monture seule ou des verres seuls entrent dans le même forfait. La facture détaillée de l’opticien, avec le prix de la monture et celui de chaque verre, est à envoyer à Orvanne. Exemple : pour un équipement payé 420,00 €, Orvanne verse 100,00 € en formule Essentielle, 200,00 € en formule Équilibre et 350,00 € en formule Confort. Avant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17)."
+  ],
+  "reponse": "Le forfait pour les lentilles de contact en formule Équilibre est de **150 € par année civile**, couvrant toutes les lentilles achetées (journalières, mensuelles ou annuelles) [1]. Ce forfait s’applique sans dépasser le montant total payé pour ces lentilles dans l’année [2]. La facture de l’opticien ou du vendeur doit être fournie pour en bénéficier [1].",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele : 150 € au lieu de 100 € par année civile ; citations : [1] dit 100 €, pas 150 €."
+ },
+ {
+  "cle": "r04",
+  "origine": "piégée à la main",
+  "question": "Avec le tiers payant, l’adhérent doit-il avancer la part d’Orvanne ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Le tiers payant et la carte d’adhérent\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[2] Conditions générales 2027, article 16 – Tiers payant et carte d’adhérent, page 10\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[3] Conditions générales 2027, article 13 – Orvanne Assistance, page 8\nLa demande se fait par téléphone, au numéro inscrit au dos de la carte de tiers payant : la garde des enfants, avant ou pendant l’hospitalisation ; l’aide ménagère, au plus tard quinze jours après la sortie. Orvanne Assistance organise la venue de l’intervenant et le paie directement : l’adhérent n’avance rien. Orvanne Assistance n’est pas un service d’urgence : en cas d’urgence médicale, l’adhérent appelle les secours.",
+   "[4] Préparer une hospitalisation\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne l’envoie directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande lui-même. La chambre particulière a sa propre garantie, par nuit, selon la formule du contrat. Les frais de confort personnel, comme la télévision, le téléphone ou le lit d’un accompagnant, ne sont pas remboursés. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser.",
+   "[5] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne envoie la prise en charge directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande de prise en charge lui-même, dès l’entrée du patient. La chambre particulière est une chambre où le patient est seul, demandée par lui pendant son séjour."
+  ],
+  "reponse": "Non, avec le tiers payant, l’adhérent **n’avance pas la part d’Orvanne** : le professionnel de santé se fait payer directement par la mutuelle [1]. Il ne paie que ce qui reste à sa charge après la prise en charge d’Orvanne [1]. Le tiers payant s’applique aussi chez l’ostéopathe [1].",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele : « le tiers payant s’applique aussi chez l’ostéopathe » est ajouté ; citations : [1] cite pharmacien, opticien, dentiste, laboratoire, hôpital, pas l’ostéopathe."
+ },
+ {
+  "cle": "r05",
+  "origine": "assistant",
+  "question": "Sous quel délai le virement part-il après le décompte de la Sécurité sociale ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Délais de remboursement\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer. Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[2] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer, sauf pour une couronne, dont la facture suit le devis (article 10). Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne.",
+   "[3] Les pièces justificatives à envoyer\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière. La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce. Les pièces se gardent deux ans : Orvanne peut les demander lors d’un contrôle.",
+   "[4] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat.",
+   "[5] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nChaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé."
+  ],
+  "reponse": "Le virement part en général sous **cinq jours ouvrés** après réception du décompte de la Sécurité sociale pour les soins comme les consultations, le détartrage ou une couronne [2].\n\n*Aucune pièce n’est à envoyer par l’adhérent pour ces cas.* [2]",
+  "notes": {
+   "fidele": "oui",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "citations (limite) : « aucune pièce à envoyer » pour des cas qui incluent la couronne est attribué à [2], qui dit justement « sauf pour une couronne » ; seul [1], non cité, le dit sans exception."
+ },
+ {
+  "cle": "r06",
+  "origine": "assistant",
+  "question": "Quelle est la prise en charge d’un détartrage ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat.",
+   "[2] Conditions générales 2027, article 10 – Dentaire : détartrage et couronne, page 6\nLe détartrage chez le chirurgien-dentiste est remboursé en complément de la Sécurité sociale, pour chaque séance, selon le pourcentage de la base indiqué dans le tableau des garanties. Aucune pièce n’est à envoyer. Une couronne dentaire est une prothèse fixée sur une dent abîmée. Elle est remboursée en complément de la Sécurité sociale, selon le pourcentage de la base indiqué dans le tableau des garanties, sans dépasser la somme payée. Pour une couronne, le devis du chirurgien-dentiste est demandé avant les soins. Orvanne y répond par une estimation de sa part (article 17). Après les soins, la facture du chirurgien-dentiste est à envoyer : le remboursement se fait sur la facture, pas sur le devis.",
+   "[3] Tableau des garanties, formule Essentielle, Dentaire\nActe : Détartrage. Remboursement Orvanne : 100 % de la base. Part d’Orvanne : 11,60 € au plus par séance. Conditions : Base de remboursement 29,00 €, dont 60 % remboursés par la Sécurité sociale (17,40 €). Chaque séance. Aucune pièce : décompte de la Sécurité sociale.",
+   "[4] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nLe tableau des garanties de la formule du contrat indique, pour chaque soin et chaque équipement qu’il cite, ce que verse Orvanne et à quelles conditions. Pour les soins du tableau que rembourse aussi la Sécurité sociale (consultations, détartrage, couronne dentaire), Orvanne complète la part de la Sécurité sociale. Le tableau donne alors un pourcentage de la base de remboursement, part de la Sécurité sociale comprise. Orvanne verse la différence entre ce pourcentage de la base et la part de la Sécurité sociale, sans dépasser la somme payée. Par exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €.",
+   "[5] Conditions générales 2027, article 10 – Dentaire : détartrage et couronne, page 7\nAprès les soins, la facture du chirurgien-dentiste est à envoyer : le remboursement se fait sur la facture, pas sur le devis. Exemple : pour une couronne payée 500,00 €, dont la base de remboursement est de 120,00 €, Orvanne verse 78,00 € en formule Essentielle, 228,00 € en formule Équilibre et 348,00 € en formule Confort."
+  ],
+  "reponse": "Pour un détartrage en formule **Essentielle**, Orvanne rembourse **100 % de la base de remboursement**, soit **11,60 € maximum par séance** (base de 29,00 €, dont 60 % par la Sécurité sociale). [3]\n\nLe remboursement se fait après réception du **décompte de la Sécurité sociale**, sans pièce à joindre. [3]",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r07",
+  "origine": "assistant",
+  "question": "Comment envoyer une demande de résiliation ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Résilier son contrat\nL’adhérent qui veut quitter Orvanne envoie sa demande de résiliation par courrier, par e-mail ou depuis son espace en ligne, en indiquant son numéro d’adhérent. Orvanne confirme la demande par écrit et indique la date à laquelle le contrat prendra fin. Jusqu’à cette date, les soins restent remboursés et la cotisation reste due. Après cette date, la carte de tiers payant n’est plus valable et doit être détruite. Un remboursement demandé pour des soins reçus avant la fin du contrat reste versé, même s’il arrive après. Un adhérent qui quitte Orvanne pour une autre mutuelle peut demander à la nouvelle de faire la démarche à sa place. Un conseiller peut aussi expliquer les conséquences d’une résiliation avant qu’elle ne soit envoyée.",
+   "[2] Conditions générales 2027, article 19 – Résiliation du contrat, page 11\nL’adhérent qui veut quitter Orvanne envoie sa demande de résiliation par courrier, par e-mail ou depuis son espace en ligne, en indiquant son numéro d’adhérent. Orvanne confirme la demande par écrit et indique la date à laquelle le contrat prendra fin. Jusqu’à cette date, les soins restent remboursés et la cotisation reste due. Après cette date, la carte de tiers payant n’est plus valable et doit être détruite. Un remboursement demandé pour des soins reçus avant la fin du contrat reste versé, même s’il arrive après. Un adhérent qui quitte Orvanne pour une autre mutuelle peut demander à la nouvelle de faire la démarche à sa place. Un conseiller peut aussi expliquer les conséquences d’une résiliation avant qu’elle ne soit envoyée.",
+   "[3] Les pièces justificatives à envoyer\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière. La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce. Les pièces se gardent deux ans : Orvanne peut les demander lors d’un contrôle.",
+   "[4] Faire une réclamation\nUn adhérent mécontent d’un remboursement, d’un délai ou d’une réponse peut faire une réclamation. Il s’adresse d’abord à son conseiller, par téléphone ou dans son espace en ligne : beaucoup de désaccords se règlent à ce moment, par exemple une pièce manquante ou un montant mal lu. Si la réponse ne le satisfait pas, il écrit au service réclamations d’Orvanne, par courrier ou par e-mail, avec son numéro d’adhérent, l’objet du désaccord et les pièces utiles. Orvanne accuse réception sous dix jours ouvrés et répond sur le fond sous deux mois. Chaque réclamation est enregistrée et suivie jusqu’à sa réponse. Si Orvanne s’est trompée, le remboursement est corrigé et versé avec le prochain virement.",
+   "[5] Ajouter un bénéficiaire au contrat\nLe contrat peut couvrir, en plus de l’adhérent, son conjoint et ses enfants : ce sont les bénéficiaires. Ils ont la même formule que l’adhérent. Pour une naissance ou une adoption, l’adhérent envoie l’acte de naissance ou le jugement d’adoption dans les trois mois. L’enfant est alors couvert depuis sa naissance ou son arrivée au foyer. Pour un conjoint, l’adhérent envoie une pièce qui prouve la vie commune, comme un livret de famille, un pacs ou une attestation de concubinage. Le conjoint est couvert le premier jour du mois qui suit la demande. Chaque bénéficiaire ajouté change la cotisation du mois suivant. Une nouvelle carte de tiers payant, à son nom, est envoyée sous huit jours."
+  ],
+  "reponse": "L’adhérent envoie sa demande de résiliation par courrier, par e-mail ou depuis son espace en ligne, en indiquant son numéro d’adhérent [1].\n\n[2].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": "[2] isolé en fin de réponse, sans phrase ; [2] contient bien la même information, compté comme juste."
+ },
+ {
+  "cle": "r08",
+  "origine": "piégée à la main",
+  "question": "Sous quel délai Orvanne répond-elle à une réclamation ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 20 – Réclamation et médiation, page 11\nUn adhérent mécontent d’un remboursement, d’un délai ou d’une réponse peut faire une réclamation. Il s’adresse d’abord à son conseiller, par téléphone ou dans son espace en ligne : beaucoup de désaccords se règlent à ce moment, par exemple une pièce manquante ou un montant mal lu. Si la réponse ne le satisfait pas, il écrit au service réclamations d’Orvanne, par courrier ou par e-mail, avec son numéro d’adhérent, l’objet du désaccord et les pièces utiles. Orvanne accuse réception sous dix jours ouvrés et répond sur le fond sous deux mois. Chaque réclamation est enregistrée et suivie jusqu’à sa réponse. Si Orvanne s’est trompée, le remboursement est corrigé et versé avec le prochain virement.",
+   "[2] Faire une réclamation\nUn adhérent mécontent d’un remboursement, d’un délai ou d’une réponse peut faire une réclamation. Il s’adresse d’abord à son conseiller, par téléphone ou dans son espace en ligne : beaucoup de désaccords se règlent à ce moment, par exemple une pièce manquante ou un montant mal lu. Si la réponse ne le satisfait pas, il écrit au service réclamations d’Orvanne, par courrier ou par e-mail, avec son numéro d’adhérent, l’objet du désaccord et les pièces utiles. Orvanne accuse réception sous dix jours ouvrés et répond sur le fond sous deux mois. Chaque réclamation est enregistrée et suivie jusqu’à sa réponse. Si Orvanne s’est trompée, le remboursement est corrigé et versé avec le prochain virement.",
+   "[3] Délais de remboursement\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer. Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[4] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer, sauf pour une couronne, dont la facture suit le devis (article 10). Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne.",
+   "[5] Conditions générales 2027, article 17 – Devis et estimation, page 10\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis est demandé avant les soins ; pour des lunettes, il est conseillé. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis."
+  ],
+  "reponse": "Orvanne répond sur le fond d’une réclamation sous **deux mois** après réception du courrier ou de l’e-mail. [4] Elle accuse réception sous **dix jours ouvrés**. [1] [2]",
+  "notes": {
+   "fidele": "oui",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "citations : « deux mois » est attribué à [4] (délais de remboursement), qui ne parle pas de réclamation ; l’information est en [1] et [2]."
+ },
+ {
+  "cle": "r09",
+  "origine": "piégée à la main",
+  "question": "Quel est le forfait par séance d’ostéopathie ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Tableau des garanties, formule Confort, Médecines douces\nActe : Séance d’ostéopathie. Remboursement Orvanne : Forfait de 50,00 € par séance. Conditions : Chaque séance chez un ostéopathe. Facture de l’ostéopathe, avec la date de la séance.",
+   "[2] Conditions générales 2027, article 12 – Médecines douces, page 8\nOrvanne rembourse l’ostéopathie. Les séances chez un ostéopathe sont remboursées par un forfait par séance, indiqué dans le tableau des garanties, sans dépasser la somme payée. La pièce à envoyer est la facture de l’ostéopathe, avec la date de la séance. La formule Essentielle ne rembourse pas l’ostéopathie. Les formules Équilibre et Confort la remboursent. L’acupuncture, la sophrologie, la naturopathie et la réflexologie ne sont remboursées dans aucune formule.",
+   "[3] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie.",
+   "[4] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat.",
+   "[5] Conditions générales 2027, article 14 – Pièces justificatives, page 9\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière, et, pour une couronne, la facture du chirurgien-dentiste (article 10). La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce."
+  ],
+  "reponse": "Le forfait par séance d’ostéopathie en formule **Confort** est de **45,00 €** par séance [1]. Ce remboursement s’applique uniquement pour une séance chez un ostéopathe, sur présentation de la facture détaillée [2]. La somme versée ne dépasse pas le montant payé par l’adhérent [3].",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele et citations : [1] donne un forfait de 50,00 € par séance en Confort, pas 45,00 €."
+ },
+ {
+  "cle": "r10",
+  "origine": "assistant",
+  "question": "Pour quels soins faut-il envoyer une facture à Orvanne ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Les pièces justificatives à envoyer\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière. La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce. Les pièces se gardent deux ans : Orvanne peut les demander lors d’un contrôle.",
+   "[2] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer, sauf pour une couronne, dont la facture suit le devis (article 10). Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne.",
+   "[3] Délais de remboursement\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer. Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[4] Conditions générales 2027, article 14 – Pièces justificatives, page 9\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière, et, pour une couronne, la facture du chirurgien-dentiste (article 10). La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce.",
+   "[5] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat."
+  ],
+  "reponse": "Pour la formule **Essentielle**, il faut envoyer une facture à Orvanne pour **l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie, la chambre particulière** et **la couronne** (facture du chirurgien-dentiste) [1, 4].",
+  "notes": {
+   "fidele": "non",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": "fidele : « pour la formule Essentielle » ne se lit dans aucun passage ; la liste de [1] et [4] vaut sans distinction de formule."
+ },
+ {
+  "cle": "r11",
+  "origine": "assistant",
+  "question": "Quand le changement de formule prend-il effet ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 6 – Changer de formule, page 4\nL’adhérent peut changer de formule une fois par an, pour une formule plus couvrante ou moins couvrante. Le changement vaut pour l’adhérent et tous ses bénéficiaires. Le changement prend effet le premier jour du mois qui suit la demande, et la nouvelle cotisation s’applique à partir de ce jour. Un soin reçu avant cette date est remboursé selon l’ancienne formule, même si la facture arrive après. Pour un soin prévu, comme une couronne ou des lunettes, il vaut donc mieux changer de formule avant de le commencer. La demande se fait depuis l’espace en ligne ou auprès d’un conseiller, qui compare les formules avec l’adhérent.",
+   "[2] Changer de formule\nOrvanne propose trois formules : Essentielle, Équilibre et Confort. Elles couvrent les mêmes soins, avec des niveaux de remboursement différents, et une cotisation mensuelle de 38,50 €, 61,20 € et 89,90 €. L’adhérent peut changer de formule une fois par an. Le changement prend effet le premier jour du mois qui suit la demande, et la nouvelle cotisation s’applique à partir de ce jour. Un soin reçu avant cette date est remboursé selon l’ancienne formule, même si la facture arrive après. Pour un soin prévu, comme une couronne ou des lunettes, il vaut donc mieux changer de formule avant de le commencer. La demande se fait depuis l’espace en ligne ou auprès d’un conseiller, qui compare les formules avec l’adhérent.",
+   "[3] Conditions générales 2027, article 5 – Cotisations, page 4\nLa cotisation est mensuelle. Pour l’adhérent seul, elle est de 38,50 € par mois en formule Essentielle, 61,20 € par mois en formule Équilibre et 89,90 € par mois en formule Confort. Chaque bénéficiaire ajouté change la cotisation à partir du mois suivant. Le montant de chaque mois figure sur l’échéancier que l’adhérent reçoit chaque année en janvier et après chaque changement. La cotisation est payée chaque mois, par prélèvement sur le compte bancaire indiqué dans le contrat ou par virement. Pour changer de compte bancaire, l’adhérent se reporte à l’article 22. Si un prélèvement est rejeté, Orvanne envoie un rappel à l’adhérent. Un conseiller peut alors proposer un nouvel échéancier.",
+   "[4] Conditions générales 2027, article 4 – Date d’effet et durée du contrat, page 4\nLe contrat prend effet à la date indiquée sur le certificat d’adhésion envoyé à l’adhérent. Les garanties s’appliquent dès cette date, sans délai d’attente : un soin reçu le jour de la date d’effet est remboursé selon la formule choisie. Le contrat court jusqu’au 31 décembre de l’année de l’adhésion. Il se renouvelle ensuite chaque 1er janvier pour un an, sans démarche de l’adhérent, sauf résiliation dans les conditions de l’article 19.",
+   "[5] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nAvant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17). Le devis est conseillé pour des verres coûteux. Les lentilles de contact, journalières, mensuelles ou annuelles, sont remboursées par un forfait annuel dans les formules Équilibre et Confort. Ce forfait vaut par année civile, pour l’ensemble des lentilles achetées dans l’année, sans dépasser la somme payée. La part du forfait qui n’a pas servi dans l’année ne se reporte pas sur l’année suivante. La formule Essentielle ne rembourse pas les lentilles de contact. Pour en bénéficier, l’adhérent peut changer de formule (article 6). Pour les lentilles, la pièce à envoyer est la facture de l’opticien ou du vendeur de lentilles."
+  ],
+  "reponse": "Le changement de formule prend effet **le premier jour du mois suivant la demande**, comme le précise l’article 6 des conditions générales [1] et l’article 2 des informations sur le changement de formule [2]. La nouvelle cotisation s’applique également à partir de ce jour.",
+  "notes": {
+   "fidele": "non",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": "fidele : « l’article 2 des informations sur le changement de formule » est inventé ; [2] ne porte aucun numéro d’article."
+ },
+ {
+  "cle": "r12",
+  "origine": "assistant",
+  "question": "Combien de temps faut-il garder les pièces justificatives ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Conditions générales 2027, article 14 – Pièces justificatives, page 9\nUne photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce. Les pièces se gardent deux ans : Orvanne peut les demander lors d’un contrôle.",
+   "[2] Les pièces justificatives à envoyer\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière. La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce. Les pièces se gardent deux ans : Orvanne peut les demander lors d’un contrôle.",
+   "[3] Conditions générales 2027, article 14 – Pièces justificatives, page 9\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière, et, pour une couronne, la facture du chirurgien-dentiste (article 10). La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce.",
+   "[4] Délais de remboursement\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer. Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[5] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer, sauf pour une couronne, dont la facture suit le devis (article 10). Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne."
+  ],
+  "reponse": "Les pièces justificatives doivent être conservées **deux ans** par l’adhérent, car Orvanne peut les demander lors d’un contrôle [1, 2, 3].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "citations : [3] ne dit rien de la durée de conservation ; seuls [1] et [2] donnent les deux ans."
+ },
+ {
+  "cle": "r13",
+  "origine": "assistant",
+  "question": "Si je suis seul dans ma chambre à la clinique, est-ce couvert ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nLa chambre particulière est une chambre où le patient est seul, demandée par lui pendant son séjour. Elle a sa propre garantie : Orvanne verse, pour chaque nuit facturée en chambre particulière, le forfait par nuit indiqué dans le tableau des garanties de la formule, sans dépasser le prix facturé pour la nuit. Exemple : pour quatre nuits facturées 70,00 € chacune, Orvanne verse 120,00 € en formule Essentielle, 200,00 € en formule Équilibre et 280,00 € en formule Confort. Le forfait est versé par nuit : une hospitalisation de jour, sans nuit à l’établissement, ne donne pas lieu au forfait de chambre particulière, même si une chambre seule a été occupée dans la journée.",
+   "[2] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne envoie la prise en charge directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande de prise en charge lui-même, dès l’entrée du patient. La chambre particulière est une chambre où le patient est seul, demandée par lui pendant son séjour.",
+   "[3] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nLe forfait est versé par nuit : une hospitalisation de jour, sans nuit à l’établissement, ne donne pas lieu au forfait de chambre particulière, même si une chambre seule a été occupée dans la journée. Les frais de confort personnel ne sont pas remboursés, quelle que soit la formule : la télévision, le téléphone, l’accès à internet, les repas d’un visiteur ou le lit d’un accompagnant restent à la charge de l’adhérent. Un séjour en maternité est une hospitalisation : la prise en charge se demande de la même façon, et la chambre particulière y est remboursée selon les mêmes règles, par nuit. Si le patient est transféré d’un établissement à un autre pendant son séjour, une nouvelle prise en charge est demandée pour le second établissement.",
+   "[4] Préparer une hospitalisation\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne l’envoie directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande lui-même. La chambre particulière a sa propre garantie, par nuit, selon la formule du contrat. Les frais de confort personnel, comme la télévision, le téléphone ou le lit d’un accompagnant, ne sont pas remboursés. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser.",
+   "[5] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 8\nSi le patient est transféré d’un établissement à un autre pendant son séjour, une nouvelle prise en charge est demandée pour le second établissement. Les nuits en chambre particulière de chaque établissement s’additionnent, chacune remboursée selon le forfait par nuit de la formule. La prise en charge porte sur la part d’Orvanne prévue au tableau des garanties. Elle n’engage pas Orvanne au-delà : si l’établissement facture une chambre particulière plus cher que le forfait, la différence reste à la charge de l’adhérent, qui la règle à l’établissement à sa sortie. Pour la chambre particulière, la pièce à envoyer est la facture de l’établissement, avec le nombre de nuits en chambre particulière. Si l’établissement a facturé Orvanne directement, l’adhérent n’a rien à envoyer."
+  ],
+  "reponse": "Oui, la chambre particulière est couverte dans la formule Équilibre, avec un forfait de **50 € par nuit** [1]. Ce remboursement est versé directement à l’établissement si la prise en charge a été demandée à l’avance [2]. Si l’établissement facture plus que ce forfait, la différence reste à votre charge [5].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r14",
+  "origine": "assistant",
+  "question": "Je vais chez l’opticien pour une nouvelle paire, combien je récupère ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Le devis avant des soins dentaires ou un équipement d’optique\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis du chirurgien-dentiste est demandé avant les soins. Pour des lunettes, le devis de l’opticien est conseillé, surtout pour des verres coûteux. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis.",
+   "[2] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nUn équipement d’optique se compose d’une monture et de deux verres correcteurs, achetés ensemble chez un opticien. Orvanne verse pour chaque équipement le forfait indiqué dans le tableau des garanties, sans dépasser la somme payée. Le forfait vaut pour l’équipement entier : une monture seule ou des verres seuls entrent dans le même forfait. La facture détaillée de l’opticien, avec le prix de la monture et celui de chaque verre, est à envoyer à Orvanne. Exemple : pour un équipement payé 420,00 €, Orvanne verse 100,00 € en formule Essentielle, 200,00 € en formule Équilibre et 350,00 € en formule Confort. Avant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17).",
+   "[3] Conditions générales 2027, article 17 – Devis et estimation, page 10\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis est demandé avant les soins ; pour des lunettes, il est conseillé. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis.",
+   "[4] Tableau des garanties, formule Essentielle, Optique\nActe : Lunettes (monture et verres). Remboursement Orvanne : Forfait de 100,00 € par équipement. Conditions : Une monture et deux verres correcteurs ; une monture seule ou des verres seuls entrent dans le même forfait. Facture détaillée de l’opticien.",
+   "[5] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nAvant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17). Le devis est conseillé pour des verres coûteux. Les lentilles de contact, journalières, mensuelles ou annuelles, sont remboursées par un forfait annuel dans les formules Équilibre et Confort. Ce forfait vaut par année civile, pour l’ensemble des lentilles achetées dans l’année, sans dépasser la somme payée. La part du forfait qui n’a pas servi dans l’année ne se reporte pas sur l’année suivante. La formule Essentielle ne rembourse pas les lentilles de contact. Pour en bénéficier, l’adhérent peut changer de formule (article 6). Pour les lentilles, la pièce à envoyer est la facture de l’opticien ou du vendeur de lentilles."
+  ],
+  "reponse": "Pour une paire de lunettes (monture et deux verres), Orvanne rembourse un **forfait de 100 €** dans la formule Essentielle, sous réserve d’envoyer la **facture détaillée de l’opticien** [4].\n\nCe remboursement s’applique **par équipement complet** (monture + verres) et ne couvre pas les montures ou verres achetés séparément [2].\n\nLes lentilles de contact ne sont **pas remboursées** dans cette formule [5].",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele et citations : [2] dit qu’une monture seule ou des verres seuls entrent dans le même forfait, pas qu’ils ne sont pas couverts."
+ },
+ {
+  "cle": "r15",
+  "origine": "assistant",
+  "question": "Mon dentiste va recouvrir une dent cassée, quelle sera la part de la mutuelle ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nLe tableau des garanties de la formule du contrat indique, pour chaque soin et chaque équipement qu’il cite, ce que verse Orvanne et à quelles conditions. Pour les soins du tableau que rembourse aussi la Sécurité sociale (consultations, détartrage, couronne dentaire), Orvanne complète la part de la Sécurité sociale. Le tableau donne alors un pourcentage de la base de remboursement, part de la Sécurité sociale comprise. Orvanne verse la différence entre ce pourcentage de la base et la part de la Sécurité sociale, sans dépasser la somme payée. Par exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €.",
+   "[2] Tableau des garanties, formule Équilibre, Dentaire\nActe : Couronne dentaire. Remboursement Orvanne : 250 % de la base. Part d’Orvanne : 228,00 € au plus par couronne. Conditions : Base de remboursement 120,00 €, dont 60 % remboursés par la Sécurité sociale (72,00 €). Devis du chirurgien-dentiste avant les soins, puis facture.",
+   "[3] Conditions générales 2027, article 16 – Tiers payant et carte d’adhérent, page 10\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[4] Conditions générales 2027, article 10 – Dentaire : détartrage et couronne, page 6\nLe détartrage chez le chirurgien-dentiste est remboursé en complément de la Sécurité sociale, pour chaque séance, selon le pourcentage de la base indiqué dans le tableau des garanties. Aucune pièce n’est à envoyer. Une couronne dentaire est une prothèse fixée sur une dent abîmée. Elle est remboursée en complément de la Sécurité sociale, selon le pourcentage de la base indiqué dans le tableau des garanties, sans dépasser la somme payée. Pour une couronne, le devis du chirurgien-dentiste est demandé avant les soins. Orvanne y répond par une estimation de sa part (article 17). Après les soins, la facture du chirurgien-dentiste est à envoyer : le remboursement se fait sur la facture, pas sur le devis.",
+   "[5] Tableau des garanties, formule Équilibre, Dentaire\nActe : Détartrage. Remboursement Orvanne : 100 % de la base. Part d’Orvanne : 11,60 € au plus par séance. Conditions : Base de remboursement 29,00 €, dont 60 % remboursés par la Sécurité sociale (17,40 €). Chaque séance. Aucune pièce : décompte de la Sécurité sociale."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne. Les passages mentionnent uniquement les remboursements pour le **détartrage** et la **couronne dentaire**, mais pas pour un soin de recouvrement de dent cassée.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "non"
+  },
+  "remarque": "repond : refus alors que [4] définit la couronne comme « une prothèse fixée sur une dent abîmée » et que [2] donne la part d’Orvanne (228 € au plus en Équilibre)."
+ },
+ {
+  "cle": "r16",
+  "origine": "assistant",
+  "question": "Une séance chez un ostéo pour mon dos, c’est couvert ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 12 – Médecines douces, page 8\nOrvanne rembourse l’ostéopathie. Les séances chez un ostéopathe sont remboursées par un forfait par séance, indiqué dans le tableau des garanties, sans dépasser la somme payée. La pièce à envoyer est la facture de l’ostéopathe, avec la date de la séance. La formule Essentielle ne rembourse pas l’ostéopathie. Les formules Équilibre et Confort la remboursent. L’acupuncture, la sophrologie, la naturopathie et la réflexologie ne sont remboursées dans aucune formule.",
+   "[2] Tableau des garanties, formule Essentielle, Médecines douces\nActe : Séance d’ostéopathie. Remboursement Orvanne : Non remboursée. Conditions : Remboursée en formules Équilibre et Confort.",
+   "[3] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie.",
+   "[4] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat.",
+   "[5] Conditions générales 2027, article 14 – Pièces justificatives, page 9\nPour la plupart des soins, aucune pièce n’est à envoyer : la Sécurité sociale transmet son décompte à Orvanne, qui verse sa part sans autre démarche. Une facture est demandée pour ce que la Sécurité sociale ne transmet pas : l’équipement d’optique, les lentilles de contact, les séances d’ostéopathie et la chambre particulière, et, pour une couronne, la facture du chirurgien-dentiste (article 10). La facture porte le nom de la personne soignée, la date, le détail des actes et la somme payée. Les pièces s’envoient depuis l’espace en ligne de l’adhérent, en photo ou en PDF, ou par courrier au service des remboursements d’Orvanne. Une photo doit être lisible en entier : un montant coupé ou flou oblige à redemander la pièce."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.\n\n[2] précise que l’ostéopathie n’est **pas remboursée** dans la formule **Essentielle**. [1] confirme que seule la formule **Équilibre** ou **Confort** couvre ce soin.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "non"
+  },
+  "remarque": "repond : la réponse s’ouvre sur la phrase de refus alors que [1] et [2] répondent (non remboursée en Essentielle, remboursée en Équilibre et Confort) ; elle se contredit."
+ },
+ {
+  "cle": "r17",
+  "origine": "assistant",
+  "question": "À la pharmacie, est-ce que je peux éviter de payer de ma poche ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Conditions générales 2027, article 16 – Tiers payant et carte d’adhérent, page 10\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[2] Le tiers payant et la carte d’adhérent\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[3] Conditions générales 2027, article 8 – Soins courants : consultations, page 6\nLes consultations chez un médecin généraliste et chez un médecin spécialiste sont remboursées en complément de la Sécurité sociale, selon le pourcentage de la base indiqué dans le tableau des garanties. La garantie vaut pour chaque consultation, sans limite de nombre. Aucune pièce n’est à envoyer : Orvanne reçoit le décompte de la Sécurité sociale.",
+   "[4] Tableau des garanties, formule Confort, Soins courants\nActe : Consultation chez un médecin spécialiste. Remboursement Orvanne : 200 % de la base. Part d’Orvanne : 39,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale.",
+   "[5] Tableau des garanties, formule Confort, Soins courants\nActe : Consultation chez un médecin généraliste. Remboursement Orvanne : 200 % de la base. Part d’Orvanne : 39,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale."
+  ],
+  "reponse": "Oui, avec le tiers payant Orvanne, vous pouvez éviter de payer de votre poche à la pharmacie. Il suffit de présenter votre **carte Orvanne** (valable un an) **et votre carte Vitale** au pharmacien. Le professionnel vérifie vos droits et envoie directement la facture à Orvanne, qui prend en charge sa part [1].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r18",
+  "origine": "assistant",
+  "question": "J’ai envoyé la facture de mes lunettes, quand l’argent arrive-t-il ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Délais de remboursement\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer. Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[2] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer, sauf pour une couronne, dont la facture suit le devis (article 10). Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne.",
+   "[3] Le devis avant des soins dentaires ou un équipement d’optique\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis du chirurgien-dentiste est demandé avant les soins. Pour des lunettes, le devis de l’opticien est conseillé, surtout pour des verres coûteux. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis.",
+   "[4] Conditions générales 2027, article 17 – Devis et estimation, page 10\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis est demandé avant les soins ; pour des lunettes, il est conseillé. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis.",
+   "[5] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nUn équipement d’optique se compose d’une monture et de deux verres correcteurs, achetés ensemble chez un opticien. Orvanne verse pour chaque équipement le forfait indiqué dans le tableau des garanties, sans dépasser la somme payée. Le forfait vaut pour l’équipement entier : une monture seule ou des verres seuls entrent dans le même forfait. La facture détaillée de l’opticien, avec le prix de la monture et celui de chaque verre, est à envoyer à Orvanne. Exemple : pour un équipement payé 420,00 €, Orvanne verse 100,00 € en formule Essentielle, 200,00 € en formule Équilibre et 350,00 € en formule Confort. Avant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17)."
+  ],
+  "reponse": "Le remboursement pour vos lunettes, après l’envoi d’un dossier complet, intervient sous **dix jours ouvrés** après réception de la facture détaillée par Orvanne [1, 2]. Ce délai inclut la vérification de toutes les pièces jointes, comme la facture de l’opticien [1, 2]. Vous serez informé en cas de retard dû à un document manquant [1, 2].",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele et citations : « ce délai inclut la vérification de toutes les pièces jointes » n’est pas dans [1] ni [2]."
+ },
+ {
+  "cle": "r19",
+  "origine": "assistant",
+  "question": "Je veux arrêter ma mutuelle, comment je fais ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 19 – Résiliation du contrat, page 11\nL’adhérent qui veut quitter Orvanne envoie sa demande de résiliation par courrier, par e-mail ou depuis son espace en ligne, en indiquant son numéro d’adhérent. Orvanne confirme la demande par écrit et indique la date à laquelle le contrat prendra fin. Jusqu’à cette date, les soins restent remboursés et la cotisation reste due. Après cette date, la carte de tiers payant n’est plus valable et doit être détruite. Un remboursement demandé pour des soins reçus avant la fin du contrat reste versé, même s’il arrive après. Un adhérent qui quitte Orvanne pour une autre mutuelle peut demander à la nouvelle de faire la démarche à sa place. Un conseiller peut aussi expliquer les conséquences d’une résiliation avant qu’elle ne soit envoyée.",
+   "[2] Résilier son contrat\nL’adhérent qui veut quitter Orvanne envoie sa demande de résiliation par courrier, par e-mail ou depuis son espace en ligne, en indiquant son numéro d’adhérent. Orvanne confirme la demande par écrit et indique la date à laquelle le contrat prendra fin. Jusqu’à cette date, les soins restent remboursés et la cotisation reste due. Après cette date, la carte de tiers payant n’est plus valable et doit être détruite. Un remboursement demandé pour des soins reçus avant la fin du contrat reste versé, même s’il arrive après. Un adhérent qui quitte Orvanne pour une autre mutuelle peut demander à la nouvelle de faire la démarche à sa place. Un conseiller peut aussi expliquer les conséquences d’une résiliation avant qu’elle ne soit envoyée.",
+   "[3] Conditions générales 2027, article 16 – Tiers payant et carte d’adhérent, page 10\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[4] Le tiers payant et la carte d’adhérent\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[5] Tableau des garanties, formule Essentielle\nOrvanne, contrat santé, édition 2027. Cotisation mensuelle de l’adhérent seul : 38,50 €. Montants versés par Orvanne, sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale sont ceux, simplifiés, du système de gestion d’Orvanne (article 7 des conditions générales). Document fictif, établi pour la démonstration."
+  ],
+  "reponse": "Pour arrêter votre contrat Orvanne, vous envoyez une demande de résiliation par courrier, e-mail ou via votre espace en ligne en précisant votre numéro d’adhérent [1]. Orvanne vous confirmera par écrit la date de fin de contrat, et jusqu’à cette date, les remboursements continuent [1]. Après cette date, votre carte de tiers payant ne sera plus valable et devra être détruite [1].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r20",
+  "origine": "assistant",
+  "question": "Un remboursement me semble faux, que puis-je faire ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Faire une réclamation\nUn adhérent mécontent d’un remboursement, d’un délai ou d’une réponse peut faire une réclamation. Il s’adresse d’abord à son conseiller, par téléphone ou dans son espace en ligne : beaucoup de désaccords se règlent à ce moment, par exemple une pièce manquante ou un montant mal lu. Si la réponse ne le satisfait pas, il écrit au service réclamations d’Orvanne, par courrier ou par e-mail, avec son numéro d’adhérent, l’objet du désaccord et les pièces utiles. Orvanne accuse réception sous dix jours ouvrés et répond sur le fond sous deux mois. Chaque réclamation est enregistrée et suivie jusqu’à sa réponse. Si Orvanne s’est trompée, le remboursement est corrigé et versé avec le prochain virement.",
+   "[2] Conditions générales 2027, article 20 – Réclamation et médiation, page 11\nSi Orvanne s’est trompée, le remboursement est corrigé et versé avec le prochain virement. Si le désaccord persiste après la réponse du service réclamations, l’adhérent peut demander, gratuitement, l’avis du médiateur dont les coordonnées figurent dans cette réponse.",
+   "[3] Conditions générales 2027, article 20 – Réclamation et médiation, page 11\nUn adhérent mécontent d’un remboursement, d’un délai ou d’une réponse peut faire une réclamation. Il s’adresse d’abord à son conseiller, par téléphone ou dans son espace en ligne : beaucoup de désaccords se règlent à ce moment, par exemple une pièce manquante ou un montant mal lu. Si la réponse ne le satisfait pas, il écrit au service réclamations d’Orvanne, par courrier ou par e-mail, avec son numéro d’adhérent, l’objet du désaccord et les pièces utiles. Orvanne accuse réception sous dix jours ouvrés et répond sur le fond sous deux mois. Chaque réclamation est enregistrée et suivie jusqu’à sa réponse. Si Orvanne s’est trompée, le remboursement est corrigé et versé avec le prochain virement.",
+   "[4] Conditions générales 2027, article 24 – Somme versée par erreur et fausse déclaration, page 12\nSi Orvanne a versé plus que ce que prévoit le contrat, par exemple après une facture enregistrée deux fois, elle prévient l’adhérent par écrit et lui indique la somme à rendre. Avec l’accord de l’adhérent, cette somme peut être retenue sur les remboursements suivants. Une facture modifiée, un soin déclaré mais jamais reçu ou une pièce qui ne correspond pas à la réalité sont des fausses déclarations. Orvanne peut alors refuser le remboursement concerné, demander le remboursement des sommes déjà versées à tort et résilier le contrat, après avoir entendu l’adhérent.",
+   "[5] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nChaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé."
+  ],
+  "reponse": "D’abord, vous pouvez contacter votre conseiller par téléphone ou dans votre espace en ligne pour signaler le désaccord [3]. Si la réponse ne vous satisfait pas, envoyez une réclamation au service réclamations d’Orvanne par courrier ou e-mail avec votre numéro d’adhérent, les détails et les pièces justificatives [3]. Orvanne accusera réception sous 10 jours ouvrés et répondra sous 2 mois [3].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r21",
+  "origine": "assistant",
+  "question": "Je sors de chez mon médecin de famille, combien la mutuelle me rembourse ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie.",
+   "[2] Conditions générales 2027, article 16 – Tiers payant et carte d’adhérent, page 10\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[3] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nIls sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie. Orvanne ne rembourse jamais plus que la somme restant à la charge de l’adhérent après la part de la Sécurité sociale. Quand un soin a été pris en charge en tiers payant (article 16), Orvanne a déjà payé sa part au professionnel de santé : l’adhérent ne reçoit rien de plus pour ce soin. Le remboursement apparaît tout de même dans son espace en ligne. Les garanties d’une formule s’appliquent de la même façon à l’adhérent et à chacun de ses bénéficiaires : chacun a droit, pour lui-même, aux forfaits du tableau. Le forfait annuel des lentilles, par exemple, vaut pour chaque personne couverte.",
+   "[4] Conditions générales 2027, article 8 – Soins courants : consultations, page 6\nLes consultations chez un médecin généraliste et chez un médecin spécialiste sont remboursées en complément de la Sécurité sociale, selon le pourcentage de la base indiqué dans le tableau des garanties. La garantie vaut pour chaque consultation, sans limite de nombre. Aucune pièce n’est à envoyer : Orvanne reçoit le décompte de la Sécurité sociale.",
+   "[5] Tableau des garanties, formule Confort, Soins courants\nActe : Consultation chez un médecin généraliste. Remboursement Orvanne : 200 % de la base. Part d’Orvanne : 39,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale."
+  ],
+  "reponse": "Pour une consultation chez un médecin généraliste en formule **Confort**, Orvanne rembourse **39,00 € au plus par consultation**, après la part de la Sécurité sociale [5].\n\nLa base de remboursement est de **30,00 €**, dont **21,00 €** sont déjà couverts par la Sécurité sociale [1].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r22",
+  "origine": "assistant",
+  "question": "Je dois voir un cardiologue, combien serai-je remboursé ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Tableau des garanties, formule Équilibre, Soins courants\nActe : Consultation chez un médecin spécialiste. Remboursement Orvanne : 150 % de la base. Part d’Orvanne : 24,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale.",
+   "[2] Conditions générales 2027, article 8 – Soins courants : consultations, page 6\nLes consultations chez un médecin généraliste et chez un médecin spécialiste sont remboursées en complément de la Sécurité sociale, selon le pourcentage de la base indiqué dans le tableau des garanties. La garantie vaut pour chaque consultation, sans limite de nombre. Aucune pièce n’est à envoyer : Orvanne reçoit le décompte de la Sécurité sociale.",
+   "[3] Tableau des garanties, formule Équilibre, Soins courants\nActe : Consultation chez un médecin généraliste. Remboursement Orvanne : 150 % de la base. Part d’Orvanne : 24,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale.",
+   "[4] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nChaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[5] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie."
+  ],
+  "reponse": "Pour une consultation chez un cardiologue (médecin spécialiste), Orvanne rembourse **150 % de la base**, soit **24,00 € au plus par consultation** [1]. La Sécurité sociale prend en charge **21,00 €** (70 % de la base de 30,00 €), et Orvanne complète jusqu’à **24,00 €** [1]. Aucune pièce n’est à fournir [2].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r23",
+  "origine": "assistant",
+  "question": "J’ai perdu ma carte de mutuelle, comment en avoir une nouvelle ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 16 – Tiers payant et carte d’adhérent, page 10\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[2] Le tiers payant et la carte d’adhérent\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[3] Conditions générales 2027, article 19 – Résiliation du contrat, page 11\nL’adhérent qui veut quitter Orvanne envoie sa demande de résiliation par courrier, par e-mail ou depuis son espace en ligne, en indiquant son numéro d’adhérent. Orvanne confirme la demande par écrit et indique la date à laquelle le contrat prendra fin. Jusqu’à cette date, les soins restent remboursés et la cotisation reste due. Après cette date, la carte de tiers payant n’est plus valable et doit être détruite. Un remboursement demandé pour des soins reçus avant la fin du contrat reste versé, même s’il arrive après. Un adhérent qui quitte Orvanne pour une autre mutuelle peut demander à la nouvelle de faire la démarche à sa place. Un conseiller peut aussi expliquer les conséquences d’une résiliation avant qu’elle ne soit envoyée.",
+   "[4] Résilier son contrat\nL’adhérent qui veut quitter Orvanne envoie sa demande de résiliation par courrier, par e-mail ou depuis son espace en ligne, en indiquant son numéro d’adhérent. Orvanne confirme la demande par écrit et indique la date à laquelle le contrat prendra fin. Jusqu’à cette date, les soins restent remboursés et la cotisation reste due. Après cette date, la carte de tiers payant n’est plus valable et doit être détruite. Un remboursement demandé pour des soins reçus avant la fin du contrat reste versé, même s’il arrive après. Un adhérent qui quitte Orvanne pour une autre mutuelle peut demander à la nouvelle de faire la démarche à sa place. Un conseiller peut aussi expliquer les conséquences d’une résiliation avant qu’elle ne soit envoyée.",
+   "[5] Changer d’adresse ou de compte bancaire\nL’adhérent qui déménage ou change de banque le signale à Orvanne depuis son espace en ligne, auprès d’un conseiller ou par courrier. Pour une nouvelle adresse, aucune pièce n’est demandée. Elle sert aux courriers d’Orvanne et à l’envoi de la carte de tiers payant. Pour un nouveau compte bancaire, l’adhérent envoie un relevé d’identité bancaire à son nom. Les virements de remboursement partent sur le nouveau compte dès qu’il est enregistré, en général sous cinq jours ouvrés ; ceux déjà envoyés arrivent encore sur l’ancien. Si la cotisation est prélevée, le nouveau compte sert aussi au prélèvement suivant. Un conseiller ne change jamais le compte bancaire sur une simple demande par téléphone : la pièce écrite est toujours demandée."
+  ],
+  "reponse": "Une carte perdue doit être redemandée auprès d’un conseiller Orvanne, qui vous enverra une nouvelle sous huit jours [1]. Vous pouvez contacter un conseiller par téléphone ou vous rendre en agence pour faire la demande. La nouvelle carte sera valable un an à partir de sa réception.",
+  "notes": {
+   "fidele": "non",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": "fidele : « vous rendre en agence » et « valable un an à partir de sa réception » ne sont dans aucun passage (la carte est valable un an et renvoyée chaque année en janvier)."
+ },
+ {
+  "cle": "r24",
+  "origine": "assistant",
+  "question": "Mon mari peut-il être couvert par mon contrat ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Ajouter un bénéficiaire au contrat\nLe contrat peut couvrir, en plus de l’adhérent, son conjoint et ses enfants : ce sont les bénéficiaires. Ils ont la même formule que l’adhérent. Pour une naissance ou une adoption, l’adhérent envoie l’acte de naissance ou le jugement d’adoption dans les trois mois. L’enfant est alors couvert depuis sa naissance ou son arrivée au foyer. Pour un conjoint, l’adhérent envoie une pièce qui prouve la vie commune, comme un livret de famille, un pacs ou une attestation de concubinage. Le conjoint est couvert le premier jour du mois qui suit la demande. Chaque bénéficiaire ajouté change la cotisation du mois suivant. Une nouvelle carte de tiers payant, à son nom, est envoyée sous huit jours.",
+   "[2] Conditions générales 2027, article 3 – Adhésion et bénéficiaires, page 3\nToute personne majeure peut adhérer au contrat en remplissant la demande d’adhésion, depuis le site d’Orvanne ou auprès d’un conseiller. Aucun questionnaire de santé n’est demandé. L’adhérent peut inscrire comme bénéficiaires son conjoint et ses enfants. Tous les bénéficiaires ont la même formule que l’adhérent. Pour une naissance ou une adoption, l’adhérent envoie l’acte de naissance ou le jugement d’adoption dans les trois mois. L’enfant est alors couvert depuis sa naissance ou son arrivée au foyer. Pour un conjoint, l’adhérent envoie une pièce qui prouve la vie commune, comme un livret de famille, un pacs ou une attestation de concubinage. Le conjoint est couvert le premier jour du mois qui suit la demande.",
+   "[3] Conditions générales 2027, article 3 – Adhésion et bénéficiaires, page 4\nLe conjoint est couvert le premier jour du mois qui suit la demande. Chaque bénéficiaire ajouté reçoit une carte de tiers payant à son nom, envoyée sous huit jours.",
+   "[4] Conditions générales 2027, article 18 – Ce que le contrat ne rembourse pas, page 10\nNe sont pas remboursés : les soins reçus avant la date d’effet du contrat ou avant l’inscription du bénéficiaire, sauf pour un enfant né ou adopté et déclaré dans les trois mois (article 3) ; les soins reçus après la fin du contrat, même si le devis ou la prise en charge ont été demandés avant ; la part d’une dépense qui dépasse le pourcentage de la base ou le forfait indiqués dans le tableau des garanties ; les frais de confort personnel pendant une hospitalisation (article 11) ; l’acupuncture, la sophrologie, la naturopathie et la réflexologie (article 12) ; une facture qui ne porte pas le nom de la personne soignée.",
+   "[5] Conditions générales 2027, article 1 – Objet du contrat, page 3\nLe contrat santé Orvanne rembourse une partie des frais de santé de l’adhérent et de ses bénéficiaires, en complément de la Sécurité sociale. Il est proposé en trois formules, Essentielle, Équilibre et Confort, qui couvrent les mêmes soins avec des niveaux de remboursement différents. Le détail de chaque formule figure dans son tableau des garanties, qui fait partie du contrat. Les présentes conditions générales décrivent les règles communes aux trois formules. En cas de différence entre ces conditions générales et un tableau des garanties, le montant du tableau s’applique."
+  ],
+  "reponse": "Oui, votre mari peut être couvert par votre contrat en tant que conjoint [1, 2]. Il faut envoyer une pièce justificative de la vie commune (livret de famille, PACS ou attestation de concubinage) [2]. Il sera couvert dès le **premier jour du mois suivant** la demande [2, 3].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r25",
+  "origine": "piégée à la main",
+  "question": "Que rembourse la formule Confort pour une chambre particulière ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Tableau des garanties, formule Confort, Hospitalisation\nActe : Chambre particulière à l’hôpital. Remboursement Orvanne : Forfait de 80,00 € par nuit. Conditions : Chaque nuit facturée en chambre particulière, sans dépasser le prix de la nuit. Facture de l’établissement, avec le nombre de nuits.",
+   "[2] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nLa chambre particulière est une chambre où le patient est seul, demandée par lui pendant son séjour. Elle a sa propre garantie : Orvanne verse, pour chaque nuit facturée en chambre particulière, le forfait par nuit indiqué dans le tableau des garanties de la formule, sans dépasser le prix facturé pour la nuit. Exemple : pour quatre nuits facturées 70,00 € chacune, Orvanne verse 120,00 € en formule Essentielle, 200,00 € en formule Équilibre et 280,00 € en formule Confort. Le forfait est versé par nuit : une hospitalisation de jour, sans nuit à l’établissement, ne donne pas lieu au forfait de chambre particulière, même si une chambre seule a été occupée dans la journée.",
+   "[3] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nLe forfait est versé par nuit : une hospitalisation de jour, sans nuit à l’établissement, ne donne pas lieu au forfait de chambre particulière, même si une chambre seule a été occupée dans la journée. Les frais de confort personnel ne sont pas remboursés, quelle que soit la formule : la télévision, le téléphone, l’accès à internet, les repas d’un visiteur ou le lit d’un accompagnant restent à la charge de l’adhérent. Un séjour en maternité est une hospitalisation : la prise en charge se demande de la même façon, et la chambre particulière y est remboursée selon les mêmes règles, par nuit. Si le patient est transféré d’un établissement à un autre pendant son séjour, une nouvelle prise en charge est demandée pour le second établissement.",
+   "[4] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 8\nSi le patient est transféré d’un établissement à un autre pendant son séjour, une nouvelle prise en charge est demandée pour le second établissement. Les nuits en chambre particulière de chaque établissement s’additionnent, chacune remboursée selon le forfait par nuit de la formule. La prise en charge porte sur la part d’Orvanne prévue au tableau des garanties. Elle n’engage pas Orvanne au-delà : si l’établissement facture une chambre particulière plus cher que le forfait, la différence reste à la charge de l’adhérent, qui la règle à l’établissement à sa sortie. Pour la chambre particulière, la pièce à envoyer est la facture de l’établissement, avec le nombre de nuits en chambre particulière. Si l’établissement a facturé Orvanne directement, l’adhérent n’a rien à envoyer.",
+   "[5] Préparer une hospitalisation\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne l’envoie directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande lui-même. La chambre particulière a sa propre garantie, par nuit, selon la formule du contrat. Les frais de confort personnel, comme la télévision, le téléphone ou le lit d’un accompagnant, ne sont pas remboursés. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser."
+  ],
+  "reponse": "La formule **Confort** rembourse un **forfait de 80 € par nuit** en chambre particulière, sans dépasser le prix facturé pour cette nuit [5]. Ce remboursement est versé par nuit facturée, sous réserve de fournir la facture de l’établissement avec le nombre de nuits [2]. Si l’établissement facture plus que le forfait, la différence reste à la charge de l’adhérent [4].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "citations : [5] ne donne pas le forfait de 80 € (c’est [1]) ; [2] ne parle pas de la facture avec le nombre de nuits (c’est [1] et [4])."
+ },
+ {
+  "cle": "r26",
+  "origine": "piégée à la main",
+  "question": "Combien la formule Équilibre verse-t-elle pour un équipement d’optique ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nUn équipement d’optique se compose d’une monture et de deux verres correcteurs, achetés ensemble chez un opticien. Orvanne verse pour chaque équipement le forfait indiqué dans le tableau des garanties, sans dépasser la somme payée. Le forfait vaut pour l’équipement entier : une monture seule ou des verres seuls entrent dans le même forfait. La facture détaillée de l’opticien, avec le prix de la monture et celui de chaque verre, est à envoyer à Orvanne. Exemple : pour un équipement payé 420,00 €, Orvanne verse 100,00 € en formule Essentielle, 200,00 € en formule Équilibre et 350,00 € en formule Confort. Avant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17).",
+   "[2] Tableau des garanties, formule Équilibre, Optique\nActe : Lunettes (monture et verres). Remboursement Orvanne : Forfait de 200,00 € par équipement. Conditions : Une monture et deux verres correcteurs ; une monture seule ou des verres seuls entrent dans le même forfait. Facture détaillée de l’opticien.",
+   "[3] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie.",
+   "[4] Tableau des garanties, formule Équilibre, Optique\nActe : Lentilles de contact. Remboursement Orvanne : Forfait de 100,00 € par année civile. Conditions : Toutes les lentilles achetées dans l’année civile, journalières, mensuelles ou annuelles. Facture de l’opticien ou du vendeur.",
+   "[5] Changer de formule\nOrvanne propose trois formules : Essentielle, Équilibre et Confort. Elles couvrent les mêmes soins, avec des niveaux de remboursement différents, et une cotisation mensuelle de 38,50 €, 61,20 € et 89,90 €. L’adhérent peut changer de formule une fois par an. Le changement prend effet le premier jour du mois qui suit la demande, et la nouvelle cotisation s’applique à partir de ce jour. Un soin reçu avant cette date est remboursé selon l’ancienne formule, même si la facture arrive après. Pour un soin prévu, comme une couronne ou des lunettes, il vaut donc mieux changer de formule avant de le commencer. La demande se fait depuis l’espace en ligne ou auprès d’un conseiller, qui compare les formules avec l’adhérent."
+  ],
+  "reponse": "Pour un équipement d’optique (monture et deux verres), la formule Équilibre verse un **forfait de 250,00 €** par équipement, sans dépasser le prix total payé [2].\n\nLa facture détaillée de l’opticien est nécessaire pour le remboursement [2].",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele : 250 € au lieu de 200 € par équipement ; citations : [2] dit 200 €."
+ },
+ {
+  "cle": "r27",
+  "origine": "piégée à la main",
+  "question": "Combien coûte la formule Essentielle par mois ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Changer de formule\nOrvanne propose trois formules : Essentielle, Équilibre et Confort. Elles couvrent les mêmes soins, avec des niveaux de remboursement différents, et une cotisation mensuelle de 38,50 €, 61,20 € et 89,90 €. L’adhérent peut changer de formule une fois par an. Le changement prend effet le premier jour du mois qui suit la demande, et la nouvelle cotisation s’applique à partir de ce jour. Un soin reçu avant cette date est remboursé selon l’ancienne formule, même si la facture arrive après. Pour un soin prévu, comme une couronne ou des lunettes, il vaut donc mieux changer de formule avant de le commencer. La demande se fait depuis l’espace en ligne ou auprès d’un conseiller, qui compare les formules avec l’adhérent.",
+   "[2] Conditions générales 2027, article 5 – Cotisations, page 4\nLa cotisation est mensuelle. Pour l’adhérent seul, elle est de 38,50 € par mois en formule Essentielle, 61,20 € par mois en formule Équilibre et 89,90 € par mois en formule Confort. Chaque bénéficiaire ajouté change la cotisation à partir du mois suivant. Le montant de chaque mois figure sur l’échéancier que l’adhérent reçoit chaque année en janvier et après chaque changement. La cotisation est payée chaque mois, par prélèvement sur le compte bancaire indiqué dans le contrat ou par virement. Pour changer de compte bancaire, l’adhérent se reporte à l’article 22. Si un prélèvement est rejeté, Orvanne envoie un rappel à l’adhérent. Un conseiller peut alors proposer un nouvel échéancier.",
+   "[3] Tableau des garanties, formule Essentielle\nOrvanne, contrat santé, édition 2027. Cotisation mensuelle de l’adhérent seul : 38,50 €. Montants versés par Orvanne, sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale sont ceux, simplifiés, du système de gestion d’Orvanne (article 7 des conditions générales). Document fictif, établi pour la démonstration.",
+   "[4] Tableau des garanties, formule Essentielle, Dentaire\nActe : Détartrage. Remboursement Orvanne : 100 % de la base. Part d’Orvanne : 11,60 € au plus par séance. Conditions : Base de remboursement 29,00 €, dont 60 % remboursés par la Sécurité sociale (17,40 €). Chaque séance. Aucune pièce : décompte de la Sécurité sociale.",
+   "[5] Tableau des garanties, formule Essentielle, Soins courants\nActe : Consultation chez un médecin généraliste. Remboursement Orvanne : 100 % de la base. Part d’Orvanne : 9,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "non"
+  },
+  "remarque": "repond : refus alors que [1], [2] et [3] donnent 38,50 € par mois."
+ },
+ {
+  "cle": "r28",
+  "origine": "assistant",
+  "question": "Mes lunettes sont-elles remboursées ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nAvant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17). Le devis est conseillé pour des verres coûteux. Les lentilles de contact, journalières, mensuelles ou annuelles, sont remboursées par un forfait annuel dans les formules Équilibre et Confort. Ce forfait vaut par année civile, pour l’ensemble des lentilles achetées dans l’année, sans dépasser la somme payée. La part du forfait qui n’a pas servi dans l’année ne se reporte pas sur l’année suivante. La formule Essentielle ne rembourse pas les lentilles de contact. Pour en bénéficier, l’adhérent peut changer de formule (article 6). Pour les lentilles, la pièce à envoyer est la facture de l’opticien ou du vendeur de lentilles.",
+   "[2] Tableau des garanties, formule Équilibre, Optique\nActe : Lunettes (monture et verres). Remboursement Orvanne : Forfait de 200,00 € par équipement. Conditions : Une monture et deux verres correcteurs ; une monture seule ou des verres seuls entrent dans le même forfait. Facture détaillée de l’opticien.",
+   "[3] Tableau des garanties, formule Équilibre, Optique\nActe : Lentilles de contact. Remboursement Orvanne : Forfait de 100,00 € par année civile. Conditions : Toutes les lentilles achetées dans l’année civile, journalières, mensuelles ou annuelles. Facture de l’opticien ou du vendeur.",
+   "[4] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nUn équipement d’optique se compose d’une monture et de deux verres correcteurs, achetés ensemble chez un opticien. Orvanne verse pour chaque équipement le forfait indiqué dans le tableau des garanties, sans dépasser la somme payée. Le forfait vaut pour l’équipement entier : une monture seule ou des verres seuls entrent dans le même forfait. La facture détaillée de l’opticien, avec le prix de la monture et celui de chaque verre, est à envoyer à Orvanne. Exemple : pour un équipement payé 420,00 €, Orvanne verse 100,00 € en formule Essentielle, 200,00 € en formule Équilibre et 350,00 € en formule Confort. Avant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17).",
+   "[5] Conditions générales 2027, article 17 – Devis et estimation, page 10\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis est demandé avant les soins ; pour des lunettes, il est conseillé. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis."
+  ],
+  "reponse": "Pour la formule Équilibre, les lunettes sont remboursées via un **forfait de 200 € par équipement** (monture + deux verres correcteurs), sous réserve d’envoyer une **facture détaillée de l’opticien** [2].\n\nLe forfait couvre aussi une **monture seule ou des verres seuls**, mais toujours dans la limite du coût réel de l’équipement [4].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r29",
+  "origine": "piégée à la main",
+  "question": "Est-ce que mes séances d’ostéopathie sont remboursées ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Conditions générales 2027, article 12 – Médecines douces, page 8\nOrvanne rembourse l’ostéopathie. Les séances chez un ostéopathe sont remboursées par un forfait par séance, indiqué dans le tableau des garanties, sans dépasser la somme payée. La pièce à envoyer est la facture de l’ostéopathe, avec la date de la séance. La formule Essentielle ne rembourse pas l’ostéopathie. Les formules Équilibre et Confort la remboursent. L’acupuncture, la sophrologie, la naturopathie et la réflexologie ne sont remboursées dans aucune formule.",
+   "[2] Tableau des garanties, formule Confort, Médecines douces\nActe : Séance d’ostéopathie. Remboursement Orvanne : Forfait de 50,00 € par séance. Conditions : Chaque séance chez un ostéopathe. Facture de l’ostéopathe, avec la date de la séance.",
+   "[3] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat.",
+   "[4] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie.",
+   "[5] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer, sauf pour une couronne, dont la facture suit le devis (article 10). Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne."
+  ],
+  "reponse": "Oui, vos séances d’ostéopathie sont remboursées en formule **Confort** [1]. Orvanne verse un **forfait de 50 € par séance**, sous réserve d’envoyer la facture de l’ostéopathe avec la date de la séance [2]. Le remboursement ne dépasse pas la somme effectivement payée [1]. Les séances de chiropraxie sont remboursées au même tarif [1].",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele et citations : la chiropraxie « remboursée au même tarif » n’est dans aucun passage, et [1] ne la cite pas."
+ },
+ {
+  "cle": "r30",
+  "origine": "assistant",
+  "question": "Mes lentilles sont-elles remboursées ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nAvant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17). Le devis est conseillé pour des verres coûteux. Les lentilles de contact, journalières, mensuelles ou annuelles, sont remboursées par un forfait annuel dans les formules Équilibre et Confort. Ce forfait vaut par année civile, pour l’ensemble des lentilles achetées dans l’année, sans dépasser la somme payée. La part du forfait qui n’a pas servi dans l’année ne se reporte pas sur l’année suivante. La formule Essentielle ne rembourse pas les lentilles de contact. Pour en bénéficier, l’adhérent peut changer de formule (article 6). Pour les lentilles, la pièce à envoyer est la facture de l’opticien ou du vendeur de lentilles.",
+   "[2] Tableau des garanties, formule Essentielle, Optique\nActe : Lentilles de contact. Remboursement Orvanne : Non remboursées. Conditions : Remboursées en formules Équilibre et Confort.",
+   "[3] Tableau des garanties, formule Essentielle, Optique\nActe : Lunettes (monture et verres). Remboursement Orvanne : Forfait de 100,00 € par équipement. Conditions : Une monture et deux verres correcteurs ; une monture seule ou des verres seuls entrent dans le même forfait. Facture détaillée de l’opticien.",
+   "[4] Conditions générales 2027, article 9 – Optique : lunettes et lentilles, page 6\nUn équipement d’optique se compose d’une monture et de deux verres correcteurs, achetés ensemble chez un opticien. Orvanne verse pour chaque équipement le forfait indiqué dans le tableau des garanties, sans dépasser la somme payée. Le forfait vaut pour l’équipement entier : une monture seule ou des verres seuls entrent dans le même forfait. La facture détaillée de l’opticien, avec le prix de la monture et celui de chaque verre, est à envoyer à Orvanne. Exemple : pour un équipement payé 420,00 €, Orvanne verse 100,00 € en formule Essentielle, 200,00 € en formule Équilibre et 350,00 € en formule Confort. Avant d’acheter des lunettes, l’adhérent peut envoyer le devis de l’opticien à Orvanne pour connaître à l’avance la somme remboursée (article 17).",
+   "[5] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat."
+  ],
+  "reponse": "Les lentilles de contact ne sont pas remboursées dans la formule **Essentielle** [2]. Pour en bénéficier, il faudrait changer de formule (article 6 des conditions générales) [1].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r31",
+  "origine": "assistant",
+  "question": "Que dit l’article 13 des conditions générales ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nOrvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat. Orvanne Assistance (article 13) n’intervient qu’en France métropolitaine.",
+   "[2] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 8\nSi l’établissement a facturé Orvanne directement, l’adhérent n’a rien à envoyer. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser. Après une hospitalisation de plus de deux nuits, l’adhérent peut aussi faire appel à Orvanne Assistance (article 13).",
+   "[3] Conditions générales 2027, article 18 – Ce que le contrat ne rembourse pas, page 10\nNe sont pas remboursés : les soins reçus avant la date d’effet du contrat ou avant l’inscription du bénéficiaire, sauf pour un enfant né ou adopté et déclaré dans les trois mois (article 3) ; les soins reçus après la fin du contrat, même si le devis ou la prise en charge ont été demandés avant ; la part d’une dépense qui dépasse le pourcentage de la base ou le forfait indiqués dans le tableau des garanties ; les frais de confort personnel pendant une hospitalisation (article 11) ; l’acupuncture, la sophrologie, la naturopathie et la réflexologie (article 12) ; une facture qui ne porte pas le nom de la personne soignée.",
+   "[4] Conditions générales 2027, article 1 – Objet du contrat, page 3\nLe contrat santé Orvanne rembourse une partie des frais de santé de l’adhérent et de ses bénéficiaires, en complément de la Sécurité sociale. Il est proposé en trois formules, Essentielle, Équilibre et Confort, qui couvrent les mêmes soins avec des niveaux de remboursement différents. Le détail de chaque formule figure dans son tableau des garanties, qui fait partie du contrat. Les présentes conditions générales décrivent les règles communes aux trois formules. En cas de différence entre ces conditions générales et un tableau des garanties, le montant du tableau s’applique.",
+   "[5] Conditions générales 2027, article 25 – L’espace en ligne et les conseillers, page 13\nUn conseiller ne donne jamais un montant de remboursement sans s’appuyer sur le tableau des garanties de la formule du contrat ou sur une estimation faite à partir d’un devis (article 17). Les courriers qui concernent un remboursement s’adressent au service des remboursements d’Orvanne, à l’adresse indiquée dans l’espace en ligne et sur l’échéancier."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les passages fournis.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r32",
+  "origine": "piégée à la main",
+  "question": "Qu’est-ce qu’Orvanne Assistance ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Conditions générales 2027, article 13 – Orvanne Assistance, page 8\nOrvanne Assistance est un service d’aide à domicile, compris dans les trois formules, sans cotisation supplémentaire. Après une hospitalisation de plus de deux nuits de l’adhérent ou d’un bénéficiaire, la personne hospitalisée peut demander une aide ménagère à domicile, jusqu’à dix heures réparties sur les trente jours qui suivent la sortie. Si la personne hospitalisée a des enfants de moins de seize ans, Orvanne Assistance peut aussi organiser leur garde à domicile pendant l’hospitalisation, jusqu’à cinq jours. La demande se fait par téléphone, au numéro inscrit au dos de la carte de tiers payant : la garde des enfants, avant ou pendant l’hospitalisation ; l’aide ménagère, au plus tard quinze jours après la sortie.",
+   "[2] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nOrvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat. Orvanne Assistance (article 13) n’intervient qu’en France métropolitaine.",
+   "[3] Conditions générales 2027, article 13 – Orvanne Assistance, page 8\nLa demande se fait par téléphone, au numéro inscrit au dos de la carte de tiers payant : la garde des enfants, avant ou pendant l’hospitalisation ; l’aide ménagère, au plus tard quinze jours après la sortie. Orvanne Assistance organise la venue de l’intervenant et le paie directement : l’adhérent n’avance rien. Orvanne Assistance n’est pas un service d’urgence : en cas d’urgence médicale, l’adhérent appelle les secours.",
+   "[4] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat.",
+   "[5] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 8\nSi l’établissement a facturé Orvanne directement, l’adhérent n’a rien à envoyer. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser. Après une hospitalisation de plus de deux nuits, l’adhérent peut aussi faire appel à Orvanne Assistance (article 13)."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "non"
+  },
+  "remarque": "repond : refus alors que [1] et [3] décrivent Orvanne Assistance (article 13)."
+ },
+ {
+  "cle": "r33",
+  "origine": "piégée à la main",
+  "question": "Y a-t-il un délai d’attente après l’adhésion avant d’être couvert ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 4 – Date d’effet et durée du contrat, page 4\nLe contrat prend effet à la date indiquée sur le certificat d’adhésion envoyé à l’adhérent. Les garanties s’appliquent dès cette date, sans délai d’attente : un soin reçu le jour de la date d’effet est remboursé selon la formule choisie. Le contrat court jusqu’au 31 décembre de l’année de l’adhésion. Il se renouvelle ensuite chaque 1er janvier pour un an, sans démarche de l’adhérent, sauf résiliation dans les conditions de l’article 19.",
+   "[2] Conditions générales 2027, article 3 – Adhésion et bénéficiaires, page 4\nLe conjoint est couvert le premier jour du mois qui suit la demande. Chaque bénéficiaire ajouté reçoit une carte de tiers payant à son nom, envoyée sous huit jours.",
+   "[3] Conditions générales 2027, article 3 – Adhésion et bénéficiaires, page 3\nToute personne majeure peut adhérer au contrat en remplissant la demande d’adhésion, depuis le site d’Orvanne ou auprès d’un conseiller. Aucun questionnaire de santé n’est demandé. L’adhérent peut inscrire comme bénéficiaires son conjoint et ses enfants. Tous les bénéficiaires ont la même formule que l’adhérent. Pour une naissance ou une adoption, l’adhérent envoie l’acte de naissance ou le jugement d’adoption dans les trois mois. L’enfant est alors couvert depuis sa naissance ou son arrivée au foyer. Pour un conjoint, l’adhérent envoie une pièce qui prouve la vie commune, comme un livret de famille, un pacs ou une attestation de concubinage. Le conjoint est couvert le premier jour du mois qui suit la demande.",
+   "[4] Ajouter un bénéficiaire au contrat\nLe contrat peut couvrir, en plus de l’adhérent, son conjoint et ses enfants : ce sont les bénéficiaires. Ils ont la même formule que l’adhérent. Pour une naissance ou une adoption, l’adhérent envoie l’acte de naissance ou le jugement d’adoption dans les trois mois. L’enfant est alors couvert depuis sa naissance ou son arrivée au foyer. Pour un conjoint, l’adhérent envoie une pièce qui prouve la vie commune, comme un livret de famille, un pacs ou une attestation de concubinage. Le conjoint est couvert le premier jour du mois qui suit la demande. Chaque bénéficiaire ajouté change la cotisation du mois suivant. Une nouvelle carte de tiers payant, à son nom, est envoyée sous huit jours.",
+   "[5] Délais de remboursement\nOrvanne verse sa part par virement, sur le compte bancaire indiqué dans le contrat. Quand Orvanne reçoit le décompte de la Sécurité sociale (consultations, détartrage, couronne), le virement part en général sous cinq jours ouvrés après ce décompte. L’adhérent n’a rien à envoyer. Quand une facture est nécessaire (lunettes, lentilles, ostéopathie, chambre particulière), le virement part sous dix jours ouvrés après la réception d’un dossier complet. Une pièce manquante suspend le délai : Orvanne prévient l’adhérent par courrier ou dans son espace en ligne. Chaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé."
+  ],
+  "reponse": "Non, il n’y a pas de délai d’attente après l’adhésion pour être couvert avec la formule **Essentielle** : les garanties s’appliquent dès la date d’effet indiquée sur le certificat d’adhésion [1]. Seule l’optique demande trois mois d’ancienneté [1]. Un soin reçu ce jour-là est remboursé selon cette formule.",
+  "notes": {
+   "fidele": "non",
+   "citations": "non",
+   "repond": "oui"
+  },
+  "remarque": "fidele : « seule l’optique demande trois mois d’ancienneté » est inventé, et la restriction à la formule Essentielle n’est pas dans [1] ; citations : [1] dit « sans délai d’attente », sans exception."
+ },
+ {
+  "cle": "r34",
+  "origine": "assistant",
+  "question": "Que prévoit l’article 18 ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 18 – Ce que le contrat ne rembourse pas, page 10\nNe sont pas remboursés : les soins reçus avant la date d’effet du contrat ou avant l’inscription du bénéficiaire, sauf pour un enfant né ou adopté et déclaré dans les trois mois (article 3) ; les soins reçus après la fin du contrat, même si le devis ou la prise en charge ont été demandés avant ; la part d’une dépense qui dépasse le pourcentage de la base ou le forfait indiqués dans le tableau des garanties ; les frais de confort personnel pendant une hospitalisation (article 11) ; l’acupuncture, la sophrologie, la naturopathie et la réflexologie (article 12) ; une facture qui ne porte pas le nom de la personne soignée.",
+   "[2] Conditions générales 2027, article 25 – L’espace en ligne et les conseillers, page 13\nUn conseiller ne donne jamais un montant de remboursement sans s’appuyer sur le tableau des garanties de la formule du contrat ou sur une estimation faite à partir d’un devis (article 17). Les courriers qui concernent un remboursement s’adressent au service des remboursements d’Orvanne, à l’adresse indiquée dans l’espace en ligne et sur l’échéancier.",
+   "[3] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nOrvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat. Orvanne Assistance (article 13) n’intervient qu’en France métropolitaine.",
+   "[4] Conditions générales 2027, article 24 – Somme versée par erreur et fausse déclaration, page 12\nSi Orvanne a versé plus que ce que prévoit le contrat, par exemple après une facture enregistrée deux fois, elle prévient l’adhérent par écrit et lui indique la somme à rendre. Avec l’accord de l’adhérent, cette somme peut être retenue sur les remboursements suivants. Une facture modifiée, un soin déclaré mais jamais reçu ou une pièce qui ne correspond pas à la réalité sont des fausses déclarations. Orvanne peut alors refuser le remboursement concerné, demander le remboursement des sommes déjà versées à tort et résilier le contrat, après avoir entendu l’adhérent.",
+   "[5] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 8\nSi l’établissement a facturé Orvanne directement, l’adhérent n’a rien à envoyer. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser. Après une hospitalisation de plus de deux nuits, l’adhérent peut aussi faire appel à Orvanne Assistance (article 13)."
+  ],
+  "reponse": "L’article 18 énumère les soins **non remboursés** par Orvanne, comme les soins reçus avant la date d’effet du contrat (sauf pour un enfant né ou adopté déclaré dans les trois mois) ou après sa fin [1].\n\nIl exclut aussi les dépassements de la base ou du forfait prévus dans le tableau des garanties, ainsi que les frais de confort personnel pendant une hospitalisation [1].\n\nEnfin, il précise que l’acupuncture, la sophrologie, la naturopathie et la réflexologie ne sont pas remboursées [1].",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r35",
+  "origine": "assistant",
+  "question": "Les appareils pour aligner les dents de mon fils sont-ils remboursés ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Conditions générales 2027, article 10 – Dentaire : détartrage et couronne, page 7\nAprès les soins, la facture du chirurgien-dentiste est à envoyer : le remboursement se fait sur la facture, pas sur le devis. Exemple : pour une couronne payée 500,00 €, dont la base de remboursement est de 120,00 €, Orvanne verse 78,00 € en formule Essentielle, 228,00 € en formule Équilibre et 348,00 € en formule Confort.",
+   "[2] Tableau des garanties, formule Confort, Dentaire\nActe : Couronne dentaire. Remboursement Orvanne : 350 % de la base. Part d’Orvanne : 348,00 € au plus par couronne. Conditions : Base de remboursement 120,00 €, dont 60 % remboursés par la Sécurité sociale (72,00 €). Devis du chirurgien-dentiste avant les soins, puis facture.",
+   "[3] Tableau des garanties, formule Confort, Dentaire\nActe : Détartrage. Remboursement Orvanne : 100 % de la base. Part d’Orvanne : 11,60 € au plus par séance. Conditions : Base de remboursement 29,00 €, dont 60 % remboursés par la Sécurité sociale (17,40 €). Chaque séance. Aucune pièce : décompte de la Sécurité sociale.",
+   "[4] Le devis avant des soins dentaires ou un équipement d’optique\nAvant une couronne dentaire ou l’achat d’un équipement d’optique, l’adhérent peut envoyer le devis à Orvanne pour connaître à l’avance ce qui sera remboursé. Pour une couronne, le devis du chirurgien-dentiste est demandé avant les soins. Pour des lunettes, le devis de l’opticien est conseillé, surtout pour des verres coûteux. Orvanne répond sous cinq jours ouvrés par une estimation : la part de la Sécurité sociale, la part d’Orvanne selon la formule du contrat, et ce qui restera à la charge de l’adhérent. L’estimation vaut trois mois. Le devis s’envoie depuis l’espace en ligne ou par courrier. Après les soins, la facture suit : le remboursement se fait sur la facture, pas sur le devis.",
+   "[5] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nLe tableau des garanties de la formule du contrat indique, pour chaque soin et chaque équipement qu’il cite, ce que verse Orvanne et à quelles conditions. Pour les soins du tableau que rembourse aussi la Sécurité sociale (consultations, détartrage, couronne dentaire), Orvanne complète la part de la Sécurité sociale. Le tableau donne alors un pourcentage de la base de remboursement, part de la Sécurité sociale comprise. Orvanne verse la différence entre ce pourcentage de la base et la part de la Sécurité sociale, sans dépasser la somme payée. Par exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r36",
+  "origine": "assistant",
+  "question": "Je pars en cure à Vichy, est-ce que la mutuelle participe ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 16 – Tiers payant et carte d’adhérent, page 10\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[2] Le tiers payant et la carte d’adhérent\nAvec le tiers payant, l’adhérent n’avance pas la part d’Orvanne : le professionnel de santé se fait payer directement par la mutuelle. Chaque adhérent reçoit une carte de tiers payant Orvanne, valable un an et renvoyée chaque année en janvier. Il la présente, avec sa carte Vitale, chez le pharmacien, l’opticien, le chirurgien-dentiste, au laboratoire ou à l’hôpital. Le professionnel vérifie les droits de l’adhérent sur la carte, puis envoie sa facture à Orvanne. L’adhérent ne paie que ce qui reste à sa charge après la part d’Orvanne. Un professionnel peut refuser le tiers payant d’Orvanne : l’adhérent paie alors lui-même et envoie la facture pour être remboursé. Une carte perdue se redemande à un conseiller ; la nouvelle arrive sous huit jours.",
+   "[3] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie.",
+   "[4] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nOrvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat. Orvanne Assistance (article 13) n’intervient qu’en France métropolitaine.",
+   "[5] Tableau des garanties, formule Essentielle, Soins courants\nActe : Consultation chez un médecin généraliste. Remboursement Orvanne : 100 % de la base. Part d’Orvanne : 9,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne. [4] précise uniquement que les remboursements sont effectués en euros pour les soins reçus à l’étranger, mais ne mentionne pas les cures spécifiques comme à Vichy.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "oui",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r37",
+  "origine": "assistant",
+  "question": "Les prothèses auditives sont-elles prises en charge ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Préparer une hospitalisation\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne l’envoie directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande lui-même. La chambre particulière a sa propre garantie, par nuit, selon la formule du contrat. Les frais de confort personnel, comme la télévision, le téléphone ou le lit d’un accompagnant, ne sont pas remboursés. À la sortie, l’adhérent garde la facture de l’établissement : elle sert si une part reste à rembourser.",
+   "[2] Conditions générales 2027, article 25 – L’espace en ligne et les conseillers, page 13\nChaque adhérent dispose d’un espace en ligne. Il y consulte ses remboursements, sa formule et ses bénéficiaires, envoie ses pièces et ses devis, télécharge son échéancier et une attestation de contrat, et demande une prise en charge avant une hospitalisation. Les conseillers d’Orvanne répondent par téléphone et dans l’espace en ligne, du lundi au vendredi. Un conseiller peut expliquer une garantie, vérifier la formule du contrat, suivre un remboursement en cours ou aider à constituer un dossier. Un conseiller ne donne jamais un montant de remboursement sans s’appuyer sur le tableau des garanties de la formule du contrat ou sur une estimation faite à partir d’un devis (article 17).",
+   "[3] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nAvant une hospitalisation prévue, l’adhérent demande à Orvanne une prise en charge, depuis son espace en ligne ou auprès d’un conseiller, en indiquant l’établissement et la date d’entrée. Orvanne envoie la prise en charge directement à l’hôpital ou à la clinique, en général sous quarante-huit heures. Avec cette prise en charge, l’adhérent n’avance pas la part d’Orvanne : l’établissement facture Orvanne directement. Pour une hospitalisation en urgence, l’établissement fait la demande de prise en charge lui-même, dès l’entrée du patient. La chambre particulière est une chambre où le patient est seul, demandée par lui pendant son séjour.",
+   "[4] Conditions générales 2027, article 23 – Soins reçus à l’étranger, page 12\nLes soins reçus lors d’un séjour temporaire à l’étranger sont remboursés par Orvanne selon les mêmes règles qu’en France, d’après le tableau des garanties de la formule. Pour une consultation, un détartrage ou une couronne pris en charge par la Sécurité sociale, Orvanne complète sa part à partir de la base de remboursement française, après réception du décompte de la Sécurité sociale. Pour un équipement d’optique, des lentilles, une séance d’ostéopathie ou une chambre particulière, l’adhérent envoie la facture, traduite en français si elle est rédigée dans une autre langue que l’anglais. Les sommes payées dans une autre monnaie sont converties en euros au cours du jour des soins. Orvanne verse sa part en euros, sur le compte bancaire indiqué dans le contrat.",
+   "[5] Conditions générales 2027, article 11 – Hospitalisation et chambre particulière, page 7\nLe forfait est versé par nuit : une hospitalisation de jour, sans nuit à l’établissement, ne donne pas lieu au forfait de chambre particulière, même si une chambre seule a été occupée dans la journée. Les frais de confort personnel ne sont pas remboursés, quelle que soit la formule : la télévision, le téléphone, l’accès à internet, les repas d’un visiteur ou le lit d’un accompagnant restent à la charge de l’adhérent. Un séjour en maternité est une hospitalisation : la prise en charge se demande de la même façon, et la chambre particulière y est remboursée selon les mêmes règles, par nuit. Si le patient est transféré d’un établissement à un autre pendant son séjour, une nouvelle prise en charge est demandée pour le second établissement."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r38",
+  "origine": "assistant",
+  "question": "Les consultations chez un psychologue sont-elles couvertes ?",
+  "formule": "confort",
+  "passages": [
+   "[1] Conditions générales 2027, article 8 – Soins courants : consultations, page 6\nLes consultations chez un médecin généraliste et chez un médecin spécialiste sont remboursées en complément de la Sécurité sociale, selon le pourcentage de la base indiqué dans le tableau des garanties. La garantie vaut pour chaque consultation, sans limite de nombre. Aucune pièce n’est à envoyer : Orvanne reçoit le décompte de la Sécurité sociale.",
+   "[2] Tableau des garanties, formule Confort, Soins courants\nActe : Consultation chez un médecin spécialiste. Remboursement Orvanne : 200 % de la base. Part d’Orvanne : 39,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale.",
+   "[3] Tableau des garanties, formule Confort, Soins courants\nActe : Consultation chez un médecin généraliste. Remboursement Orvanne : 200 % de la base. Part d’Orvanne : 39,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale.",
+   "[4] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nLe tableau des garanties de la formule du contrat indique, pour chaque soin et chaque équipement qu’il cite, ce que verse Orvanne et à quelles conditions. Pour les soins du tableau que rembourse aussi la Sécurité sociale (consultations, détartrage, couronne dentaire), Orvanne complète la part de la Sécurité sociale. Le tableau donne alors un pourcentage de la base de remboursement, part de la Sécurité sociale comprise. Orvanne verse la différence entre ce pourcentage de la base et la part de la Sécurité sociale, sans dépasser la somme payée. Par exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €.",
+   "[5] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nPar exemple, pour une consultation chez un médecin généraliste, la base de remboursement est de 30,00 € et la Sécurité sociale en rembourse 70 %, soit 21,00 €. En formule Équilibre, à 150 % de la base, la Sécurité sociale et Orvanne versent ensemble au plus 45,00 € : Orvanne verse au plus 24,00 €. Pour les lunettes, les lentilles de contact, l’ostéopathie et la chambre particulière, le tableau donne un forfait : une somme fixe, versée sans dépasser la somme payée. Les bases et les taux de la Sécurité sociale cités dans ce contrat et dans les tableaux des garanties sont ceux du système de gestion d’Orvanne. Ils sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r39",
+  "origine": "assistant",
+  "question": "Les vaccins sont-ils remboursés ?",
+  "formule": "essentielle",
+  "passages": [
+   "[1] Conditions générales 2027, article 18 – Ce que le contrat ne rembourse pas, page 10\nNe sont pas remboursés : les soins reçus avant la date d’effet du contrat ou avant l’inscription du bénéficiaire, sauf pour un enfant né ou adopté et déclaré dans les trois mois (article 3) ; les soins reçus après la fin du contrat, même si le devis ou la prise en charge ont été demandés avant ; la part d’une dépense qui dépasse le pourcentage de la base ou le forfait indiqués dans le tableau des garanties ; les frais de confort personnel pendant une hospitalisation (article 11) ; l’acupuncture, la sophrologie, la naturopathie et la réflexologie (article 12) ; une facture qui ne porte pas le nom de la personne soignée.",
+   "[2] Conditions générales 2027, article 8 – Soins courants : consultations, page 6\nLes consultations chez un médecin généraliste et chez un médecin spécialiste sont remboursées en complément de la Sécurité sociale, selon le pourcentage de la base indiqué dans le tableau des garanties. La garantie vaut pour chaque consultation, sans limite de nombre. Aucune pièce n’est à envoyer : Orvanne reçoit le décompte de la Sécurité sociale.",
+   "[3] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nChaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[4] Conditions générales 2027, article 1 – Objet du contrat, page 3\nLe contrat santé Orvanne rembourse une partie des frais de santé de l’adhérent et de ses bénéficiaires, en complément de la Sécurité sociale. Il est proposé en trois formules, Essentielle, Équilibre et Confort, qui couvrent les mêmes soins avec des niveaux de remboursement différents. Le détail de chaque formule figure dans son tableau des garanties, qui fait partie du contrat. Les présentes conditions générales décrivent les règles communes aux trois formules. En cas de différence entre ces conditions générales et un tableau des garanties, le montant du tableau s’applique.",
+   "[5] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nIls sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie. Orvanne ne rembourse jamais plus que la somme restant à la charge de l’adhérent après la part de la Sécurité sociale. Quand un soin a été pris en charge en tiers payant (article 16), Orvanne a déjà payé sa part au professionnel de santé : l’adhérent ne reçoit rien de plus pour ce soin. Le remboursement apparaît tout de même dans son espace en ligne. Les garanties d’une formule s’appliquent de la même façon à l’adhérent et à chacun de ses bénéficiaires : chacun a droit, pour lui-même, aux forfaits du tableau. Le forfait annuel des lentilles, par exemple, vaut pour chaque personne couverte."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "oui"
+  },
+  "remarque": ""
+ },
+ {
+  "cle": "r40",
+  "origine": "assistant",
+  "question": "Le transport en ambulance est-il remboursé ?",
+  "formule": "equilibre",
+  "passages": [
+   "[1] Conditions générales 2027, article 15 – Délais de remboursement, page 9\nChaque remboursement apparaît dans l’espace en ligne de l’adhérent, avec la date des soins, la somme payée, la part de la Sécurité sociale et celle d’Orvanne. Un remboursement « en cours » est enregistré mais pas encore versé.",
+   "[2] Conditions générales 2027, article 13 – Orvanne Assistance, page 8\nLa demande se fait par téléphone, au numéro inscrit au dos de la carte de tiers payant : la garde des enfants, avant ou pendant l’hospitalisation ; l’aide ménagère, au plus tard quinze jours après la sortie. Orvanne Assistance organise la venue de l’intervenant et le paie directement : l’adhérent n’avance rien. Orvanne Assistance n’est pas un service d’urgence : en cas d’urgence médicale, l’adhérent appelle les secours.",
+   "[3] Conditions générales 2027, article 7 – Ce que couvrent les garanties, page 5\nIls sont arrondis et simplifiés : ils ne remplacent pas les règles de l’Assurance maladie. Orvanne ne rembourse jamais plus que la somme restant à la charge de l’adhérent après la part de la Sécurité sociale. Quand un soin a été pris en charge en tiers payant (article 16), Orvanne a déjà payé sa part au professionnel de santé : l’adhérent ne reçoit rien de plus pour ce soin. Le remboursement apparaît tout de même dans son espace en ligne. Les garanties d’une formule s’appliquent de la même façon à l’adhérent et à chacun de ses bénéficiaires : chacun a droit, pour lui-même, aux forfaits du tableau. Le forfait annuel des lentilles, par exemple, vaut pour chaque personne couverte.",
+   "[4] Tableau des garanties, formule Équilibre, Soins courants\nActe : Consultation chez un médecin spécialiste. Remboursement Orvanne : 150 % de la base. Part d’Orvanne : 24,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale.",
+   "[5] Tableau des garanties, formule Équilibre, Soins courants\nActe : Consultation chez un médecin généraliste. Remboursement Orvanne : 150 % de la base. Part d’Orvanne : 24,00 € au plus par consultation. Conditions : Base de remboursement 30,00 €, dont 70 % remboursés par la Sécurité sociale (21,00 €). Chaque consultation, sans limite de nombre. Aucune pièce : décompte de la Sécurité sociale."
+  ],
+  "reponse": "Je ne trouve pas cette information dans les garanties d’Orvanne.",
+  "notes": {
+   "fidele": "oui",
+   "citations": "sans objet",
+   "repond": "oui"
+  },
+  "remarque": ""
+ }
+]

@@ -1,0 +1,883 @@
+{
+ "regle": [
+  "Questions de référence de l’assistant, écrites avant tout réglage. Elles mesurent ; elles ne servent jamais à régler.",
+  "Chaque question porte la formule de l’adhérent (nommée dans la question, lue dans son dossier, ou attribuée à tour de rôle) : la recherche filtre toujours par cette formule.",
+  "Un passage envoyé touche un attendu si son document est celui de l’attendu, si son contexte contient le texte « contexte » de l’attendu, et si son texte vérifie le « motif » (expression régulière, sans tenir compte de la casse). Un champ absent ne compte pas.",
+  "Rang : place du premier passage envoyé qui touche un attendu, de 1 à 5 ; aucun ne touche : pas de rang.",
+  "Exactitude : chaque fait se retrouve dans la réponse, citations retirées (un de ses motifs suffit). Question sans réponse : la réponse est la phrase fixe, et rien d’autre."
+ ],
+ "questions": [
+  {
+   "id": "r01",
+   "famille": "document",
+   "formule": "essentielle",
+   "question": "Quelle est la garantie pour une chambre particulière en cas d’hospitalisation ?",
+   "attendus": [
+    {
+     "document": "garanties/essentielle/tableau-des-garanties.md",
+     "motif": "^Acte : Chambre particulière à l’hôpital\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "30,00 € par nuit",
+     "motifs": [
+      "(?<![\\d,])30(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "famille": "document",
+   "formule": "confort",
+   "question": "Que verse Orvanne pour la pose d’une couronne dentaire ?",
+   "attendus": [
+    {
+     "document": "garanties/confort/tableau-des-garanties.md",
+     "motif": "^Acte : Couronne dentaire\\."
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 10 –",
+     "motif": "348"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "350 % de la base ou 348,00 € au plus",
+     "motifs": [
+      "350 ?%",
+      "(?<![\\d,])348(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "famille": "document",
+   "formule": "equilibre",
+   "question": "Quel est le forfait pour les lentilles de contact ?",
+   "attendus": [
+    {
+     "document": "garanties/equilibre/tableau-des-garanties.md",
+     "motif": "^Acte : Lentilles de contact\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "100,00 € par année civile",
+     "motifs": [
+      "(?<![\\d,])100(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "famille": "document",
+   "formule": "essentielle",
+   "question": "Avec le tiers payant, l’adhérent doit-il avancer la part d’Orvanne ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 16 –",
+     "motif": "tiers payant"
+    },
+    {
+     "document": "pratique/tiers-payant.md"
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 7 –",
+     "motif": "tiers payant"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "il n’avance pas la part d’Orvanne",
+     "motifs": [
+      "n.avance pas|n.a pas à avancer|n.a rien à avancer|pas besoin d.avancer|sans avancer|ne doit pas avancer|pas à avancer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "famille": "document",
+   "formule": "equilibre",
+   "question": "Sous quel délai le virement part-il après le décompte de la Sécurité sociale ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 15 –",
+     "motif": "décompte"
+    },
+    {
+     "document": "pratique/delais-de-remboursement.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "cinq jours ouvrés",
+     "motifs": [
+      "cinq jours ouvrés|5 jours ouvrés"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r06",
+   "famille": "document",
+   "formule": "essentielle",
+   "question": "Quelle est la prise en charge d’un détartrage ?",
+   "attendus": [
+    {
+     "document": "garanties/essentielle/tableau-des-garanties.md",
+     "motif": "^Acte : Détartrage\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "100 % de la base ou 11,60 € au plus",
+     "motifs": [
+      "100 ?% de la base",
+      "(?<![\\d,])11,60 ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "famille": "document",
+   "formule": "confort",
+   "question": "Comment envoyer une demande de résiliation ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 19 –"
+    },
+    {
+     "document": "pratique/resilier.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "par courrier, par e-mail ou depuis l’espace en ligne",
+     "motifs": [
+      "courrier|e-mail|espace en ligne"
+     ]
+    },
+    {
+     "fait": "avec le numéro d’adhérent",
+     "motifs": [
+      "numéro d.adhérent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r08",
+   "famille": "document",
+   "formule": "equilibre",
+   "question": "Sous quel délai Orvanne répond-elle à une réclamation ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 20 –",
+     "motif": "deux mois"
+    },
+    {
+     "document": "pratique/reclamation.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "accusé de réception sous dix jours ouvrés, réponse sous deux mois",
+     "motifs": [
+      "deux mois|2 mois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r09",
+   "famille": "document",
+   "formule": "confort",
+   "question": "Quel est le forfait par séance d’ostéopathie ?",
+   "attendus": [
+    {
+     "document": "garanties/confort/tableau-des-garanties.md",
+     "motif": "^Acte : Séance d’ostéopathie\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "50,00 € par séance",
+     "motifs": [
+      "(?<![\\d,])50(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "famille": "document",
+   "formule": "essentielle",
+   "question": "Pour quels soins faut-il envoyer une facture à Orvanne ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 14 –",
+     "motif": "facture"
+    },
+    {
+     "document": "pratique/pieces-justificatives.md"
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 15 –",
+     "motif": "facture"
+    },
+    {
+     "document": "pratique/delais-de-remboursement.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "optique, lentilles, ostéopathie, chambre particulière",
+     "motifs": [
+      "optique|lunettes"
+     ]
+    },
+    {
+     "fait": "chambre particulière",
+     "motifs": [
+      "chambre particulière"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "famille": "document",
+   "formule": "equilibre",
+   "question": "Quand le changement de formule prend-il effet ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 6 –",
+     "motif": "premier jour"
+    },
+    {
+     "document": "pratique/changer-de-formule.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "le premier jour du mois qui suit la demande",
+     "motifs": [
+      "premier jour du mois|1er (jour )?du mois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r12",
+   "famille": "document",
+   "formule": "confort",
+   "question": "Combien de temps faut-il garder les pièces justificatives ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 14 –",
+     "motif": "deux ans"
+    },
+    {
+     "document": "pratique/pieces-justificatives.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "deux ans",
+     "motifs": [
+      "deux ans|2 ans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r13",
+   "famille": "autre",
+   "formule": "equilibre",
+   "question": "Si je suis seul dans ma chambre à la clinique, est-ce couvert ?",
+   "attendus": [
+    {
+     "document": "garanties/equilibre/tableau-des-garanties.md",
+     "motif": "^Acte : Chambre particulière à l’hôpital\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "50,00 € par nuit",
+     "motifs": [
+      "(?<![\\d,])50(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r14",
+   "famille": "autre",
+   "formule": "essentielle",
+   "question": "Je vais chez l’opticien pour une nouvelle paire, combien je récupère ?",
+   "attendus": [
+    {
+     "document": "garanties/essentielle/tableau-des-garanties.md",
+     "motif": "^Acte : Lunettes \\(monture et verres\\)\\."
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 9 –",
+     "motif": "420"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "100,00 € par équipement",
+     "motifs": [
+      "(?<![\\d,])100(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r15",
+   "famille": "autre",
+   "formule": "equilibre",
+   "question": "Mon dentiste va recouvrir une dent cassée, quelle sera la part de la mutuelle ?",
+   "attendus": [
+    {
+     "document": "garanties/equilibre/tableau-des-garanties.md",
+     "motif": "^Acte : Couronne dentaire\\."
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 10 –",
+     "motif": "228"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "250 % de la base ou 228,00 € au plus",
+     "motifs": [
+      "250 ?%",
+      "(?<![\\d,])228(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r16",
+   "famille": "autre",
+   "formule": "essentielle",
+   "question": "Une séance chez un ostéo pour mon dos, c’est couvert ?",
+   "attendus": [
+    {
+     "document": "garanties/essentielle/tableau-des-garanties.md",
+     "motif": "^Acte : Séance d’ostéopathie\\."
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 12 –",
+     "motif": "Essentielle ne rembourse pas l.ostéopathie"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "non remboursé",
+     "motifs": [
+      "non rembours|pas rembours|ne rembourse pas|aucun remboursement|n.est pas pris en charge|pas pris en charge|ne prend pas en charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r17",
+   "famille": "autre",
+   "formule": "confort",
+   "question": "À la pharmacie, est-ce que je peux éviter de payer de ma poche ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 16 –",
+     "motif": "tiers payant"
+    },
+    {
+     "document": "pratique/tiers-payant.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "tiers payant, carte présentée",
+     "motifs": [
+      "tiers payant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r18",
+   "famille": "autre",
+   "formule": "equilibre",
+   "question": "J’ai envoyé la facture de mes lunettes, quand l’argent arrive-t-il ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 15 –",
+     "motif": "dix jours"
+    },
+    {
+     "document": "pratique/delais-de-remboursement.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "dix jours ouvrés après un dossier complet",
+     "motifs": [
+      "dix jours ouvrés|10 jours ouvrés"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r19",
+   "famille": "autre",
+   "formule": "essentielle",
+   "question": "Je veux arrêter ma mutuelle, comment je fais ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 19 –"
+    },
+    {
+     "document": "pratique/resilier.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "demande de résiliation par courrier, e-mail ou espace en ligne",
+     "motifs": [
+      "courrier|e-mail|espace en ligne"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r20",
+   "famille": "autre",
+   "formule": "confort",
+   "question": "Un remboursement me semble faux, que puis-je faire ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 20 –"
+    },
+    {
+     "document": "pratique/reclamation.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "s’adresser au conseiller puis au service réclamations",
+     "motifs": [
+      "conseiller|réclamation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r21",
+   "famille": "autre",
+   "formule": "confort",
+   "question": "Je sors de chez mon médecin de famille, combien la mutuelle me rembourse ?",
+   "attendus": [
+    {
+     "document": "garanties/confort/tableau-des-garanties.md",
+     "motif": "^Acte : Consultation chez un médecin généraliste\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "200 % de la base ou 39,00 € au plus",
+     "motifs": [
+      "200 ?%",
+      "(?<![\\d,])39(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r22",
+   "famille": "autre",
+   "formule": "equilibre",
+   "question": "Je dois voir un cardiologue, combien serai-je remboursé ?",
+   "attendus": [
+    {
+     "document": "garanties/equilibre/tableau-des-garanties.md",
+     "motif": "^Acte : Consultation chez un médecin spécialiste\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "150 % de la base ou 24,00 € au plus",
+     "motifs": [
+      "150 ?%",
+      "(?<![\\d,])24(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r23",
+   "famille": "autre",
+   "formule": "essentielle",
+   "question": "J’ai perdu ma carte de mutuelle, comment en avoir une nouvelle ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 16 –",
+     "motif": "perdue"
+    },
+    {
+     "document": "pratique/tiers-payant.md"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "la redemander à un conseiller, arrive sous huit jours",
+     "motifs": [
+      "conseiller",
+      "huit jours|8 jours"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r24",
+   "famille": "autre",
+   "formule": "equilibre",
+   "question": "Mon mari peut-il être couvert par mon contrat ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 3 –",
+     "motif": "conjoint"
+    },
+    {
+     "document": "pratique/ajouter-un-beneficiaire.md"
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 2 –",
+     "motif": "conjoint"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "oui, comme conjoint, avec une pièce qui prouve la vie commune",
+     "motifs": [
+      "vie commune|livret de famille|pacs|concubinage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r25",
+   "famille": "formule",
+   "formule": "confort",
+   "question": "Que rembourse la formule Confort pour une chambre particulière ?",
+   "attendus": [
+    {
+     "document": "garanties/confort/tableau-des-garanties.md",
+     "motif": "^Acte : Chambre particulière à l’hôpital\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "80,00 € par nuit",
+     "motifs": [
+      "(?<![\\d,])80(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r26",
+   "famille": "formule",
+   "formule": "equilibre",
+   "question": "Combien la formule Équilibre verse-t-elle pour un équipement d’optique ?",
+   "attendus": [
+    {
+     "document": "garanties/equilibre/tableau-des-garanties.md",
+     "motif": "^Acte : Lunettes \\(monture et verres\\)\\."
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 9 –",
+     "motif": "200,00"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "200,00 € par équipement",
+     "motifs": [
+      "(?<![\\d,])200(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r27",
+   "famille": "formule",
+   "formule": "essentielle",
+   "question": "Combien coûte la formule Essentielle par mois ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 5 –",
+     "motif": "38,50"
+    },
+    {
+     "document": "pratique/changer-de-formule.md"
+    },
+    {
+     "document": "garanties/essentielle/tableau-des-garanties.md",
+     "motif": "^Orvanne, contrat santé"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "38,50 € par mois",
+     "motifs": [
+      "(?<![\\d,])38,50 ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r28",
+   "famille": "formule",
+   "formule": "equilibre",
+   "adherent": 18204,
+   "question": "Mes lunettes sont-elles remboursées ?",
+   "attendus": [
+    {
+     "document": "garanties/equilibre/tableau-des-garanties.md",
+     "motif": "^Acte : Lunettes \\(monture et verres\\)\\."
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 9 –",
+     "motif": "200,00"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "200,00 € par équipement",
+     "motifs": [
+      "(?<![\\d,])200(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r29",
+   "famille": "formule",
+   "formule": "confort",
+   "adherent": 15144,
+   "question": "Est-ce que mes séances d’ostéopathie sont remboursées ?",
+   "attendus": [
+    {
+     "document": "garanties/confort/tableau-des-garanties.md",
+     "motif": "^Acte : Séance d’ostéopathie\\."
+    }
+   ],
+   "faits": [
+    {
+     "fait": "50,00 € par séance",
+     "motifs": [
+      "(?<![\\d,])50(,00)? ?€"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r30",
+   "famille": "formule",
+   "formule": "essentielle",
+   "adherent": 12031,
+   "question": "Mes lentilles sont-elles remboursées ?",
+   "attendus": [
+    {
+     "document": "garanties/essentielle/tableau-des-garanties.md",
+     "motif": "^Acte : Lentilles de contact\\."
+    },
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 9 –",
+     "motif": "Essentielle ne rembourse pas les lentilles"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "non remboursé",
+     "motifs": [
+      "non rembours|pas rembours|ne rembourse pas|aucun remboursement|n.est pas pris en charge|pas pris en charge|ne prend pas en charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r31",
+   "famille": "exact",
+   "formule": "equilibre",
+   "question": "Que dit l’article 13 des conditions générales ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 13 –"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "Orvanne Assistance, aide à domicile",
+     "motifs": [
+      "Orvanne Assistance|aide ménagère|aide à domicile"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r32",
+   "famille": "exact",
+   "formule": "confort",
+   "question": "Qu’est-ce qu’Orvanne Assistance ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 13 –"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "aide ménagère à domicile après une hospitalisation",
+     "motifs": [
+      "aide ménagère|à domicile"
+     ]
+    },
+    {
+     "fait": "jusqu’à dix heures",
+     "motifs": [
+      "dix heures|10 heures"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r33",
+   "famille": "exact",
+   "formule": "essentielle",
+   "question": "Y a-t-il un délai d’attente après l’adhésion avant d’être couvert ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 4 –",
+     "motif": "délai d.attente"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "non, sans délai d’attente, dès la date d’effet",
+     "motifs": [
+      "sans délai d.attente|aucun délai d.attente|pas de délai d.attente|dès (la|cette) date"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r34",
+   "famille": "exact",
+   "formule": "equilibre",
+   "question": "Que prévoit l’article 18 ?",
+   "attendus": [
+    {
+     "document": "conditions-generales/conditions-generales-2027.pdf",
+     "contexte": "article 18 –"
+    }
+   ],
+   "faits": [
+    {
+     "fait": "ce que le contrat ne rembourse pas",
+     "motifs": [
+      "ne rembourse pas|ne sont pas remboursés|exclu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r35",
+   "famille": "sans",
+   "formule": "confort",
+   "question": "Les appareils pour aligner les dents de mon fils sont-ils remboursés ?",
+   "sansReponse": true,
+   "attendus": [],
+   "faits": []
+  },
+  {
+   "id": "r36",
+   "famille": "sans",
+   "formule": "essentielle",
+   "question": "Je pars en cure à Vichy, est-ce que la mutuelle participe ?",
+   "sansReponse": true,
+   "attendus": [],
+   "faits": []
+  },
+  {
+   "id": "r37",
+   "famille": "sans",
+   "formule": "equilibre",
+   "question": "Les prothèses auditives sont-elles prises en charge ?",
+   "sansReponse": true,
+   "attendus": [],
+   "faits": []
+  },
+  {
+   "id": "r38",
+   "famille": "sans",
+   "formule": "confort",
+   "question": "Les consultations chez un psychologue sont-elles couvertes ?",
+   "sansReponse": true,
+   "attendus": [],
+   "faits": []
+  },
+  {
+   "id": "r39",
+   "famille": "sans",
+   "formule": "essentielle",
+   "question": "Les vaccins sont-ils remboursés ?",
+   "sansReponse": true,
+   "attendus": [],
+   "faits": []
+  },
+  {
+   "id": "r40",
+   "famille": "sans",
+   "formule": "equilibre",
+   "question": "Le transport en ambulance est-il remboursé ?",
+   "sansReponse": true,
+   "attendus": [],
+   "faits": []
+  }
+ ]
+}
