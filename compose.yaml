@@ -98,6 +98,18 @@ services:
     ports:
       - "127.0.0.1:11434:11434"
 
+  # Le reranker de l’assistant : llama-server, sur le processeur (la carte garde Ministral et l’embedding)
+  assistant-reranker:
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0   # une version épinglée, image sans carte graphique
+    command: -hf ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF --rerank -c 4096
+    environment:
+      - LLAMA_API_KEY   # la valeur vient de .env, à la racine du dépôt
+    volumes:
+      # Le modèle, téléchargé au premier lancement, sans barre de progression
+      - llama-cache:/root/.cache
+    ports:
+      - "127.0.0.1:8081:8080"
+
   llama-server:
     image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1
     profiles: ["serveur-equipe"]
@@ -119,4 +131,8 @@ volumes:
   # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
   modeles:
     name: ollama-ia-locale
+    external: true
+  # Le cache de llama-server, créé avant par docker volume create llama-cache-ia-locale
+  llama-cache:
+    name: llama-cache-ia-locale
     external: true

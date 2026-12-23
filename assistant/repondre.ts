@@ -4,7 +4,7 @@ import type OpenAI from "openai";
 
 import { client, modeleReponse } from "./client.ts";
 import { CONSIGNE_REPONSE, PHRASE_SANS_REPONSE } from "./consigne.ts";
-import { chercher, type Formule, type Resultat } from "./recherche.ts";
+import { chercher, type Formule, type Mode, type Resultat } from "./recherche.ts";
 
 /** Les réglages de chaque réponse. */
 export const REGLAGES = {
@@ -14,6 +14,9 @@ export const REGLAGES = {
   // max_completion_tokens.
   max_completion_tokens: 400, // trois phrases en prennent bien moins : la limite coupe ce qui s’emballe
 } as const;
+
+/** La recherche des passages : hybride (sens et mots), puis les 20 candidats reclassés par le reranker. */
+export const RECHERCHE: { mode: Mode; reclasser: boolean } = { mode: "hybride", reclasser: true };
 
 /** Les passages envoyés au modèle : cinq par défaut, dix au plus. */
 export const PASSAGES = 5;
@@ -86,10 +89,14 @@ export async function rediger(question: string, passages: Resultat[], { formule,
   return { texte, fin };
 }
 
+/** Les options de repondre() : celles de rediger(), le nombre de passages, la recherche (RECHERCHE par défaut). */
+type OptionsDeRepondre = Options & { k?: number; recherche?: typeof RECHERCHE };
+
 /** Chercher les passages, rédiger la réponse, puis vérifier ses citations et la phrase fixe. */
-export async function repondre(question: string, { k = PASSAGES, ...options }: Options & { k?: number } = {}): Promise<Reponse> {
+export async function repondre(question: string, options: OptionsDeRepondre = {}): Promise<Reponse> {
+  const { k = PASSAGES, recherche = RECHERCHE } = options;
   if (!Number.isInteger(k) || k < 1 || k > PASSAGES_MAX) throw new Error(`k : un nombre entier, de 1 à ${PASSAGES_MAX}`);
-  const passages = await chercher(question, { k, formule: options.formule?.code });
+  const passages = await chercher(question, { k, formule: options.formule?.code, ...recherche });
   const { texte, fin } = await rediger(question, passages, options);
   return { texte, passages, ...citations(texte, passages.length), refus: refus(texte), fin };
 }

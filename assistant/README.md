@@ -134,26 +134,37 @@ node --env-file=.env ingerer.ts               # voir « Ingérer les documents �
 - La migration de `documents` vide `passages` : les vecteurs des fiches ne s’y
   migrent pas, l’ingestion remplit la table avec les passages des documents.
 
-## Chercher les passages par le sens
+## Chercher les passages
 
-`chercher.ts` vectorise la question avec son préfixe, puis demande à la base
-les passages les plus proches : un tri sur la distance cosinus (`<=>`), limité
-à `k` passages (5 par défaut). Avec un numéro d’adhérent, il lit la formule de
-son contrat dans le SI et ne garde que les passages de cette formule, plus les
-passages communs (conditions générales, documents pratiques).
+`chercher.ts` rend les `k` passages (5 par défaut) les plus utiles pour une
+question, de trois façons (`--mode`) :
+
+- `sens` (par défaut) : la question est vectorisée avec son préfixe, puis
+  comparée aux passages par la distance cosinus (`<=>`) ;
+- `texte` : le plein texte de PostgreSQL ; les passages qui ont au moins un
+  mot de la question, réduit à sa racine, classés par `ts_rank_cd` ;
+- `hybride` : les deux, fusionnés par leurs rangs (voir « Plein texte,
+  recherche hybride et reclassement »).
+
+Avec `--reclasser`, la recherche rend 20 candidats, et le reranker en garde
+`k`. Avec un numéro d’adhérent, `chercher.ts` lit la formule de son contrat
+dans le SI et ne garde que les passages de cette formule, plus les passages
+communs (conditions générales, documents pratiques).
 
 ```bash
 docker compose up -d si assistant-base         # à la racine du dépôt
 cd assistant
 node --env-file=.env chercher.ts "Ma chambre seule à l’hôpital est-elle prise en charge ?"
-node --env-file=.env chercher.ts "Ma chambre seule à l’hôpital est-elle prise en charge ?" --adherent 18204
-node --env-file=.env chercher.ts "Une cure thermale est-elle prise en charge ?" -k 3
+node --env-file=.env chercher.ts "Je ne veux pas avancer l’argent à la pharmacie, comment faire ?" --adherent 18204 --mode hybride
+node --env-file=.env chercher.ts "Que dit l’article 13 des conditions générales ?" --adherent 18204 --mode hybride --reclasser
 ```
 
-- Chaque ligne donne la similarité, le contexte du passage et, pour un PDF, sa
-  page. La similarité vaut 1 moins la distance cosinus. Elle classe les
-  passages d’une même question ; elle ne dit pas si une réponse existe : une
-  question sans réponse dans les documents en rend quand même `k`.
+- Chaque ligne donne le score, le contexte du passage et, pour un PDF, sa
+  page. Le score dépend du mode : la similarité (1 moins la distance
+  cosinus), le score du plein texte, la somme de la fusion, ou la note du
+  reranker. Il classe les passages d’une même recherche ; il ne dit pas si une
+  réponse existe : une question sans réponse dans les documents en rend quand
+  même `k`.
 - Le filtre compare le code de la formule (`equilibre`), pas son nom
   (« Équilibre ») : `si.ts` passe de l’un à l’autre par `GET /formules`.
 
@@ -272,3 +283,40 @@ node --env-file=.env demander.ts "…" -k 8   # plus de passages dans l’invite
   conditions, jamais un remboursement calculé à partir d’une dépense.
 - `repondre()` et `rediger()` s’importent : `repondre()` cherche puis rédige ;
   `rediger()` rédige à partir de passages déjà choisis.
+
+## Plein texte, recherche hybride et reclassement
+
+La recherche par le sens rate parfois un mot exact (« l’article 13 ») ; le
+plein texte le trouve, mais rate un synonyme. L’assistant combine les deux,
+puis fait relire les meilleurs candidats par un reranker.
+
+- **Plein texte** : la migration `1797611400000_plein-texte.sql` ajoute à
+  `passages` la colonne générée `recherche` (`to_tsvector('french', contexte
+  || ' ' || texte)`), calculée par PostgreSQL, et son index GIN. La question
+  passe par `plainto_tsquery('french', …)`, dont les mots sont reliés par OU :
+  avec ET, presque aucune question de conseiller ne trouve de passage.
+  La configuration `french` garde les accents : une question écrite sans
+  accent (« hopital ») ne rejoint pas le mot accentué.
+- **Recherche hybride** : les 20 premiers passages par le sens et les 20
+  premiers par les mots, chacun avec le même filtre par formule, fusionnés
+  par leurs rangs (RRF) : un passage reçoit 1 / (60 + son rang) dans chaque
+  classement où il paraît, et la somme le classe. Une distance et un score du
+  plein texte ne se comparent pas : on fusionne les rangs.
+- **Reclassement** : les 20 candidats de la recherche hybride partent au
+  reranker, Qwen3-Reranker 0.6B servi par llama-server (service
+  `assistant-reranker`, sur le processeur). Il note chaque passage pour la
+  question ; `repondre.ts` garde les 5 mieux notés. Aucun seuil sur la note :
+  elle ne dit pas si une réponse existe.
+
+```bash
+echo "LLAMA_API_KEY=$(openssl rand -hex 32)" >> .env   # à la racine, une seule fois
+docker volume create llama-cache-ia-locale             # s’il n’existe pas encore
+docker compose up -d assistant-reranker
+cd assistant
+npm run migrer                                         # la colonne recherche et son index
+```
+
+Dans `assistant/.env`, `RERANKER_URL` donne l’adresse du reranker et
+`LLAMA_API_KEY` la même clé que le `.env` de la racine. Au premier lancement,
+llama-server télécharge le modèle (639 Mo) sans afficher de progression ;
+`docker compose logs assistant-reranker` montre quand il est prêt.
