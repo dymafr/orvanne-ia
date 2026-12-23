@@ -155,3 +155,31 @@ node --env-file=.env chercher.ts "Une cure thermale est-elle prise en charge ?" 
   question sans réponse dans les fiches en rend quand même `k`.
 - Le filtre compare le code de la formule (`equilibre`), pas son nom
   (« Équilibre ») : `si.ts` passe de l’un à l’autre par `GET /formules`.
+
+## Répondre d’après les documents
+
+L’assistant répond aux questions des conseillers d’après les documents
+d’Orvanne, et cite ses sources. Il ne compte pas sur ce que le modèle a
+appris : à chaque question, il lui donne les passages des documents qui y
+répondent. C’est une génération augmentée par la recherche (RAG).
+
+Deux temps :
+
+1. **Préparer**, une fois, puis à chaque document modifié : lire chaque
+   document, le découper en passages, calculer le vecteur de chaque passage,
+   ranger passages et vecteurs dans la base `assistant-base`.
+2. **Répondre**, à chaque question : calculer le vecteur de la question,
+   chercher les passages les plus proches, les donner à Ministral avec la
+   question, puis afficher sa réponse et ses sources.
+
+```
+préparer   documents/ ── lire ── découper ── vectoriser ── ranger ──▶ assistant-base
+répondre   question ── vectoriser ── chercher ◀── assistant-base
+                                        │
+                                        ▼
+                     invite : passages + question ── Ministral ──▶ réponse et sources
+```
+
+Le modèle ne connaît pas les garanties d’Orvanne : sans passages, il invente
+une réponse qui a l’air juste. Les garanties changent chaque année ; seuls les
+documents sont à jour.
