@@ -16,7 +16,8 @@ export function lireFiches(): Fiche[] {
   const fiches: Fiche[] = [];
   for (const dossier of DOSSIERS) {
     const dossierUrl = new URL(`${dossier}/`, GARANTIES);
-    const noms = fs.readdirSync(dossierUrl).filter((nom) => nom.endsWith(".md")).sort();
+    // Le tableau des garanties de la formule est rangé à côté des fiches : ce n’est pas une fiche.
+    const noms = fs.readdirSync(dossierUrl).filter((nom) => nom.endsWith(".md") && nom !== "tableau-des-garanties.md").sort();
     for (const nom of noms) {
       const contenu = fs.readFileSync(new URL(nom, dossierUrl), "utf8");
       const [premiere, ...reste] = contenu.trim().split("\n");

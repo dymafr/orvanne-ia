@@ -183,3 +183,30 @@ répondre   question ── vectoriser ── chercher ◀── assistant-base
 Le modèle ne connaît pas les garanties d’Orvanne : sans passages, il invente
 une réponse qui a l’air juste. Les garanties changent chaque année ; seuls les
 documents sont à jour.
+
+## Découper les documents en passages
+
+Les documents d’Orvanne sont dans `documents/` (voir son README). Chacun se
+découpe en passages, en suivant sa structure :
+
+- les conditions générales (PDF) : un passage par article, page gardée pour
+  la citation ; le sommaire et le pied de page sont écartés ;
+- un tableau des garanties (Markdown) : un passage par ligne d’acte, qui
+  garde le nom de ses colonnes, et un pour l’en-tête du tableau ;
+- un document pratique : un passage, ou plusieurs s’il est long.
+
+Un texte plus long que `TAILLE_MAX` (800 caractères) est recoupé par
+phrases ; la dernière phrase d’un passage est répétée au début du suivant
+(`CHEVAUCHEMENT`). Chaque passage garde son contexte : le document, la
+formule, l’article.
+
+```bash
+cd assistant
+npm install                      # unpdf, qui lit le texte des PDF
+node voir-passages.ts ../documents/conditions-generales/conditions-generales-2027.pdf
+node voir-passages.ts ../documents/garanties/equilibre/tableau-des-garanties.md 5
+```
+
+`voir-passages.ts` liste les passages d’un document, avec leur page et leur
+longueur ; suivi de numéros, il affiche seulement ces passages, en entier.
+Il n’appelle aucun modèle et n’écrit rien en base.
