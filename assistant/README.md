@@ -362,3 +362,16 @@ node --env-file=.env demander.ts --adherent 18204 "Donnez la formule d’Anne La
 - **Le journal** : `journal/outils.jsonl`, sur le poste seulement. Une ligne par appel (outil, statut, durée) et une par
   question (fin, tours, jetons). Ni question, ni arguments, ni résultat, ni réponse.
 - **Les contrôles** : `node --env-file=.env --test outils/outils.test.ts`, sans modèle ni SI.
+
+## La réflexion
+
+Certains modèles écrivent une réflexion avant de répondre ou d’appeler un outil. `REFLEXION_ASSISTANT`, dans `.env`,
+en règle le niveau.
+
+- **La décision** (décembre 2026) : `none`. Le modèle retenu, Ministral 3 8B, n’a pas de réflexion ; un conseiller
+  au téléphone attend une réponse courte.
+- **À revoir avec le modèle** : la capacité `thinking` dans `ollama show`, puis le jeu de `../essais/outils/`, à chaque
+  niveau (`evaluer.ts --modele … --reflexion …`).
+- **Ce qu’elle coûte** : ses jetons comptent dans la limite de la réponse. Dès qu’elle est active, `agent.ts` porte cette
+  limite de 400 à 1 000 jetons, et réduit d’autant le budget de l’invite.
+- **Ce qu’on en garde** : sa longueur, rien d’autre. Son texte n’est ni affiché, ni renvoyé au modèle, ni journalisé.

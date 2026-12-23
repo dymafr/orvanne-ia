@@ -5,6 +5,8 @@
 import { randomUUID } from "node:crypto";
 import { parseArgs } from "node:util";
 
+import { BadRequestError } from "openai";
+
 import { PHRASES, repondreAvecOutils, TOURS_MAX } from "./agent.ts";
 import { base } from "./base.ts";
 import { consigneAssistant } from "./consigne.ts";
@@ -65,13 +67,20 @@ if (values.adherent) {
         debutDeLigne = true;
       },
     },
-  );
+  ).catch(async (erreur) => {
+    await base.end();
+    // Une requête refusée, par exemple une réflexion demandée à un modèle qui n’en a pas.
+    if (erreur instanceof BadRequestError) arreter(`Le serveur refuse la requête : ${erreur.message}`);
+    throw erreur;
+  });
   for (const appel of tours.flatMap((t) => t.appels)) await noterAppel(demande, appel);
   await noterFin(demande, arret, tours);
   await base.end();
   if (arret !== "reponse") console.log(`\n${PHRASES[arret]}`);
   if (arret === "reponse") verifier(texte, contexte.passages);
   console.log(`\nFin : ${arret === "reponse" ? "le modèle a répondu" : `arrêt du code (${arret})`}, ${tours.length} tour${tours.length > 1 ? "s" : ""}.`);
+  const total = (cle: "reponse" | "reflexion" | "ms") => tours.reduce((somme, t) => somme + t[cle], 0);
+  console.log(`Modèle : ${total("reponse")} jetons écrits en ${(total("ms") / 1000).toFixed(1).replace(".", ",")} s ; réflexion : ${total("reflexion")} caractères.`);
 } else {
   const reponse = await repondre(question, { k: Number(values.k), ecrire });
   await base.end();

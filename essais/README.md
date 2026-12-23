@@ -106,7 +106,7 @@ Le SI, la base et le reranker tournent, et le `.env` de l’assistant est rempli
 cd essais/outils
 node --env-file=../../assistant/.env evaluer.ts                              # les quarante questions
 node --env-file=../../assistant/.env evaluer.ts --famille action             # une seule famille
-node --env-file=../../assistant/.env evaluer.ts --modele ministral-3:8b      # un autre modèle
+node --env-file=../../assistant/.env evaluer.ts --modele granite4.2:8b --reflexion low   # un autre modèle, un niveau de réflexion
 ```
 
 La note vient du code seulement (`outils/noter.ts`) : les outils appelés, leurs arguments, les faits attendus, les

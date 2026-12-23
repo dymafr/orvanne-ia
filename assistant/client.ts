@@ -17,3 +17,5 @@ export const client = new OpenAI({
 export const modeleEmbedding = variable("MODELE_EMBEDDING");
 /** Le modèle qui rédige les réponses, celui des courriers. */
 export const modeleReponse = variable("MODELE_REPONSE");
+/** Le niveau de réflexion des tours avec outils. "none" la coupe ; les autres dépendent du modèle. */
+export const reflexion = (process.env.REFLEXION_ASSISTANT ?? "none") as NonNullable<OpenAI.ReasoningEffort>;

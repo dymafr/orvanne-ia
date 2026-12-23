@@ -1,13 +1,15 @@
 // La boucle de l’assistant : à chaque tour, le modèle répond ou demande des outils ; le code exécute, borne et contrôle.
 import type OpenAI from "openai";
 
-import { client, modeleReponse } from "./client.ts";
+import { client, modeleReponse, reflexion } from "./client.ts";
 import type { Contexte, Outil } from "./outils/index.ts";
 import { REGLAGES } from "./repondre.ts";
 
 /** Les limites de la boucle : c’est le code qui les tient, pas le modèle. */
 export const TOURS_MAX = 5; // un tour : une requête au modèle
-export const BUDGET_JETONS = 3400; // les 4 096 jetons du serveur, moins la réponse (400) et une marge
+// La réflexion compte dans la limite de la réponse : sans place pour elle, la réponse n’arriverait jamais.
+const REPONSE_MAX = reflexion === "none" ? 400 : 1000;
+export const BUDGET_JETONS = 4096 - REPONSE_MAX - 296; // les jetons du serveur, moins la réponse et une marge
 export const REFUS_MAX = 2; // arguments refusés : une seconde chance, puis l’arrêt
 export const DELAI_MS = 120_000; // pour toute la question
 
@@ -22,9 +24,9 @@ export const PHRASES: Record<Exclude<Arret, "reponse">, string> = {
   delai: "La réponse prend trop de temps. Réessayez, ou consultez le dossier de l’adhérent.",
 };
 
-/** Un appel d’outil et son issue ; un tour, ses jetons et ses appels. */
+/** Un appel d’outil et son issue ; un tour : ses jetons, la longueur de sa réflexion (en caractères), sa durée, ses appels. */
 export type AppelFait = { tour: number; nom: string; arguments: string; statut: string; ms: number };
-export type Tour = { tour: number; invite: number; reponse: number; appels: AppelFait[] };
+export type Tour = { tour: number; invite: number; reponse: number; reflexion: number; ms: number; appels: AppelFait[] };
 
 type Options = {
   outils: Outil[];
@@ -42,12 +44,15 @@ async function demander(messages: OpenAI.ChatCompletionMessageParam[], outils: O
   const flux = await client.chat.completions.create({
     model: modeleReponse,
     ...REGLAGES,
+    reasoning_effort: reflexion,
+    max_completion_tokens: REPONSE_MAX,
     messages,
     tools: outils.map((o) => o.definition),
     stream: true,
     stream_options: { include_usage: true }, // un dernier morceau donne les jetons
   }, { signal });
   let texte = "";
+  let longueur = 0; // de la réflexion : son texte ne va ni à l’écran, ni dans la conversation, ni dans le journal
   let fin: string | null = null;
   let usage: OpenAI.CompletionUsage | null | undefined;
   const appels: OpenAI.ChatCompletionMessageFunctionToolCall[] = [];
@@ -57,6 +62,8 @@ async function demander(messages: OpenAI.ChatCompletionMessageParam[], outils: O
     if (!choix) continue; // le morceau des jetons n’a pas de choix
     if (choix.delta.content) ecrire?.(choix.delta.content);
     texte += choix.delta.content ?? "";
+    // Ollama rend la réflexion dans un champ à part, que les types du SDK ne connaissent pas.
+    longueur += (choix.delta as { reasoning?: string }).reasoning?.length ?? 0;
     // Un appel peut arriver en plusieurs morceaux : son index dit lequel compléter.
     for (const bout of choix.delta.tool_calls ?? []) {
       const appel = (appels[bout.index] ??= { id: "", type: "function", function: { name: "", arguments: "" } });
@@ -67,7 +74,7 @@ async function demander(messages: OpenAI.ChatCompletionMessageParam[], outils: O
     fin = choix.finish_reason ?? fin;
   }
   signal.throwIfAborted(); // un flux annulé s’arrête sans lever d’erreur
-  return { texte, appels, fin, invite: usage?.prompt_tokens ?? 0, reponse: usage?.completion_tokens ?? 0 };
+  return { texte, longueur, appels, fin, invite: usage?.prompt_tokens ?? 0, reponse: usage?.completion_tokens ?? 0 };
 }
 
 /** Répond à une question avec des outils. Rend le texte final (ou la phrase de l’arrêt), la raison et les tours. */
@@ -84,6 +91,7 @@ export async function repondreAvecOutils(depart: OpenAI.ChatCompletionMessagePar
   for (let n = 1; n <= toursMax; n++) {
     // Trop long, Ollama couperait l’invite sans rien dire : on compte avant d’envoyer.
     if (prevus > budget) return arreter("budget");
+    const depuis = performance.now();
     let resultat;
     try {
       resultat = await demander(messages, outils, ecrire, signal);
@@ -91,8 +99,8 @@ export async function repondreAvecOutils(depart: OpenAI.ChatCompletionMessagePar
       if (signal.aborted) return arreter("delai");
       throw erreur;
     }
-    const { texte, appels, fin, invite, reponse } = resultat;
-    const tour: Tour = { tour: n, invite, reponse, appels: [] };
+    const { texte, longueur, appels, fin, invite, reponse } = resultat;
+    const tour: Tour = { tour: n, invite, reponse, reflexion: longueur, ms: Math.round(performance.now() - depuis), appels: [] };
     tours.push(tour);
 
     // Aucun appel : le modèle a répondu, la boucle est finie. Toute autre fin que « stop » est une réponse incomplète.
