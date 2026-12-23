@@ -20,3 +20,7 @@ courriers/arrivee/*
 
 # Les vecteurs des essais de cosinus.ts restent sur le poste
 assistant/vecteurs/
+
+# Le journal des outils et les passes de leur jeu d’essai restent sur le poste
+assistant/journal/
+essais/outils/resultats/

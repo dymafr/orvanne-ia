@@ -39,12 +39,12 @@ export function creerOutil<S extends z.ZodObject>(outil: {
       try {
         brut = JSON.parse(argumentsTexte);
       } catch {
-        return { statut: "arguments", texte: "Arguments refusés : ce n'est pas du JSON valide." };
+        return { statut: "arguments", texte: "Arguments refusés : ce n'est pas du JSON valide. Rappelez l'outil avec des arguments corrects." };
       }
       const valides = outil.schema.safeParse(brut);
       if (!valides.success) {
         const raisons = valides.error.issues.map((i) => `${i.path.join(".") || "arguments"} : ${i.message}`);
-        return { statut: "arguments", texte: `Arguments refusés : ${raisons.join(" ; ")}.` };
+        return { statut: "arguments", texte: `Arguments refusés : ${raisons.join(" ; ")}. Rappelez l'outil avec des arguments corrects.` };
       }
       // Le code, pas le modèle, décide quel dossier se lit : seulement celui que le conseiller a ouvert.
       if ("numero" in valides.data && valides.data.numero !== contexte.dossierOuvert) {

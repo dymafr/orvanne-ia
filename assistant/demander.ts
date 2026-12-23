@@ -2,11 +2,13 @@
 // les sources citées, lues en base.
 //   node --env-file=.env demander.ts "<question>" [-k 5]                      les garanties, par la recherche seule
 //   node --env-file=.env demander.ts --adherent 18204 "<question>" [--tours 5]   le dossier ouvert, avec les outils
+import { randomUUID } from "node:crypto";
 import { parseArgs } from "node:util";
 
 import { PHRASES, repondreAvecOutils, TOURS_MAX } from "./agent.ts";
 import { base } from "./base.ts";
 import { consigneAssistant } from "./consigne.ts";
+import { noterAppel, noterFin } from "./journal.ts";
 import { type Contexte, OUTILS } from "./outils/index.ts";
 import { citations, PASSAGES, refus, repondre, REGLAGES, source } from "./repondre.ts";
 import { dossierDe } from "./si.ts";
@@ -48,6 +50,7 @@ if (values.adherent) {
   console.log(`Dossier ouvert : ${ouvert.prenom} ${ouvert.nom}, n° ${numero}\n`);
 
   const contexte: Contexte = { dossierOuvert: numero, passages: [] };
+  const demande = randomUUID(); // relie les lignes du journal, sans rien dire du dossier
   let debutDeLigne = true;
   const { texte, arret, tours } = await repondreAvecOutils(
     [{ role: "system", content: consigneAssistant(numero, new Date()) }, { role: "user", content: question }],
@@ -63,6 +66,8 @@ if (values.adherent) {
       },
     },
   );
+  for (const appel of tours.flatMap((t) => t.appels)) await noterAppel(demande, appel);
+  await noterFin(demande, arret, tours);
   await base.end();
   if (arret !== "reponse") console.log(`\n${PHRASES[arret]}`);
   if (arret === "reponse") verifier(texte, contexte.passages);

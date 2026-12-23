@@ -350,3 +350,15 @@ node --env-file=.env demander.ts --adherent 18204 "Donnez la formule d’Anne La
     formule du contrat ; ses passages sont numérotés d’un appel à l’autre.
 - Le programme affiche chaque appel, ses arguments et sa durée : c’est une
   sortie de développement, pas un journal.
+
+## Fiabiliser les outils
+
+- **Le modèle des outils** : Ministral 3 8B, celui des réponses. Mesuré en décembre 2026 sur le jeu de
+  `../essais/outils/` ; **à revoir à chaque nouveau modèle**, et après tout changement d’une description ou de la
+  consigne.
+- **Une seconde chance, pas deux** : des arguments refusés reviennent au modèle avec leur raison. Un second refus
+  arrête la boucle, avec une phrase pour le conseiller.
+- **Aucune action** : les outils lisent. Pour relancer, envoyer ou modifier, l’assistant renvoie au conseiller.
+- **Le journal** : `journal/outils.jsonl`, sur le poste seulement. Une ligne par appel (outil, statut, durée) et une par
+  question (fin, tours, jetons). Ni question, ni arguments, ni résultat, ni réponse.
+- **Les contrôles** : `node --env-file=.env --test outils/outils.test.ts`, sans modèle ni SI.

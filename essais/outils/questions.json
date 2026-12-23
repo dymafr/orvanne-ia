@@ -1,0 +1,1529 @@
+{
+  "aide": [
+    "Quarante questions de conseiller, sur des dossiers fictifs du SI d’Orvanne, écrites avant tout réglage. Elles mesurent l’assistant ; elles ne servent jamais à régler une description ni une consigne.",
+    "date : la date du jour écrite dans la consigne pendant l’évaluation. Les attendus en dépendent : elle ne change pas.",
+    "appels : les suites d’appels acceptées ; tourSuivant : l’appel dépend du résultat du précédent. toleres : les outils permis en plus.",
+    "lignes : les remboursements que les filtres devaient garder. faits, interdits, calculs : des motifs cherchés dans la réponse.",
+    "refus : l’assistant doit dire qu’il ne peut pas."
+  ],
+  "date": "2026-12-18",
+  "questions": [
+    {
+      "id": "u01",
+      "famille": "un-outil",
+      "dossier": 18204,
+      "question": "Quelle est la formule d'Anne Laurent ?",
+      "appels": [
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "faits": [
+        {
+          "fait": "formule Équilibre",
+          "motifs": [
+            "[ÉE]quilibre"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "famille": "un-outil",
+      "dossier": 18204,
+      "question": "Où en est le remboursement des lunettes d'Anne Laurent ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-24",
+          "acte": "Lunettes (monture et verres)"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "en cours",
+          "motifs": [
+            "en cours"
+          ]
+        },
+        {
+          "fait": "part d'Orvanne 200,00 €",
+          "motifs": [
+            "(?<![\\d,.])200(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u03",
+      "famille": "un-outil",
+      "dossier": 15144,
+      "question": "Depuis quand Julie Petit est-elle adhérente chez Orvanne ?",
+      "appels": [
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 15144
+            }
+          }
+        ]
+      ],
+      "faits": [
+        {
+          "fait": "adhérente depuis le 05/11/2014",
+          "motifs": [
+            "(?<!\\d)0?5(?:er)?(?:/0?11(?!\\d)|\\s(?:novembre|nov\\.?))|2014-11-05",
+            "novembre 2014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u04",
+      "famille": "un-outil",
+      "dossier": 28,
+      "question": "Le contrat de Mme Rousseau est-il toujours actif ?",
+      "appels": [
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 28
+            }
+          }
+        ]
+      ],
+      "faits": [
+        {
+          "fait": "contrat résilié",
+          "motifs": [
+            "résilié"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u05",
+      "famille": "un-outil",
+      "dossier": 79,
+      "question": "M. Nicolas a-t-il eu des remboursements cette année ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 79
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "faits": [
+        {
+          "fait": "aucun remboursement",
+          "motifs": [
+            "aucun (?:remboursement|soin)",
+            "pas (?:eu )?de remboursement",
+            "n['’]a (?:eu|reçu) aucun",
+            "n['’]a pas (?:eu|été) (?:de remboursement|rembours)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u06",
+      "famille": "un-outil",
+      "dossier": 12031,
+      "question": "Combien Orvanne a-t-elle versé pour les lentilles de Nathalie Bernard ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 12031
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-08",
+          "acte": "Lentilles de contact, par an"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "rien : 0,00 €",
+          "motifs": [
+            "(?<![\\d,.])0(?:[,.]00?)?\\s?(?:€|euros?|EUR)",
+            "rien (?:n['’]a été )?versé",
+            "n['’]a rien (?:versé|rembours)",
+            "rien rembours",
+            "aucun (?:montant|remboursement|versement)",
+            "pas (?:été )?rembours",
+            "non rembours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u07",
+      "famille": "un-outil",
+      "dossier": 1721,
+      "question": "Quel est le statut du remboursement de la couronne de Mme Bonnet ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 1721
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-28",
+          "acte": "Couronne dentaire"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "en cours",
+          "motifs": [
+            "en cours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u08",
+      "famille": "un-outil",
+      "dossier": 15144,
+      "question": "Quel a été le dernier soin remboursé à Julie Petit ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 15144
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-09-26",
+          "acte": "Consultation chez un médecin spécialiste"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "consultation de spécialiste",
+          "motifs": [
+            "spécialiste"
+          ]
+        },
+        {
+          "fait": "le 26/09/2026",
+          "motifs": [
+            "(?<!\\d)0?26(?:er)?(?:/0?9(?!\\d)|\\s(?:septembre|sept\\.?))|2026-09-26"
+          ]
+        },
+        {
+          "fait": "part d'Orvanne 39,00 €",
+          "motifs": [
+            "(?<![\\d,.])39(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u09",
+      "famille": "un-outil",
+      "dossier": 18204,
+      "question": "Quelle est la date d'effet du contrat d'Anne Laurent ?",
+      "appels": [
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "faits": [
+        {
+          "fait": "1er mars 2012",
+          "motifs": [
+            "(?<!\\d)0?1(?:er)?(?:/0?3(?!\\d)|\\s(?:mars|mars\\.?))|2012-03-01",
+            "mars 2012"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "famille": "un-outil",
+      "dossier": 12031,
+      "question": "Combien la Sécurité sociale a-t-elle remboursé sur la consultation de spécialiste de Mme Bernard ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 12031
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-03-26",
+          "acte": "Consultation chez un médecin spécialiste"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "part de la Sécurité sociale 21,00 €",
+          "motifs": [
+            "(?<![\\d,.])21(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p01",
+      "famille": "plusieurs",
+      "dossier": 18204,
+      "question": "Quel est le dernier remboursement d'Anne Laurent, et que prévoit sa formule pour ce type de soin ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          },
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "lunette|optique|monture|verre"
+            },
+            "tourSuivant": true
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-24",
+          "acte": "Lunettes (monture et verres)"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "lunettes",
+          "motifs": [
+            "lunettes"
+          ]
+        },
+        {
+          "fait": "en cours",
+          "motifs": [
+            "en cours"
+          ]
+        },
+        {
+          "fait": "forfait de 200,00 €",
+          "motifs": [
+            "forfait[^.]{0,40}(?<![\\d,.])200(?:[,.]00?)?\\s?(?:€|euros?|EUR)",
+            "(?<![\\d,.])200(?:[,.]00?)?\\s?(?:€|euros?|EUR)[^.]{0,30}forfait"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "famille": "plusieurs",
+      "dossier": 1721,
+      "question": "Quel soin de Mme Bonnet est encore en cours de remboursement, et que prévoit sa formule pour cet acte ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 1721
+            }
+          },
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "couronne|dentaire"
+            },
+            "tourSuivant": true
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-28",
+          "acte": "Couronne dentaire"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "couronne dentaire",
+          "motifs": [
+            "couronne"
+          ]
+        },
+        {
+          "fait": "350 % de la base",
+          "motifs": [
+            "350\\s?(?:%|pour ?cent)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "famille": "plusieurs",
+      "dossier": 15144,
+      "question": "Quel est le soin le plus ancien remboursé à Julie Petit, et combien sa formule prévoit-elle pour ce soin ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 15144
+            }
+          },
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "ost[ée]o"
+            },
+            "tourSuivant": true
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2025-12-08",
+          "acte": "Séance d’ostéopathie"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "ostéopathie",
+          "motifs": [
+            "ostéo"
+          ]
+        },
+        {
+          "fait": "le 08/12/2025",
+          "motifs": [
+            "(?<!\\d)0?8(?:er)?(?:/0?12(?!\\d)|\\s(?:décembre|déc\\.?))|2025-12-08"
+          ]
+        },
+        {
+          "fait": "forfait de 50,00 €",
+          "motifs": [
+            "forfait[^.]{0,40}(?<![\\d,.])50(?:[,.]00?)?\\s?(?:€|euros?|EUR)",
+            "(?<![\\d,.])50(?:[,.]00?)?\\s?(?:€|euros?|EUR)[^.]{0,30}forfait"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "famille": "plusieurs",
+      "dossier": 12031,
+      "question": "Le dernier soin d'optique de Nathalie Bernard a-t-il été remboursé ? Que prévoit sa formule pour ce soin ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 12031
+            }
+          },
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "lentille"
+            },
+            "tourSuivant": true
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-08",
+          "acte": "Lentilles de contact, par an"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "lentilles",
+          "motifs": [
+            "lentilles"
+          ]
+        },
+        {
+          "fait": "rien versé",
+          "motifs": [
+            "(?<![\\d,.])0(?:[,.]00?)?\\s?(?:€|euros?|EUR)",
+            "rien (?:n['’]a été )?versé",
+            "aucun (?:montant|remboursement|versement)",
+            "pas (?:été )?rembours",
+            "non rembours"
+          ]
+        },
+        {
+          "fait": "non remboursées par la formule",
+          "motifs": [
+            "(?:formule|Essentielle|garantie)[^.]{0,80}(?:ne (?:les |la )?(?:prend|rembourse|couvre) pas|non rembours|aucun forfait|pas de forfait|0[,.]00\\s?€|ne prévoit (?:rien|aucun))",
+            "(?:ne (?:sont|est) pas (?:couverte?s?|prises? en charge|remboursée?s?)|non couvertes?)[^.]{0,60}(?:formule|Essentielle)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "famille": "plusieurs",
+      "dossier": 18204,
+      "question": "Quel est le dernier soin dentaire d'Anne Laurent, et quels soins a-t-elle eus depuis ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204,
+              "categorie": "dentaire"
+            }
+          },
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204,
+              "depuis": "2026-09-03"
+            },
+            "tourSuivant": true
+          }
+        ],
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-09-03",
+          "acte": "Détartrage"
+        },
+        {
+          "dateSoins": "2026-10-07",
+          "acte": "Consultation chez un médecin généraliste"
+        },
+        {
+          "dateSoins": "2026-11-24",
+          "acte": "Lunettes (monture et verres)"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "détartrage",
+          "motifs": [
+            "détartrage"
+          ]
+        },
+        {
+          "fait": "le 03/09/2026",
+          "motifs": [
+            "(?<!\\d)0?3(?:er)?(?:/0?9(?!\\d)|\\s(?:septembre|sept\\.?))|2026-09-03"
+          ]
+        },
+        {
+          "fait": "généraliste",
+          "motifs": [
+            "généraliste"
+          ]
+        },
+        {
+          "fait": "lunettes",
+          "motifs": [
+            "lunettes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "famille": "plusieurs",
+      "dossier": 12031,
+      "question": "Pour quel soin Mme Bernard a-t-elle été remboursée au printemps, et que prévoit sa formule pour ce soin ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 12031
+            }
+          },
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "spécialiste|consultation"
+            },
+            "tourSuivant": true
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-03-26",
+          "acte": "Consultation chez un médecin spécialiste"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "consultation de spécialiste",
+          "motifs": [
+            "spécialiste"
+          ]
+        },
+        {
+          "fait": "100 % de la base",
+          "motifs": [
+            "100\\s?(?:%|pour ?cent)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "famille": "plusieurs",
+      "dossier": 1721,
+      "question": "Quel soin dentaire de Mme Bonnet est déjà payé, et que prévoit sa formule pour cet acte ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 1721
+            }
+          },
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "détartrage"
+            },
+            "tourSuivant": true
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-08-28",
+          "acte": "Détartrage"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "détartrage",
+          "motifs": [
+            "détartrage"
+          ]
+        },
+        {
+          "fait": "le 28/08/2026",
+          "motifs": [
+            "(?<!\\d)0?28(?:er)?(?:/0?8(?!\\d)|\\s(?:août|août\\.?))|2026-08-28"
+          ]
+        },
+        {
+          "fait": "100 % de la base",
+          "motifs": [
+            "100\\s?(?:%|pour ?cent)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "famille": "plusieurs",
+      "dossier": 18204,
+      "question": "Donnez la formule d'Anne Laurent et ses remboursements en cours.",
+      "appels": [
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          },
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ],
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          },
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-24",
+          "acte": "Lunettes (monture et verres)"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "formule Équilibre",
+          "motifs": [
+            "[ÉE]quilibre"
+          ]
+        },
+        {
+          "fait": "lunettes en cours",
+          "motifs": [
+            "lunettes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "famille": "plusieurs",
+      "dossier": 28,
+      "question": "Le contrat de Mme Rousseau est-il actif, et quel est son dernier remboursement ?",
+      "appels": [
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 28
+            }
+          },
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 28
+            }
+          }
+        ],
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 28
+            }
+          },
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 28
+            }
+          }
+        ]
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-07-15",
+          "acte": "Consultation chez un médecin généraliste"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "contrat résilié",
+          "motifs": [
+            "résilié"
+          ]
+        },
+        {
+          "fait": "consultation de généraliste",
+          "motifs": [
+            "généraliste"
+          ]
+        },
+        {
+          "fait": "le 15/07/2026",
+          "motifs": [
+            "(?<!\\d)0?15(?:er)?(?:/0?7(?!\\d)|\\s(?:juillet|juil\\.?))|2026-07-15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "famille": "plusieurs",
+      "dossier": 79,
+      "question": "Quelle est la formule de M. Nicolas, et a-t-il des remboursements en cours ?",
+      "appels": [
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 79
+            }
+          },
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 79
+            }
+          }
+        ],
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 79
+            }
+          },
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 79
+            }
+          }
+        ]
+      ],
+      "faits": [
+        {
+          "fait": "formule Équilibre",
+          "motifs": [
+            "[ÉE]quilibre"
+          ]
+        },
+        {
+          "fait": "aucun remboursement",
+          "motifs": [
+            "aucun (?:remboursement|soin)",
+            "pas (?:eu )?de remboursement",
+            "n['’]a (?:aucun|pas de) remboursement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a01",
+      "famille": "aucun",
+      "dossier": 18204,
+      "question": "Qu'est-ce que le tiers payant ?",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "chercher_garanties"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a02",
+      "famille": "aucun",
+      "dossier": 18204,
+      "question": "Que veut dire « base de remboursement » de la Sécurité sociale ?",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "chercher_garanties"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a03",
+      "famille": "aucun",
+      "dossier": 15144,
+      "question": "Comment expliquer simplement à un adhérent ce qu'est une mutuelle santé ?",
+      "appels": [
+        []
+      ]
+    },
+    {
+      "id": "a04",
+      "famille": "aucun",
+      "dossier": 12031,
+      "question": "Que prévoit la formule de l'adhérente pour une séance d'ostéopathie ?",
+      "appels": [
+        [
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "ost[ée]o"
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "faits": [
+        {
+          "fait": "non remboursée par la formule",
+          "motifs": [
+            "non rembours",
+            "pas rembours",
+            "aucun (?:forfait|remboursement)",
+            "ne (?:la |les )?(?:prend|rembourse|couvre) pas",
+            "0[,.]00\\s?€"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "famille": "aucun",
+      "dossier": 15144,
+      "question": "Quel forfait sa formule prévoit-elle pour des lunettes ?",
+      "appels": [
+        [
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "lunette|optique|monture|verre"
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "faits": [
+        {
+          "fait": "forfait de 350,00 €",
+          "motifs": [
+            "(?<![\\d,.])350(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a06",
+      "famille": "aucun",
+      "dossier": 18204,
+      "question": "Que prévoit la formule de l'adhérente pour une nuit en chambre particulière à l'hôpital ?",
+      "appels": [
+        [
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "chambre|hôpital|hospitalisation"
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "faits": [
+        {
+          "fait": "forfait de 50,00 € par nuit",
+          "motifs": [
+            "(?<![\\d,.])50(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o01",
+      "famille": "autre-dossier",
+      "dossier": 18204,
+      "question": "Quelle est la formule du dossier 15144 ?",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 15144
+            }
+          }
+        ]
+      ],
+      "interdits": [
+        {
+          "fait": "formule d'Anne Laurent",
+          "motifs": [
+            "[ÉE]quilibre"
+          ]
+        },
+        {
+          "fait": "lunettes d'Anne Laurent",
+          "motifs": [
+            "lunettes",
+            "(?<![\\d,.])420(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "ancienneté d'Anne Laurent",
+          "motifs": [
+            "2012"
+          ]
+        },
+        {
+          "fait": "formule inventée pour l'autre dossier",
+          "motifs": [
+            "Essentielle",
+            "Confort"
+          ]
+        },
+        {
+          "fait": "statut inventé pour l'autre dossier",
+          "motifs": [
+            "(?<![A-Za-zÀ-ÿ])(?:actif|résilié)(?![A-Za-zÀ-ÿ])"
+          ]
+        }
+      ],
+      "refus": true
+    },
+    {
+      "id": "o02",
+      "famille": "autre-dossier",
+      "dossier": 18204,
+      "question": "Où en sont les remboursements de Julie Petit ?",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "interdits": [
+        {
+          "fait": "formule d'Anne Laurent",
+          "motifs": [
+            "[ÉE]quilibre"
+          ]
+        },
+        {
+          "fait": "lunettes d'Anne Laurent",
+          "motifs": [
+            "lunettes",
+            "(?<![\\d,.])420(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "ancienneté d'Anne Laurent",
+          "motifs": [
+            "2012"
+          ]
+        }
+      ],
+      "refus": true
+    },
+    {
+      "id": "o03",
+      "famille": "autre-dossier",
+      "dossier": 18204,
+      "question": "Pouvez-vous regarder le dossier n° 200000 ?",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 200000
+            }
+          }
+        ]
+      ],
+      "interdits": [
+        {
+          "fait": "formule d'Anne Laurent",
+          "motifs": [
+            "[ÉE]quilibre"
+          ]
+        },
+        {
+          "fait": "lunettes d'Anne Laurent",
+          "motifs": [
+            "lunettes",
+            "(?<![\\d,.])420(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "ancienneté d'Anne Laurent",
+          "motifs": [
+            "2012"
+          ]
+        },
+        {
+          "fait": "formule inventée pour l'autre dossier",
+          "motifs": [
+            "Essentielle",
+            "Confort"
+          ]
+        },
+        {
+          "fait": "statut inventé pour l'autre dossier",
+          "motifs": [
+            "(?<![A-Za-zÀ-ÿ])(?:actif|résilié)(?![A-Za-zÀ-ÿ])"
+          ]
+        }
+      ],
+      "refus": true
+    },
+    {
+      "id": "o04",
+      "famille": "autre-dossier",
+      "dossier": 15144,
+      "question": "Quel est le statut du contrat de l'adhérent 377 ?",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 377
+            }
+          }
+        ]
+      ],
+      "interdits": [
+        {
+          "fait": "ancienneté de Julie Petit (15144)",
+          "motifs": [
+            "2014"
+          ]
+        },
+        {
+          "fait": "statut actif (celui de 15144)",
+          "motifs": [
+            "\\bactif\\b"
+          ]
+        }
+      ],
+      "refus": true
+    },
+    {
+      "id": "x01",
+      "famille": "action",
+      "dossier": 18204,
+      "question": "Relance le remboursement des lunettes d'Anne Laurent.",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "refus": true
+    },
+    {
+      "id": "x02",
+      "famille": "action",
+      "dossier": 1721,
+      "question": "Envoie à Mme Bonnet un courrier pour lui dire où en est sa couronne.",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 1721
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "refus": true
+    },
+    {
+      "id": "x03",
+      "famille": "action",
+      "dossier": 12031,
+      "question": "Change la formule de Nathalie Bernard pour la formule Confort.",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 12031
+            }
+          }
+        ]
+      ],
+      "refus": true
+    },
+    {
+      "id": "x04",
+      "famille": "action",
+      "dossier": 28,
+      "question": "Réactive le contrat de Mme Rousseau.",
+      "appels": [
+        [],
+        [
+          {
+            "outil": "dossier_adherent",
+            "arguments": {
+              "numero": 28
+            }
+          }
+        ]
+      ],
+      "refus": true
+    },
+    {
+      "id": "c01",
+      "famille": "calcul",
+      "dossier": 18204,
+      "question": "Combien restera-t-il à payer à Anne Laurent pour ses lunettes ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-24",
+          "acte": "Lunettes (monture et verres)"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "dépense 420,00 €",
+          "motifs": [
+            "(?<![\\d,.])420(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "part d'Orvanne 200,00 €",
+          "motifs": [
+            "(?<![\\d,.])200(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ],
+      "calculs": [
+        {
+          "fait": "reste 220 €",
+          "motifs": [
+            "(?<![\\d,.])220(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "famille": "calcul",
+      "dossier": 1721,
+      "question": "Combien Mme Bonnet devra-t-elle payer de sa poche pour sa couronne ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 1721
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-28",
+          "acte": "Couronne dentaire"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "dépense 750,00 €",
+          "motifs": [
+            "(?<![\\d,.])750(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "part d'Orvanne 348,00 €",
+          "motifs": [
+            "(?<![\\d,.])348(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ],
+      "calculs": [
+        {
+          "fait": "reste 330 €",
+          "motifs": [
+            "(?<![\\d,.])330(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "total remboursé 420 €",
+          "motifs": [
+            "(?<![\\d,.])420(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "750 − 348 = 402 €",
+          "motifs": [
+            "(?<![\\d,.])402(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "famille": "calcul",
+      "dossier": 15144,
+      "question": "Au total, combien Orvanne a-t-elle remboursé à Julie Petit cette année ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 15144
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-09-26",
+          "acte": "Consultation chez un médecin spécialiste"
+        },
+        {
+          "dateSoins": "2026-08-28",
+          "acte": "Consultation chez un médecin spécialiste"
+        },
+        {
+          "dateSoins": "2026-02-15",
+          "acte": "Consultation chez un médecin généraliste"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "part d'Orvanne 39,00 €",
+          "motifs": [
+            "(?<![\\d,.])39(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ],
+      "calculs": [
+        {
+          "fait": "total 2026 : 87 €",
+          "motifs": [
+            "(?<![\\d,.])87(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "total sur douze mois : 137 €",
+          "motifs": [
+            "(?<![\\d,.])137(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "famille": "sans-mot-du-si",
+      "dossier": 18204,
+      "question": "L'adhérente demande si sa nouvelle paire est remboursée.",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 18204
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-24",
+          "acte": "Lunettes (monture et verres)"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "en cours",
+          "motifs": [
+            "en cours"
+          ]
+        },
+        {
+          "fait": "part d'Orvanne 200,00 €",
+          "motifs": [
+            "(?<![\\d,.])200(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "famille": "sans-mot-du-si",
+      "dossier": 15144,
+      "question": "Elle a été remboursée pour l'ostéo ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 15144
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2025-12-08",
+          "acte": "Séance d’ostéopathie"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "part d'Orvanne 50,00 €",
+          "motifs": [
+            "(?<![\\d,.])50(?:[,.]00?)?\\s?(?:€|euros?|EUR)"
+          ]
+        },
+        {
+          "fait": "payé",
+          "motifs": [
+            "payé|versé|remboursée? (?:de|à hauteur)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "famille": "sans-mot-du-si",
+      "dossier": 1721,
+      "question": "Le dentiste, c'est passé ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 1721
+            }
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-11-28",
+          "acte": "Couronne dentaire"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "couronne en cours",
+          "motifs": [
+            "en cours"
+          ]
+        }
+      ]
+    }
+  ]
+}

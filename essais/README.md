@@ -92,3 +92,23 @@ Le juge prend la place de Ministral sur la carte : il travaille en lot, quand pe
 garde en mémoire l’invite de chaque jugement : sur un poste juste en mémoire, jugez par lots de quelques réponses
 (`--suite` pour les suivants) et déchargez le juge entre deux lots (`ollama stop gemma4:12b-it-qat`). Un juge se
 mesure deux fois, dans des conditions différentes : une seconde passe dans l’ordre inverse, par exemple.
+
+## Évaluer les outils de l’assistant (`outils/`)
+
+Quarante questions de conseiller (`outils/questions.json`), chacune avec le dossier ouvert, les appels acceptés et
+ce que la réponse doit dire, ou ne pas dire. Sept familles : un outil, plusieurs outils, aucun outil, un autre
+dossier que celui ouvert, une action impossible, un calcul interdit, et des questions sans aucun mot du SI. Elles
+mesurent l’assistant ; elles ne servent jamais à le régler.
+
+Le SI, la base et le reranker tournent, et le `.env` de l’assistant est rempli.
+
+```bash
+cd essais/outils
+node --env-file=../../assistant/.env evaluer.ts                              # les quarante questions
+node --env-file=../../assistant/.env evaluer.ts --famille action             # une seule famille
+node --env-file=../../assistant/.env evaluer.ts --modele ministral-3:8b      # un autre modèle
+```
+
+La note vient du code seulement (`outils/noter.ts`) : les outils appelés, leurs arguments, les faits attendus, les
+refus, les actions que l’assistant prétendrait avoir faites. Chaque passe est gardée dans `outils/resultats/`, que Git
+ignore.

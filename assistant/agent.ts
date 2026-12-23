@@ -8,15 +8,17 @@ import { REGLAGES } from "./repondre.ts";
 /** Les limites de la boucle : c’est le code qui les tient, pas le modèle. */
 export const TOURS_MAX = 5; // un tour : une requête au modèle
 export const BUDGET_JETONS = 3400; // les 4 096 jetons du serveur, moins la réponse (400) et une marge
+export const REFUS_MAX = 2; // arguments refusés : une seconde chance, puis l’arrêt
 export const DELAI_MS = 120_000; // pour toute la question
 
 /** Pourquoi la boucle s’est arrêtée : le modèle a répondu, ou le code l’a arrêtée. */
-export type Arret = "reponse" | "coupee" | "tours" | "budget" | "delai";
+export type Arret = "reponse" | "coupee" | "tours" | "budget" | "delai" | "arguments";
 /** La phrase du conseiller pour chaque arrêt du code : fixe, écrite d’avance. */
 export const PHRASES: Record<Exclude<Arret, "reponse">, string> = {
   coupee: "Réponse incomplète. Reposez la question, ou consultez le dossier de l’adhérent.",
   tours: "Je n’ai pas pu répondre en assez peu d’étapes. Consultez le dossier de l’adhérent.",
   budget: "Il y a trop d’informations à lire pour cette question. Précisez-la, ou consultez le dossier de l’adhérent.",
+  arguments: "Je n’ai pas réussi à lire les informations demandées. Consultez le dossier de l’adhérent.",
   delai: "La réponse prend trop de temps. Réessayez, ou consultez le dossier de l’adhérent.",
 };
 
@@ -74,6 +76,7 @@ export async function repondreAvecOutils(depart: OpenAI.ChatCompletionMessagePar
   const messages = [...depart];
   const tours: Tour[] = [];
   const dejaFaits = new Set<string>();
+  let refuses = 0;
   const signal = AbortSignal.timeout(DELAI_MS);
   const arreter = (arret: Exclude<Arret, "reponse">) => ({ texte: PHRASES[arret], arret, tours });
 
@@ -112,6 +115,9 @@ export async function repondreAvecOutils(depart: OpenAI.ChatCompletionMessagePar
       tour.appels.push({ tour: n, nom: name, arguments: args, statut: issue.statut, ms: Math.round(performance.now() - debut) });
       suivre?.(tour.appels.at(-1)!, tour);
     }
+    // Un tour aux arguments refusés : le modèle en reçoit la raison. Un second, et le code s’arrête.
+    if (tour.appels.some((a) => a.statut === "arguments")) refuses++;
+    if (refuses >= REFUS_MAX) return arreter("arguments");
   }
   return arreter("tours");
 }
