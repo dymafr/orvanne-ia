@@ -11,6 +11,8 @@ export const TAILLE_DU_LOT = 32;
 export const pourQuestion = (question: string) => `task: search result | query: ${question}`;
 /** Une fiche de garantie, avec son titre. */
 export const pourFiche = (fiche: { titre: string; texte: string }) => `title: ${fiche.titre} | text: ${fiche.texte}`;
+/** Un passage de document : son contexte (document, formule, article) comme titre, puis le passage seul. */
+export const pourPassage = (passage: { contexte: string; texte: string }) => `title: ${passage.contexte} | text: ${passage.texte}`;
 
 /** Les vecteurs des textes, déjà préfixés, dans l’ordre des textes ; une requête par lot. */
 export async function vectoriser(textes: string[]): Promise<number[][]> {

@@ -1,29 +1,39 @@
-// Chercher les fiches de garanties les plus proches d’une question, par le sens.
+// Chercher les passages des documents les plus proches d’une question, par le sens.
 import pgvector from "pgvector/pg";
 
 import { base } from "./base.ts";
 import { pourQuestion, vectoriser } from "./embeddings.ts";
 
-/** Le code d’une formule : celui des dossiers des fiches et de la colonne formule. */
+/** Le code d’une formule : celui des dossiers des tableaux et de la colonne formule. */
 export type Formule = "essentielle" | "equilibre" | "confort";
-export type Resultat = { id: string; titre: string; formule: Formule | null; similarite: number };
+/** Un passage trouvé : d’où il vient (document, contexte, page), son texte, sa similarité avec la question. */
+export type Resultat = {
+  id: string;
+  document: string;
+  contexte: string;
+  page: number | null;
+  formule: Formule | null;
+  texte: string;
+  similarite: number;
+};
 
-// Les k fiches les plus proches. Le tri porte sur la distance, croissante : c’est ce qui permet à l’index de servir.
+// Les k passages les plus proches, avec le chemin de leur document. Le tri porte sur la distance, croissante :
+// c’est ce qui permet à l’index de servir.
 const PROCHES = `
-  SELECT id, titre, formule, 1 - (embedding <=> $1) AS similarite
-  FROM passages
-  ORDER BY embedding <=> $1
+  SELECT p.id, d.chemin AS document, p.contexte, p.page, p.formule, p.texte, 1 - (p.embedding <=> $1) AS similarite
+  FROM passages p JOIN documents d ON d.id = p.document_id
+  ORDER BY p.embedding <=> $1
   LIMIT $2`;
 
-// Les mêmes, parmi les fiches d’une formule et les fiches communes.
+// Les mêmes, parmi les passages d’une formule et les passages communs.
 const PROCHES_DANS_LA_FORMULE = `
-  SELECT id, titre, formule, 1 - (embedding <=> $1) AS similarite
-  FROM passages
-  WHERE formule = $3 OR formule IS NULL
-  ORDER BY embedding <=> $1
+  SELECT p.id, d.chemin AS document, p.contexte, p.page, p.formule, p.texte, 1 - (p.embedding <=> $1) AS similarite
+  FROM passages p JOIN documents d ON d.id = p.document_id
+  WHERE p.formule = $3 OR p.formule IS NULL
+  ORDER BY p.embedding <=> $1
   LIMIT $2`;
 
-/** Les k fiches les plus proches de la question ; avec une formule, seulement les siennes et les communes. */
+/** Les k passages les plus proches de la question ; avec une formule, seulement les siens et les communs. */
 export async function chercher(question: string, { k = 5, formule }: { k?: number; formule?: Formule } = {}): Promise<Resultat[]> {
   const [vecteur] = await vectoriser([pourQuestion(question)]);
   const parametres = [pgvector.toSql(vecteur), k];

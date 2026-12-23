@@ -1,4 +1,4 @@
-// Cherche les fiches de garanties les plus proches d’une question.
+// Cherche les passages des documents les plus proches d’une question.
 //   node --env-file=.env chercher.ts "<question>" [--adherent 18204] [-k 5]
 import { parseArgs } from "node:util";
 
@@ -9,8 +9,8 @@ import { formuleDe } from "./si.ts";
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    adherent: { type: "string" }, // un numéro d’adhérent : sa formule filtre les fiches
-    k: { type: "string", short: "k", default: "5" }, // le nombre de fiches rendues
+    adherent: { type: "string" }, // un numéro d’adhérent : sa formule filtre les passages
+    k: { type: "string", short: "k", default: "5" }, // le nombre de passages rendus
   },
 });
 const question = positionals.join(" ");
@@ -28,6 +28,6 @@ if (values.adherent) {
 const resultats = await chercher(question, { k, formule });
 const fr = (x: number) => x.toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 for (const [i, r] of resultats.entries()) {
-  console.log(`${i + 1}. ${fr(r.similarite)}  ${r.titre}${r.formule === null ? " (fiche commune)" : ""}`);
+  console.log(`${i + 1}. ${fr(r.similarite)}  ${r.contexte}${r.page === null ? "" : `, page ${r.page}`}`);
 }
 await base.end();

@@ -113,34 +113,34 @@ node --env-file=.env vectoriser.ts   # toutes les fiches, par lots ; rien n’es
 - La route compatible OpenAI d’Ollama coupe un texte trop long sans erreur :
   seul `usage.prompt_tokens` le montre.
 
-## Les fiches et leurs vecteurs dans PostgreSQL
+## La base de l’assistant
 
-Les fiches et leurs vecteurs sont rangés dans une base PostgreSQL, le service
-`assistant-base` du `compose.yaml` : l’image `pgvector/pgvector:pg19`, PostgreSQL
-avec l’extension pgvector installée. La migration du dossier `migrations/` crée
-l’extension `vector`, la table `passages` et son index HNSW.
+Les passages des documents et leurs vecteurs sont rangés dans une base
+PostgreSQL, le service `assistant-base` du `compose.yaml` : l’image
+`pgvector/pgvector:pg19`, PostgreSQL avec l’extension pgvector installée. Les
+migrations du dossier `migrations/` créent l’extension `vector`, la table
+`passages` et ses index, puis la table `documents`.
 
 ```bash
 docker compose up -d --wait assistant-base   # à la racine du dépôt
 cd assistant
-npm install                                   # pg, pgvector et node-pg-migrate
-npm run migrer                                # l’extension, la table passages, ses index
-node --env-file=.env indexer.ts               # vectorise les fiches et les enregistre
+npm install                                   # pg, pgvector, node-pg-migrate et unpdf
+npm run migrer                                # les migrations pas encore passées
+node --env-file=.env ingerer.ts               # voir « Ingérer les documents »
 ```
 
-- `indexer.ts` se relance sans créer de doublon : une fiche déjà enregistrée
-  est mise à jour.
-- La colonne `embedding` n’accepte que des vecteurs de 768 nombres. Changer de
-  modèle d’embedding oblige à tout recalculer : la colonne `modele` dit lequel
-  a calculé chaque vecteur.
+- La colonne `embedding` n’accepte que des vecteurs de 768 nombres. La
+  colonne `modele` dit quel modèle a calculé chaque vecteur.
+- La migration de `documents` vide `passages` : les vecteurs des fiches ne s’y
+  migrent pas, l’ingestion remplit la table avec les passages des documents.
 
-## Chercher les fiches par le sens
+## Chercher les passages par le sens
 
 `chercher.ts` vectorise la question avec son préfixe, puis demande à la base
-les fiches les plus proches : un tri sur la distance cosinus (`<=>`), limité
-à `k` fiches (5 par défaut). Avec un numéro d’adhérent, il lit la formule de
-son contrat dans le SI et ne garde que les fiches de cette formule, plus les
-fiches communes.
+les passages les plus proches : un tri sur la distance cosinus (`<=>`), limité
+à `k` passages (5 par défaut). Avec un numéro d’adhérent, il lit la formule de
+son contrat dans le SI et ne garde que les passages de cette formule, plus les
+passages communs (conditions générales, documents pratiques).
 
 ```bash
 docker compose up -d si assistant-base         # à la racine du dépôt
@@ -150,9 +150,10 @@ node --env-file=.env chercher.ts "Ma chambre seule à l’hôpital est-elle pris
 node --env-file=.env chercher.ts "Une cure thermale est-elle prise en charge ?" -k 3
 ```
 
-- La similarité affichée vaut 1 moins la distance cosinus. Elle classe les
-  fiches d’une même question ; elle ne dit pas si une réponse existe : une
-  question sans réponse dans les fiches en rend quand même `k`.
+- Chaque ligne donne la similarité, le contexte du passage et, pour un PDF, sa
+  page. La similarité vaut 1 moins la distance cosinus. Elle classe les
+  passages d’une même question ; elle ne dit pas si une réponse existe : une
+  question sans réponse dans les documents en rend quand même `k`.
 - Le filtre compare le code de la formule (`equilibre`), pas son nom
   (« Équilibre ») : `si.ts` passe de l’un à l’autre par `GET /formules`.
 
@@ -210,3 +211,32 @@ node voir-passages.ts ../documents/garanties/equilibre/tableau-des-garanties.md 
 `voir-passages.ts` liste les passages d’un document, avec leur page et leur
 longueur ; suivi de numéros, il affiche seulement ces passages, en entier.
 Il n’appelle aucun modèle et n’écrit rien en base.
+
+## Ingérer les documents
+
+`ingerer.ts` prépare les documents pour la recherche : il lit chaque document,
+le découpe en passages, calcule leurs vecteurs et les range dans la base, avec
+les métadonnées du document (chemin, type, formule, édition, empreinte).
+
+```bash
+docker compose up -d --wait assistant-base   # à la racine du dépôt
+cd assistant
+npm run migrer
+node --env-file=.env ingerer.ts               # après chaque changement dans documents/
+node --env-file=.env ingerer.ts --tout        # après un changement de modèle ou de découpage
+```
+
+- Documents lus : `documents/conditions-generales/*.pdf`,
+  `documents/garanties/*/tableau-des-garanties.md` et `documents/pratique/*.md`.
+  Les fiches de garanties (`documents/garanties/<formule>/<acte>.md`) n’en
+  font pas partie.
+- Rejouable : un document dont l’empreinte (SHA-256 du fichier) n’a pas changé
+  n’est pas refait. Un document changé est refait dans une transaction : ses
+  anciens passages partent, les nouveaux arrivent, tout ou rien. Un document
+  retiré du dossier est retiré de la base, avec ses passages (`ON DELETE
+  CASCADE`).
+- L’empreinte ne voit que le fichier. Après un changement de modèle
+  d’embedding (`MODELE_EMBEDDING`) ou de découpage (`TAILLE_MAX`,
+  `CHEVAUCHEMENT`), relancez avec `--tout`. Sans lui, le programme refuse de
+  mêler deux modèles dans la base.
+- `ingerer.ts` remplace `indexer.ts`, qui rangeait les fiches.

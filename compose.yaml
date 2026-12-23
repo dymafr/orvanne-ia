@@ -67,7 +67,7 @@ services:
       courriers-migrations:
         condition: service_completed_successfully
 
-  # La base de l’assistant : les fiches de garanties et leurs vecteurs
+  # La base de l’assistant : les documents, leurs passages et leurs vecteurs
   assistant-base:
     image: pgvector/pgvector:pg19   # PostgreSQL 19, avec l’extension pgvector installée
     environment:
