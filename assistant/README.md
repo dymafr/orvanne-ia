@@ -240,3 +240,35 @@ node --env-file=.env ingerer.ts --tout        # après un changement de modèle 
   `CHEVAUCHEMENT`), relancez avec `--tout`. Sans lui, le programme refuse de
   mêler deux modèles dans la base.
 - `ingerer.ts` remplace `indexer.ts`, qui rangeait les fiches.
+
+## Répondre aux questions des conseillers
+
+`demander.ts` pose une question à l’assistant. Il cherche les passages les plus
+proches (`chercher()`, filtrés par la formule de l’adhérent), les envoie
+numérotés à Ministral avec la consigne de `consigne.ts`, affiche la réponse au
+fil de la génération, puis les sources citées.
+
+```bash
+node --env-file=.env demander.ts "Combien sont remboursées les lunettes ?" --adherent 18204
+node --env-file=.env demander.ts "…" -k 8   # plus de passages dans l’invite (10 au plus)
+```
+
+- Le modèle : `MODELE_REPONSE` dans `.env` (voir `.env.example`), servi par le
+  même Ollama que les embeddings.
+- Citations : après chaque information, le modèle écrit le numéro du passage
+  entre crochets. Le code relève ces numéros, signale ceux qui ne renvoient à
+  aucun passage envoyé, et affiche la source de chaque passage cité (contexte
+  et page, lus en base). La liste des sources ne vient jamais du modèle : le code
+  la lit en base.
+- « Je ne sais pas » : quand les passages ne donnent pas la réponse, la
+  consigne demande une phrase fixe (`PHRASE_SANS_REPONSE`). Le code la
+  reconnaît, seule ou suivie d’autre chose ; dans le second cas, il demande de
+  vérifier.
+- Réglages (`REGLAGES` de `repondre.ts`) : `temperature: 0`, réflexion coupée,
+  `max_completion_tokens: 400`. Le code des courriers et des essais dit encore
+  `max_tokens` : les versions d’Ollama d’alors ignoraient
+  `max_completion_tokens`, qu’Ollama respecte désormais.
+- L’assistant cite, il ne calcule pas : il donne le taux ou le forfait et ses
+  conditions, jamais un remboursement calculé à partir d’une dépense.
+- `repondre()` et `rediger()` s’importent : `repondre()` cherche puis rédige ;
+  `rediger()` rédige à partir de passages déjà choisis.

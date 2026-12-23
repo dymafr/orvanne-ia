@@ -1,4 +1,4 @@
-// Le client du serveur de modèles, pour les embeddings, comme celui des courriers. Tout vient du .env :
+// Le client du serveur de modèles, pour les embeddings et les réponses, comme celui des courriers. Tout vient du .env :
 // changer de serveur ne touche pas au code.
 import OpenAI from "openai";
 
@@ -15,3 +15,5 @@ export const client = new OpenAI({
 });
 
 export const modeleEmbedding = variable("MODELE_EMBEDDING");
+/** Le modèle qui rédige les réponses, celui des courriers. */
+export const modeleReponse = variable("MODELE_REPONSE");
