@@ -203,6 +203,34 @@ le mot de passe `TRACES_CLAIRE_MOT_DE_PASSE` du `.env`.
 - **Fermés** : la télémétrie et l’inscription libre.
 - **Mémoire** : un plafond par service.
 
+### Ce qui part vers Langfuse, et ce qui ne part pas
+
+Une trace par demande, avec une génération par essai : modèle, jetons, coût,
+durée, équipe, nom de la clé, message d’erreur. Jamais le texte des messages.
+
+| Réglage | Où | Ce qu’il protège |
+| --- | --- | --- |
+| capture laissée à son défaut, `no_content` | rien à écrire | les traces |
+| `turn_off_message_logging: true` | `config.yaml` | les traces, si la capture est rallumée |
+| `store_prompts_in_spend_logs: false` | chaque équipe, `equipes.sh` | le journal des appels de la passerelle |
+| `LITELLM_LOG: INFO` | `compose.yaml` | les journaux de Docker |
+
+- Ces champs partent toujours : `user`, les étiquettes, le nom de trace,
+  l’identifiant de session, le nom de la clé. Jamais un numéro de dossier ni un
+  nom d’adhérent dedans.
+- `LANGFUSE_HOST` doit rester écrit : sans lui, les traces partent vers le
+  service en ligne de Langfuse, aux États-Unis.
+- Jamais `allow_client_message_redaction_opt_out`, `log_raw_request_response`
+  ni `LITELLM_LOG: DEBUG`.
+
+Vérifier, après chaque mise à jour ou changement de réglage : envoyer un courrier
+fictif avec un repère unique, une demande qui échoue avec le même repère, puis
+
+```bash
+bash passerelle/chercher-texte.sh orvanne-texte   # contrôle : doit trouver
+bash passerelle/chercher-texte.sh ZIRCON-7Q4      # le repère : zéro partout
+```
+
 ### À sauvegarder
 
 Services arrêtés, les volumes `traces-base-donnees`, `traces-clickhouse-donnees`

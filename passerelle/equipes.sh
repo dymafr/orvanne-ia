@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Crée ou met à jour les équipes d’Orvanne : modèles autorisés, budget du mois.
+# Crée ou met à jour les équipes d’Orvanne : modèles autorisés, budget du mois, aucun message gardé.
 # Ce fichier fait foi. À la racine du dépôt : bash passerelle/equipes.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,7 +14,8 @@ equipe() { # equipe <nom> <dollars par mois> <modèle…>
     jq -r --arg nom "$nom" '.[] | select(.team_alias == $nom).team_id')
   if [ -n "$id" ]; then chemin=update; fi
   jq -n --arg id "$id" --arg nom "$nom" --argjson budget "$budget" '
-    {team_alias: $nom, models: $ARGS.positional, max_budget: $budget, budget_duration: "1mo"}
+    {team_alias: $nom, models: $ARGS.positional, max_budget: $budget, budget_duration: "1mo",
+     metadata: {store_prompts_in_spend_logs: false}} # le journal des appels ne garde jamais leurs messages
     + if $id == "" then {} else {team_id: $id} end' --args "$@" |
     curl -sSf "$PASSERELLE/team/$chemin" -H "$ADMIN" -H "$JSON" -d @- > /dev/null
   echo "$nom : $budget \$ par mois"

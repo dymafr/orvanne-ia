@@ -212,6 +212,11 @@ services:
       LITELLM_TELEMETRY_DISABLED: "true"          # la télémétrie, éteinte et verrouillée
       LITELLM_DISABLE_NO_REDIS_WARNING: "true"    # une seule instance : pas de Redis
       LITELLM_LOG: INFO                           # jamais DEBUG : il écrirait le contenu des requêtes
+      LITELLM_OTEL_V2: "true"                       # le format OpenTelemetry actuel de LiteLLM
+      LITELLM_OTEL_LANGFUSE_SPAN_SCOPE: llm_only    # les appels aux modèles, rien d’autre
+      LANGFUSE_HOST: http://traces-web:3000         # sans lui, les traces partent aux États-Unis
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?à générer dans .env}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?à générer dans .env}
     volumes:
       - ./passerelle/config.yaml:/app/config.yaml:ro
     ports:
