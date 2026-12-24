@@ -82,10 +82,23 @@ démarrage :
 docker compose up -d --force-recreate --wait passerelle
 ```
 
-## Une clé virtuelle par programme
+## Les équipes et leurs clés
 
-Dans l’interface, page « Virtual Keys », bouton « + Create New Key ». La clé
-s’affiche une seule fois : copiez-la dans `.env`.
+`bash passerelle/equipes.sh` crée les équipes qui manquent. Il lui faut `curl` et
+`jq`.
+
+| Équipe | Modèles autorisés | Clé | Application |
+| --- | --- | --- | --- |
+| `gestionnaires` | `orvanne-texte`, `orvanne-texte-secours` | `courriers` | les courriers |
+| `conseillers` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `assistant` | l’assistant |
+| `service-informatique` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `essais` | les essais de Claire |
+
+- Une clé par application, créée comme **compte de service** : elle appartient à
+  l’équipe, pas à une personne.
+- Une clé sans liste de modèles prend celle de son équipe.
+- Un modèle qui a un secours se donne avec son secours.
+- La passerelle montre une clé une seule fois. Sa valeur va dans les `.env`, jamais
+  ici ; celle de la clé `essais` reste dans une variable du terminal.
 
 | Clé | Dans le `.env` de la racine | Dans le `.env` du programme |
 | --- | --- | --- |
@@ -94,6 +107,10 @@ s’affiche une seule fois : copiez-la dans `.env`.
 
 Le premier sert au conteneur, le second au programme lancé à la main. La clé
 maîtresse n’entre jamais dans un programme.
+
+Remplacer une clé : renommer l’ancienne, en créer une nouvelle, changer les deux
+`.env`, relancer l’application, la vérifier, bloquer l’ancienne, puis la
+supprimer. Deux clés ne peuvent pas porter le même nom.
 
 ## Quand un serveur ne répond pas
 
