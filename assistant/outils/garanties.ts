@@ -13,11 +13,11 @@ export const chercherGaranties = creerOutil({
     requete: z.string().min(3).describe("Ce que vous cherchez dans les garanties, en quelques mots (le soin, l'acte)"),
   }),
   panne: "La recherche dans les garanties ne répond pas pour le moment.",
-  async lire({ requete }, { dossierOuvert, passages }) {
+  async lire({ requete }, { dossierOuvert, passages, signal }) {
     // La formule vient du SI, jamais du modèle : elle filtre les passages.
     const { formule, statutContrat } = await dossierDe(dossierOuvert);
     if (statutContrat !== "actif") return `Contrat ${statutContrat} : aucune garantie à chercher.`;
-    const trouves = await chercher(requete, { k: PASSAGES, formule: codeFormule(formule), ...RECHERCHE });
+    const trouves = await chercher(requete, { k: PASSAGES, formule: codeFormule(formule), ...RECHERCHE, signal });
     // Les numéros continuent d’un appel à l’autre : [6] ne désigne qu’un passage dans toute la conversation.
     const debut = passages.length;
     passages.push(...trouves);

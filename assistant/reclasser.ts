@@ -5,7 +5,7 @@ import type { Resultat } from "./recherche.ts";
 type Note = { index: number; relevance_score: number };
 
 /** Les `garder` passages les mieux notés pour la question, du meilleur au moins bon ; score = la note. */
-export async function reclasser(question: string, passages: Resultat[], garder: number): Promise<Resultat[]> {
+export async function reclasser(question: string, passages: Resultat[], garder: number, signal?: AbortSignal): Promise<Resultat[]> {
   // Lues ici, pas au chargement : la recherche sans reclassement n'en a pas besoin.
   const adresse = process.env.RERANKER_URL;
   const cle = process.env.LLAMA_API_KEY;
@@ -20,6 +20,7 @@ export async function reclasser(question: string, passages: Resultat[], garder: 
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${cle}` },
       body: JSON.stringify({ query: question, documents, top_n: garder }),
+      signal,
     });
   } catch (erreur) {
     const aide = "docker compose up -d assistant-reranker";

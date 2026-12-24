@@ -385,6 +385,32 @@ Le résumé d’un courrier est écrit à partir d’une lettre : son auteur peu
   ne bloque pas : il rate des attaques et se trompe parfois.
 - **Mesurer** : `../essais/injection/`, après chaque changement de modèle, de consigne ou d’outil.
 
+## L’API de l’assistant
+
+`serveur.ts` met l’assistant derrière une route HTTP : `POST /questions`, avec le numéro du dossier ouvert et la
+question. La réponse arrive en continu, par évènements (SSE). `GET /sante` dit que le service est debout.
+
+Une seule fois, le jeton d’accès de l’API, tiré au hasard et écrit sans être affiché :
+
+```bash
+echo "ASSISTANT_JETON=$(openssl rand -hex 32)" >> .env    # à la racine du dépôt
+docker compose up -d --build assistant                     # construit l’image, puis lance l’API
+export $(grep '^ASSISTANT_JETON=' .env)                    # le terminal connaît le jeton
+curl -N -H "Authorization: Bearer $ASSISTANT_JETON" \
+  --json '{"adherent":18204,"question":"Où en est le remboursement des lunettes ?"}' http://localhost:3400/questions
+```
+
+- **Les évènements** : `outil` après chaque appel, `texte` à chaque morceau, puis `sources`, `signalement` si un
+  courrier est suspect, et `fin`. En cas de panne, `erreur`. Un flux fermé sans `fin` ni `erreur` est incomplet.
+- **Un texte provisoire** : un évènement `outil` annule le texte écrit avant lui. Sans `libelle`, l’appel a été refusé
+  par le code : l’écran efface ce texte, et n’affiche rien d’autre.
+- **La fin** : `raison` vaut `reponse`, ou le nom de la limite atteinte (`agent.ts`), avec sa phrase dans `message`.
+- **Les refus**, avant le flux : 401 sans jeton, 413 au-delà de 16 Kio, 400 pour un corps invalide.
+- **Le départ du client** arrête la requête au modèle, l’appel MCP et le reclassement en cours.
+- **Le journal** : une ligne par requête, dans `docker compose logs assistant`. Issue, appels, jetons, durée ; ni
+  question, ni réponse, ni numéro. `journal/outils.jsonl` ne reçoit que les questions posées par `demander.ts`.
+- **Les fichiers** : `serveur.ts` (la route), `etapes.ts` (les évènements), `Dockerfile` (l’image).
+
 ## Fiabiliser les outils
 
 - **Le modèle des outils** : Ministral 3 8B, celui des réponses. Mesuré en décembre 2026 sur le jeu de

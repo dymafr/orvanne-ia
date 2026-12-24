@@ -39,14 +39,15 @@ export async function listerOutils() {
 }
 
 /** Appelle un outil du serveur. Rend toujours un texte : le résultat, l’erreur de l’outil, ou une phrase fixe. */
-export async function appelerOutil(name: string, args: Record<string, unknown>): Promise<{ erreur: boolean; texte: string }> {
+export async function appelerOutil(name: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<{ erreur: boolean; texte: string }> {
   try {
     const client = await clientMcp();
-    const { content, isError } = await client.callTool({ name, arguments: args }, { timeout: DELAI_MS });
+    const { content, isError } = await client.callTool({ name, arguments: args }, { timeout: DELAI_MS, signal });
     // Seuls les blocs de texte vont au modèle.
     const texte = content.flatMap((bloc) => (bloc.type === "text" ? [bloc.text] : [])).join("\n");
     return { erreur: isError === true, texte };
   } catch (erreur) {
+    if (signal?.aborted) return { erreur: true, texte: EN_PANNE }; // arrêté par l’assistant : rien à signaler
     // Pour le développeur, sans le numéro ni l’adresse ; le modèle et le conseiller lisent la phrase fixe.
     console.error(`Appel MCP impossible : ${(erreur as { code?: string }).code ?? (erreur as Error).name}`);
     return { erreur: true, texte: EN_PANNE };

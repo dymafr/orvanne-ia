@@ -9,7 +9,9 @@
     "migrer": "node --env-file=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up"
   },
   "dependencies": {
+    "@hono/node-server": "^2.1.13",
     "@modelcontextprotocol/client": "^2.6.0",
+    "hono": "^5.0.5",
     "node-pg-migrate": "^9.0.1",
     "openai": "^7.79.0",
     "pg": "^8.23.1",

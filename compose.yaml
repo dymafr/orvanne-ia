@@ -95,6 +95,31 @@ services:
       test: ["CMD", "pg_isready", "-U", "assistant", "-d", "assistant"]
       interval: 5s # toutes les 5 secondes (30 par défaut)
 
+  # L’API de l’assistant : une question par requête, la réponse en continu
+  assistant:
+    build: ./assistant
+    environment:
+      OPENAI_BASE_URL: http://ollama:11434/v1
+      OPENAI_API_KEY: ollama
+      MODELE_EMBEDDING: embeddinggemma-2:270m
+      MODELE_REPONSE: ministral-3:8b-instruct-2512-q4_K_M
+      REFLEXION_ASSISTANT: none
+      DATABASE_URL: postgres://assistant:assistant-poste@assistant-base:5432/assistant
+      MCP_ORVANNE_URL: http://mcp-orvanne:3000/mcp
+      RERANKER_URL: http://assistant-reranker:8080
+      # Trois secrets : les valeurs viennent de .env, à la racine du dépôt
+      ASSISTANT_JETON:
+      MCP_ORVANNE_JETON:
+      LLAMA_API_KEY:
+    ports:
+      - "127.0.0.1:3400:3000"  # publié sur le poste seulement
+    stop_grace_period: 150s    # plus que les 120 s laissées à une question (agent.ts)
+    depends_on:
+      assistant-base:
+        condition: service_healthy
+      mcp-orvanne:
+        condition: service_started
+
   # Ollama, le serveur des modèles, sur la carte graphique
   ollama:
     image: ollama/ollama

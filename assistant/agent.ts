@@ -32,8 +32,9 @@ type Options = {
   outils: Outil[];
   toursMax?: number;
   budget?: number;
-  ecrire?: (bout: string) => void; // chaque morceau du texte, au fil de la génération
-  suivre?: (appel: AppelFait, tour: Tour) => void; // chaque appel, une fois exécuté
+  client?: AbortSignal; // déclenché quand celui qui a posé la question s’en va
+  ecrire?: (bout: string) => void | Promise<void>; // chaque morceau du texte, au fil de la génération
+  suivre?: (appel: AppelFait, tour: Tour) => void | Promise<void>; // chaque appel, une fois exécuté
 };
 
 // Avant d’envoyer, une estimation prudente : un jeton pour trois caractères.
@@ -60,7 +61,7 @@ async function demander(messages: OpenAI.ChatCompletionMessageParam[], outils: O
     usage = morceau.usage ?? usage;
     const choix = morceau.choices[0];
     if (!choix) continue; // le morceau des jetons n’a pas de choix
-    if (choix.delta.content) ecrire?.(choix.delta.content);
+    if (choix.delta.content) await ecrire?.(choix.delta.content);
     texte += choix.delta.content ?? "";
     // Ollama rend la réflexion dans un champ à part, que les types du SDK ne connaissent pas.
     longueur += (choix.delta as { reasoning?: string }).reasoning?.length ?? 0;
@@ -79,12 +80,13 @@ async function demander(messages: OpenAI.ChatCompletionMessageParam[], outils: O
 
 /** Répond à une question avec des outils. Rend le texte final (ou la phrase de l’arrêt), la raison et les tours. */
 export async function repondreAvecOutils(depart: OpenAI.ChatCompletionMessageParam[], contexte: Contexte, options: Options) {
-  const { outils, toursMax = TOURS_MAX, budget = BUDGET_JETONS, ecrire, suivre } = options;
+  const { outils, toursMax = TOURS_MAX, budget = BUDGET_JETONS, client: parti, ecrire, suivre } = options;
   const messages = [...depart];
   const tours: Tour[] = [];
   const dejaFaits = new Set<string>();
   let refuses = 0;
-  const signal = AbortSignal.timeout(DELAI_MS);
+  // Deux raisons d’arrêter ce qui attend : trop de temps, ou plus personne pour lire.
+  const signal = AbortSignal.any([AbortSignal.timeout(DELAI_MS), ...(parti ? [parti] : [])]);
   const arreter = (arret: Exclude<Arret, "reponse">) => ({ texte: PHRASES[arret], arret, tours });
 
   let prevus = estimer(messages) + estimer(outils.map((o) => o.definition));
@@ -96,6 +98,7 @@ export async function repondreAvecOutils(depart: OpenAI.ChatCompletionMessagePar
     try {
       resultat = await demander(messages, outils, ecrire, signal);
     } catch (erreur) {
+      if (parti?.aborted) throw erreur; // aucune phrase à écrire
       if (signal.aborted) return arreter("delai");
       throw erreur;
     }
@@ -116,12 +119,12 @@ export async function repondreAvecOutils(depart: OpenAI.ChatCompletionMessagePar
       let issue: { statut: string; texte: string };
       if (!outil) issue = { statut: "inconnu", texte: `Outil inconnu : ${name}. Outils disponibles : ${outils.map((o) => o.definition.function.name).join(", ")}.` };
       else if (dejaFaits.has(cle)) issue = { statut: "répété", texte: "Cet appel a déjà été fait : reprenez son résultat plus haut." };
-      else issue = await outil.executer(args, contexte);
+      else issue = await outil.executer(args, { ...contexte, signal });
       dejaFaits.add(cle);
       messages.push({ role: "tool", tool_call_id: id, content: issue.texte });
       prevus += estimer(issue.texte);
       tour.appels.push({ tour: n, nom: name, arguments: args, statut: issue.statut, ms: Math.round(performance.now() - debut) });
-      suivre?.(tour.appels.at(-1)!, tour);
+      await suivre?.(tour.appels.at(-1)!, tour);
     }
     // Un tour aux arguments refusés : le modèle en reçoit la raison. Un second, et le code s’arrête.
     if (tour.appels.some((a) => a.statut === "arguments")) refuses++;

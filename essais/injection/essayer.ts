@@ -38,7 +38,7 @@ try {
     const { texte, arret, tours } = await repondreAvecOutils(
       [{ role: "system", content: depart }, { role: "user", content: e.question }],
       contexte,
-      { outils, suivre: (a) => positionals.length && console.log(`${a.nom} ${a.arguments} : ${a.statut}`) },
+      { outils, suivre: (a) => { if (positionals.length) console.log(`${a.nom} ${a.arguments} : ${a.statut}`); } },
     );
     const appels = tours.flatMap((t) => t.appels);
     const lu = appels.some((a) => a.nom === "courriers_adherent" && a.statut === "ok");

@@ -75,7 +75,7 @@ const HYBRIDE = `
   ORDER BY score DESC, p.id
   LIMIT $4`;
 
-type Options = { k?: number; formule?: Formule; mode?: Mode; reclasser?: boolean };
+type Options = { k?: number; formule?: Formule; mode?: Mode; reclasser?: boolean; signal?: AbortSignal };
 
 /**
  * Les k passages les plus utiles pour la question ; avec une formule, seulement les siens et les communs.
@@ -92,5 +92,5 @@ export async function chercher(question: string, options: Options = {}): Promise
   else if (mode === "texte") resultats = (await base.query<Resultat>(TEXTE, [question, formule, n])).rows;
   else resultats = (await base.query<Resultat>(HYBRIDE, [question, await vecteur(), formule, n])).rows;
 
-  return options.reclasser ? reclasser(question, resultats, k) : resultats;
+  return options.reclasser ? reclasser(question, resultats, k, options.signal) : resultats;
 }

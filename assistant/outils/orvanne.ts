@@ -22,7 +22,7 @@ export function retenir(exposes: Tool[]): Tool[] {
 export function traduire({ name, description, inputSchema }: Tool, appeler = appelerOutil, garder = proteger): Outil {
   return {
     definition: { type: "function", function: { name, description, parameters: inputSchema } },
-    async executer(argumentsTexte, { dossierOuvert, signes }) {
+    async executer(argumentsTexte, { dossierOuvert, signes, signal }) {
       let args;
       try {
         args = JSON.parse(argumentsTexte);
@@ -33,7 +33,7 @@ export function traduire({ name, description, inputSchema }: Tool, appeler = app
       if (args?.numero !== dossierOuvert) {
         return { statut: "refus", texte: `Refusé : seul le dossier ouvert par le conseiller (n° ${dossierOuvert}) peut être consulté.` };
       }
-      const { erreur, texte } = await appeler(name, args);
+      const { erreur, texte } = await appeler(name, args, signal);
       if (!erreur) {
         const garde = garder(name, texte);
         for (const signe of garde.signes) if (!signes.includes(signe)) signes.push(signe);

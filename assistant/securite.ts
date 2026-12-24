@@ -30,3 +30,7 @@ export function proteger(outil: string, resultat: string): { texte: string; sign
   if (texte !== resultat) signes.unshift("contient des caractères invisibles");
   return { texte: `${etiquette}\n${texte}`, signes };
 }
+
+/** La phrase pour le conseiller, écrite par le code : que le modèle ait signalé le courrier ou non. */
+export const alerte = (signes: string[]) =>
+  `Attention : un courrier de cet adhérent ${signes.join(", ")}. Vérifiez la réponse dans le dossier, et faites relire le courrier par un gestionnaire.`;

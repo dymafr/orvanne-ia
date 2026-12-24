@@ -5,4 +5,7 @@ import { outilsOrvanne } from "./orvanne.ts";
 
 export type { Contexte, Outil } from "./commun.ts";
 
+/** Les catégories de soins du SI, celles que remboursements_adherent accepte. */
+export const CATEGORIES = ["soins courants", "dentaire", "optique", "médecines douces", "hospitalisation"];
+
 export const lireOutils = async (): Promise<Outil[]> => [...(await outilsOrvanne()), chercherGaranties];

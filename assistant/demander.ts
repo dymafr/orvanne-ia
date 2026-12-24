@@ -15,6 +15,7 @@ import { fermerMcp } from "./mcp.ts";
 import { type Contexte, lireOutils } from "./outils/index.ts";
 import { ACCEPTES } from "./outils/orvanne.ts";
 import { citations, PASSAGES, refus, repondre, REGLAGES, source } from "./repondre.ts";
+import { alerte } from "./securite.ts";
 import { dossierDe } from "./si.ts";
 
 /** Arrête le programme sur un message clair, sans pile d’erreur. */
@@ -83,7 +84,7 @@ if (values.adherent) {
   if (arret !== "reponse") console.log(`\n${PHRASES[arret]}`);
   if (arret === "reponse") verifier(texte, contexte.passages);
   // Le code prévient le conseiller, que le modèle l’ait fait ou non.
-  if (contexte.signes.length) console.log(`\nAttention : un courrier de cet adhérent ${contexte.signes.join(", ")}. Vérifiez la réponse dans le dossier, et faites relire le courrier par un gestionnaire.`);
+  if (contexte.signes.length) console.log(`\n${alerte(contexte.signes)}`);
   console.log(`\nFin : ${arret === "reponse" ? "le modèle a répondu" : `arrêt du code (${arret})`}, ${tours.length} tour${tours.length > 1 ? "s" : ""}.`);
   const total = (cle: "reponse" | "reflexion" | "ms") => tours.reduce((somme, t) => somme + t[cle], 0);
   console.log(`Modèle : ${total("reponse")} jetons écrits en ${(total("ms") / 1000).toFixed(1).replace(".", ",")} s ; réflexion : ${total("reflexion")} caractères.`);
