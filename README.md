@@ -39,6 +39,14 @@ git switch chapitre-01
 | `modelfiles/` | les Modelfile des modèles d’Orvanne, à créer avec `ollama create` |
 | `compose.yaml` | les services à lancer avec docker compose |
 
+## Le fichier .env, avant tout
+
+Avant la première commande `docker compose`, générez les secrets du dépôt :
+leurs noms sont dans `.env.example`, et leurs commandes dans les README. Tant
+qu’il manque un des quatre secrets de la passerelle (`passerelle/README.md`),
+Compose refuse toutes les commandes du dépôt, même pour un autre service, et
+nomme la variable absente.
+
 ## Lancer le SI d’Orvanne
 
 ```bash
@@ -161,6 +169,17 @@ echo "LLAMA_API_KEY=$(openssl rand -hex 32)" >> .env    # une seule fois
 docker compose --profile serveur-equipe up -d llama-server
 curl localhost:8080/health                               # {"status":"ok"}
 ```
+
+## Lancer la passerelle
+
+```bash
+docker compose up -d passerelle                # LiteLLM et sa base, sur le port 4000
+curl http://localhost:4000/health/readiness    # {"status":"healthy","db":"connected"}
+```
+
+Ses secrets se génèrent une fois, avant toute commande `docker compose` : voir
+`passerelle/README.md`. `docker compose up -d`, sans nom de service, lance aussi
+la passerelle.
 
 ## La règle d’Orvanne pour les outils
 

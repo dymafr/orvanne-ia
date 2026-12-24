@@ -1,6 +1,59 @@
 # passerelle
 
-La passerelle IA d’Orvanne et les services qui l’entourent : LiteLLM, Langfuse,
-Open WebUI, Keycloak.
+La passerelle IA d’Orvanne : LiteLLM, et sa base PostgreSQL. Deux services du
+`compose.yaml` : `passerelle` et `passerelle-base`.
 
-Vide pour l’instant : sa configuration arrive au fil de la formation.
+## Version
+
+LiteLLM v1.115.0, fixée par l’empreinte de son image :
+
+```
+ghcr.io/berriai/litellm:v1.115.0@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
+```
+
+Jamais `latest`, `main-stable` ni `main-latest` : ces étiquettes changent
+d’image sans prévenir.
+
+## Les secrets, une seule fois
+
+À la racine du dépôt, dans le fichier `.env` (jamais commité), avant toute
+commande `docker compose` :
+
+```bash
+echo "LITELLM_MASTER_KEY=sk-$(openssl rand -hex 32)" >> .env
+echo "LITELLM_SALT_KEY=sk-$(openssl rand -hex 32)" >> .env
+echo "PASSERELLE_BASE_MOT_DE_PASSE=$(openssl rand -hex 32)" >> .env
+echo "UI_PASSWORD=$(openssl rand -hex 32)" >> .env
+```
+
+S’il en manque un, ou s’il est vide, Compose s’arrête et le nomme. Cela vaut
+pour toutes les commandes `docker compose` du dépôt, même pour les autres
+services.
+
+- `LITELLM_MASTER_KEY` : la clé d’administration. La passerelle refuse aussi une
+  valeur d’exemple connue. Aucun programme ne la reçoit.
+- `LITELLM_SALT_KEY` : chiffre les identifiants gardés dans la base. Ne la
+  changez jamais : ils deviendraient illisibles.
+- `PASSERELLE_BASE_MOT_DE_PASSE` : le mot de passe de la base. PostgreSQL le
+  prend à la création du volume ; le changer ensuite dans `.env` ne suffit pas.
+- `UI_PASSWORD` : le mot de passe de l’interface d’administration
+  (utilisateur : `admin`).
+
+## Lancer
+
+```bash
+docker compose up -d passerelle
+curl http://localhost:4000/health/liveliness   # "I'm alive!"
+curl http://localhost:4000/health/readiness    # {"status":"healthy","db":"connected"}
+```
+
+Au premier démarrage, la passerelle crée ses tables : comptez quelques dizaines
+de secondes. L’interface d’administration est sur http://localhost:4000/ui
+
+## Ce qui ne sort pas
+
+- `LITELLM_LOCAL_MODEL_COST_MAP` : la passerelle lit les tarifs livrés dans
+  l’image au lieu de les télécharger au démarrage.
+- `LITELLM_TELEMETRY_DISABLED` : la télémétrie reste éteinte : personne ne peut
+  plus l’allumer, même par l’API.
+- `LITELLM_LOG: INFO` : jamais `DEBUG` avec de vraies données.

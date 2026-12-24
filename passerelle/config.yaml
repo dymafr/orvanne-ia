@@ -1,0 +1,4 @@
+# La configuration de la passerelle (LiteLLM), lue au démarrage.
+# Aucun modèle déclaré pour l’instant.
+general_settings:
+  trusted_proxy_ranges: []   # les clients se connectent directement, sans serveur intermédiaire

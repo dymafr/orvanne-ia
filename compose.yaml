@@ -176,6 +176,48 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
 
+  # La base de la passerelle : ses clés et son journal des appels
+  passerelle-base:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${PASSERELLE_BASE_MOT_DE_PASSE:?à générer dans .env}
+      POSTGRES_DB: litellm
+    volumes:
+      - passerelle-donnees:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "litellm", "-d", "litellm"]
+      interval: 5s
+
+  # La passerelle IA, LiteLLM : une version, et l’empreinte de son image
+  passerelle:
+    image: ghcr.io/berriai/litellm:v1.115.0@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?à générer dans .env}   # la clé d’administration
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?à générer dans .env}       # chiffre les identifiants gardés en base ; ne change jamais
+      DATABASE_URL: postgresql://litellm:${PASSERELLE_BASE_MOT_DE_PASSE}@passerelle-base:5432/litellm
+      UI_USERNAME: admin                          # l’interface d’administration
+      UI_PASSWORD: ${UI_PASSWORD:?à générer dans .env}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"        # les tarifs livrés dans l’image, sans appel à GitHub
+      LITELLM_TELEMETRY_DISABLED: "true"          # la télémétrie, éteinte et verrouillée
+      LITELLM_DISABLE_NO_REDIS_WARNING: "true"    # une seule instance : pas de Redis
+      LITELLM_LOG: INFO                           # jamais DEBUG : il écrirait le contenu des requêtes
+    volumes:
+      - ./passerelle/config.yaml:/app/config.yaml:ro
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      passerelle-base:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    healthcheck:
+      # Ni curl ni wget dans cette image : Python fait la requête
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/readiness')"]
+      interval: 10s
+      start_period: 120s   # le temps des migrations, au premier démarrage
+
 volumes:
   si-donnees:
   courriers-donnees:
@@ -183,6 +225,7 @@ volumes:
   courriers-journal:
   assistant-donnees:
   application-traces:
+  passerelle-donnees:
   # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
   modeles:
     name: ollama-ia-locale
