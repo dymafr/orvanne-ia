@@ -381,3 +381,18 @@ cd passerelle/lettre && npm ci && node --env-file=.env rediger.ts
 Pour passer au vrai hébergeur, une fois le contrat signé et la ligne de `politique.md` validée : dans le `.env` de la racine,
 `HEBERGEUR_URL=https://oai.endpoints.kepler.ai.cloud.ovh.net/v1` et la clé du contrat dans `OVHCLOUD_API_KEY`, puis
 `docker compose up -d passerelle`.
+
+## Le filet
+
+Presidio lit chaque texte envoyé à `orvanne-lettre`. Il refuse un numéro de sécurité sociale, un IBAN ou une carte
+bancaire ; il masque les noms, les adresses e-mail et les téléphones, et la passerelle les remet dans la réponse.
+
+```bash
+docker compose up -d --build --wait passerelle && bash passerelle/verifier-filet.sh   # à chaque démarrage
+docker compose run --rm filet-mesure                                                  # à chaque changement de réglage
+```
+
+Le filet a des trous : un motif de santé écrit en toutes lettres, une personne reconnaissable sans être nommée, une adresse
+e-mail interne, un IBAN ou une carte mal recopiés passent. Il n’autorise rien : `politique.md` décide de ce qui sort.
+
+LiteLLM ignore un filet mal écrit et démarre sans lui : seul `verifier-filet.sh` le dit.

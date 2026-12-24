@@ -1,0 +1,12 @@
+# Le modèle de langue français, et ses étiquettes traduites dans celles de Presidio
+nlp_engine_name: spacy
+models:
+  - lang_code: fr
+    model_name: fr_core_news_md
+ner_model_configuration:
+  model_to_presidio_entity_mapping:
+    PER: PERSON
+    LOC: LOCATION
+    ORG: ORGANIZATION
+  labels_to_ignore:
+    - MISC

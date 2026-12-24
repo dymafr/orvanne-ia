@@ -66,3 +66,31 @@ litellm_settings:
 general_settings:
   health_check_details: false   # /health ne montre ni adresse, ni texte d’erreur
   trusted_proxy_ranges: []   # les clients se connectent directement, sans serveur intermédiaire
+
+guardrails:
+  - guardrail_name: filet
+    litellm_params:
+      guardrail: presidio
+      mode: pre_call                  # avant l’appel : rien n’est encore parti
+      presidio_language: fr
+      presidio_filter_scope: input    # le texte envoyé, pas la réponse
+      output_parse_pii: true          # remet les valeurs masquées dans la réponse
+      pii_entities_config:
+        FR_NIR: BLOCK
+        IBAN_CODE: BLOCK
+        CREDIT_CARD: BLOCK
+        PERSON: MASK
+        EMAIL_ADDRESS: MASK
+        PHONE_NUMBER: MASK
+
+# Le filet ne sert que devant le modèle en ligne : en local, les courriers gardent leurs noms
+policies:
+  avant-envoi:
+    guardrails:
+      add: [filet]
+    condition:
+      model: orvanne-lettre
+
+policy_attachments:
+  - policy: avant-envoi
+    scope: "*"

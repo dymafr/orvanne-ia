@@ -1,0 +1,4 @@
+# La langue que l’analyseur accepte
+supported_languages:
+  - fr
+default_score_threshold: 0
