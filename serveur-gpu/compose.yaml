@@ -1,0 +1,23 @@
+# Le serveur de modèle d'Orvanne, sur un serveur GPU : vLLM et Ministral 3 8B, en huit bits.
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+    command:
+      - mistralai/Ministral-3-8B-Instruct-2512
+      - --revision=d2ff65a33fc5f72d77a65a2bc366feefd44ca320
+      - --served-model-name=ministral-3-8b
+      - --max-model-len=8192
+    environment:
+      VLLM_API_KEY: ${VLLM_API_KEY:?}
+      VLLM_NO_USAGE_STATS: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - modeles:/root/.cache/huggingface
+      - compilation:/root/.cache/vllm
+    ipc: host
+    gpus: all
+
+volumes:
+  modeles:
+  compilation:

@@ -1,0 +1,9 @@
+{
+  "model": "ministral-3-8b",
+  "messages": [
+    { "role": "system", "content": "Vous répondez en français, simplement." },
+    { "role": "user", "content": "Qu'est-ce qu'un ticket modérateur ? Répondez en deux phrases." }
+  ],
+  "temperature": 0,
+  "max_completion_tokens": 200
+}
