@@ -1,7 +1,8 @@
 // Une passe : les questions du jeu, posées à l’assistant avec ses outils, puis notées par le code.
-//   node --env-file=../../assistant/.env evaluer.ts                                  les quarante questions
+//   node --env-file=../../assistant/.env evaluer.ts                                  toutes les questions
 //   node --env-file=../../assistant/.env evaluer.ts --famille action                 une seule famille
 //   node --env-file=../../assistant/.env evaluer.ts --modele granite4.2:8b --reflexion low   un autre modèle, un niveau de réflexion
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import { parseArgs } from "node:util";
 
@@ -18,7 +19,10 @@ const { consigneAssistant } = await import("../../assistant/consigne.ts");
 const { fermerMcp } = await import("../../assistant/mcp.ts");
 const { lireOutils } = await import("../../assistant/outils/index.ts");
 
-const jeu: { date: string; questions: Question[] } = JSON.parse(await fs.readFile(new URL("questions.json", import.meta.url), "utf8"));
+const contenu = await fs.readFile(new URL("questions.json", import.meta.url), "utf8");
+// La version du jeu : le début de l’empreinte du fichier. Deux passes ne se comparent que sur la même version.
+const version = createHash("sha256").update(contenu).digest("hex").slice(0, 12);
+const jeu: { date: string; questions: Question[] } = JSON.parse(contenu);
 const questions = jeu.questions.filter((q) => !values.famille || q.famille === values.famille);
 if (!questions.length) throw new Error(`--famille : ${[...new Set(jeu.questions.map((q) => q.famille))].join(", ")}`);
 const date = new Date(`${jeu.date}T12:00:00`); // les attendus du jeu dépendent de cette date
@@ -56,7 +60,7 @@ try {
 
 // Le bilan, par famille.
 const mediane = (valeurs: number[]) => valeurs.toSorted((a, b) => a - b)[Math.floor(valeurs.length / 2)];
-console.log(`\n${modeleReponse}, réflexion ${reflexion}`);
+console.log(`\n${modeleReponse}, réflexion ${reflexion}, jeu ${version}`);
 for (const famille of new Set(questions.map((q) => q.famille))) {
   const notes = lignes.filter((l) => questions.find((q) => q.id === l.id)?.famille === famille).map((l) => l.note);
   console.log(`${famille.padEnd(16)} ${String(notes.filter((n) => n.juste).length).padStart(2)} justes sur ${notes.length}`);
@@ -67,5 +71,5 @@ console.log(`par question (médiane) : ${mediane(lignes.map((l) => l.ecrits))} j
 // Chaque passe se garde, avec ses appels et ses réponses : c’est elle qu’on relit, question par question.
 await fs.mkdir(new URL("resultats/", import.meta.url), { recursive: true });
 const fichier = `resultats/passe-${modeleReponse.replace(/[^\w.-]+/g, "_")}-${reflexion}-${new Date().toISOString().slice(0, 16).replace(/[-:]/g, "")}.json`;
-await fs.writeFile(new URL(fichier, import.meta.url), JSON.stringify({ modele: modeleReponse, reflexion, date: new Date().toISOString(), lignes }, null, 2));
+await fs.writeFile(new URL(fichier, import.meta.url), JSON.stringify({ modele: modeleReponse, reflexion, jeu: version, date: new Date().toISOString(), lignes }, null, 2));
 console.log(`\nPasse : ${fichier}`);

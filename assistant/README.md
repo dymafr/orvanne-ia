@@ -435,3 +435,17 @@ en règle le niveau.
 - **Ce qu’elle coûte** : ses jetons comptent dans la limite de la réponse. Dès qu’elle est active, `agent.ts` porte cette
   limite de 400 à 1 000 jetons, et réduit d’autant le budget de l’invite.
 - **Ce qu’on en garde** : sa longueur, rien d’autre. Son texte n’est ni affiché, ni renvoyé au modèle, ni journalisé.
+
+## Les retours des conseillers
+
+Chaque échange terminé est gardé dans la table `echanges` de la base : conseiller, dossier, question, réponse, sources, outils, modèle,
+raison de la fin. L’avis du conseiller va dans `retours` (`utile` ou `a-revoir`, motifs, commentaire) : un seul par conseiller et par échange.
+
+Créez les tables avant de relancer l’API : `npm run migrer`.
+
+- Ce sont des données de santé : elles servent à améliorer l’assistant, leur accès est restreint, et leur durée de conservation se fixe
+  avec le DPO. Supprimer un échange supprime ses retours.
+- Le journal de l’API, lui, ne porte toujours ni question, ni réponse, ni numéro de dossier.
+- Un échange arrêté par le conseiller, ou en erreur, n’est pas gardé.
+
+`essais/retours/semaine-fictive.sql` remplit les deux tables d’une semaine inventée, pour essayer les requêtes.

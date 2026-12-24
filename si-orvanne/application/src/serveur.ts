@@ -35,6 +35,15 @@ const page = (titre: string, corps: unknown) => html`<!doctype html>
 const recherche = (nom = "") => html`<form class="recherche" action="/" method="get" role="search">
 <label for="nom">Nom ou numéro de l’adhérent</label><input id="nom" name="nom" value="${nom}" autocomplete="off"><button>Chercher</button></form>`;
 
+/** Les motifs d’un avis « À revoir » : une liste fermée, qui se compte. */
+const MOTIFS = {
+  fausse: "Réponse fausse",
+  source: "Source manquante ou fausse",
+  incomplete: "Réponse incomplète",
+  "hors-sujet": "Réponse hors sujet",
+  dossier: "Données du dossier fausses",
+};
+
 /** Le panneau de l’assistant : la région des échanges et la zone d’état sont là dès le départ, vides. */
 const panneau = () => html`<section class="assistant" aria-labelledby="titre-assistant">
 <h2 id="titre-assistant">Assistant</h2>
@@ -46,6 +55,13 @@ const panneau = () => html`<section class="assistant" aria-labelledby="titre-ass
 <div class="boutons"><button id="arreter" type="button" disabled>Arrêter</button><button id="envoyer">Envoyer</button></div>
 </form>
 </section>
+<template id="motifs"><form class="motifs">
+<fieldset><legend>Qu’est-ce qui ne va pas ?</legend>
+${Object.entries(MOTIFS).map(([cle, libelle]) => html`<label><input type="checkbox" name="motifs" value="${cle}"> ${libelle}</label>`)}</fieldset>
+<label>Commentaire (facultatif) <textarea name="commentaire" rows="2" maxlength="300"></textarea></label>
+<p>L’échange est déjà joint : n’y recopiez ni nom ni donnée de santé.</p>
+<button>Enregistrer le retour</button>
+</form></template>
 <script type="module" src="/assistant.js"></script>`;
 
 const app = new Hono();
@@ -107,7 +123,7 @@ app.post("/adherents/:n{[0-9]+}/assistant", bodyLimit({ maxSize: 16 * 1024 }), a
   const reponse = await fetch(`${ASSISTANT_URL}/questions`, {
     method: "POST",
     headers: { authorization: `Bearer ${ASSISTANT_JETON}`, "content-type": "application/json" },
-    body: JSON.stringify({ adherent, question: envoi.data.question }),
+    body: JSON.stringify({ conseiller: CONSEILLER, adherent, question: envoi.data.question }),
     signal: c.req.raw.signal, // le conseiller arrête, ou ferme la page : l’assistant s’arrête aussi
   }).catch(() => null); // l’API ne répond pas : fetch lève, et le relais rend un 502
   if (!reponse?.ok) {
@@ -115,6 +131,21 @@ app.post("/adherents/:n{[0-9]+}/assistant", bodyLimit({ maxSize: 16 * 1024 }), a
     return c.json({ erreur: "L’assistant ne peut pas répondre pour le moment." }, 502);
   }
   return new Response(reponse.body, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache" } });
+});
+
+// L’avis sur une réponse : même relais. La page envoie l’avis ; le conseiller et le dossier s’ajoutent ici.
+const Avis = z.strictObject({ avis: z.string(), motifs: z.array(z.string()).optional(), commentaire: z.string().optional() });
+app.put("/adherents/:n{[0-9]+}/retours/:echange{[0-9a-f-]{36}}", bodyLimit({ maxSize: 16 * 1024 }), async (c) => {
+  const envoi = Avis.safeParse(await c.req.json().catch(() => null));
+  if (!envoi.success) return c.json({ erreur: "Choisissez un avis." }, 400);
+  const reponse = await fetch(`${ASSISTANT_URL}/echanges/${c.req.param("echange")}/retour`, {
+    method: "PUT",
+    headers: { authorization: `Bearer ${ASSISTANT_JETON}`, "content-type": "application/json" },
+    body: JSON.stringify({ ...envoi.data, conseiller: CONSEILLER, adherent: Number(c.req.param("n")) }),
+  }).catch(() => null);
+  if (reponse?.ok) return c.body(null, 204);
+  console.error(`application : retour ${reponse?.status ?? "injoignable"}`);
+  return c.json({ erreur: "Le retour n’a pas pu être enregistré." }, 502);
 });
 
 app.onError((erreur, c) => {

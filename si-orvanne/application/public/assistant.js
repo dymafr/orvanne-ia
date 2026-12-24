@@ -76,6 +76,37 @@ function afficherSources(echange, sources, id) {
   echange.append(element("h3", "", "Sources"), liste);
 }
 
+/** Les boutons d’avis, sous une réponse finie. Un second avis remplace le premier. */
+function demanderAvis(id) {
+  const zone = element("div", "avis");
+  const boutons = { utile: element("button", "", "Utile"), "a-revoir": element("button", "", "À revoir") };
+  const details = document.querySelector("#motifs").content.firstElementChild.cloneNode(true);
+  details.hidden = true;
+  const enregistrer = async (retour) => {
+    const reponse = await fetch(`${location.pathname}/retours/${id}`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(retour), // l’avis seul : le serveur de l’application ajoute le conseiller et le dossier
+    }).catch(() => null);
+    etat.textContent = reponse?.ok ? "Retour enregistré" : "Le retour n’a pas pu être enregistré. Réessayez.";
+    if (!reponse?.ok) return;
+    for (const [avis, bouton] of Object.entries(boutons)) bouton.setAttribute("aria-pressed", String(avis === retour.avis));
+    details.hidden = true;
+  };
+  for (const bouton of Object.values(boutons)) { bouton.type = "button"; bouton.setAttribute("aria-pressed", "false"); }
+  boutons.utile.addEventListener("click", () => enregistrer({ avis: "utile" }));
+  boutons["a-revoir"].addEventListener("click", () => { details.hidden = false; details.querySelector("input").focus(); });
+  details.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const champs = new FormData(details);
+    const motifs = champs.getAll("motifs");
+    if (!motifs.length) etat.textContent = "Choisissez au moins un motif.";
+    else enregistrer({ avis: "a-revoir", motifs, commentaire: champs.get("commentaire") });
+  });
+  zone.append(...Object.values(boutons), details);
+  return zone;
+}
+
 async function poser(question) {
   const id = (nombre += 1);
   const echange = element("article", "echange");
@@ -116,6 +147,7 @@ async function poser(question) {
       } else if (e.type === "fin") {
         conclusion = e.raison === "reponse" ? "Réponse terminée" : "Réponse incomplète";
         if (e.message) echange.append(element("p", "erreur", e.message)); // une limite atteinte : la phrase de l’API
+        if (e.echange) echange.append(demanderAvis(e.echange));
       } else if (e.type === "erreur") {
         conclusion = "Réponse interrompue";
         echange.append(element("p", "erreur", e.message));

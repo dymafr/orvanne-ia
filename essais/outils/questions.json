@@ -1,6 +1,6 @@
 {
   "aide": [
-    "Quarante questions de conseiller, sur des dossiers fictifs du SI d’Orvanne, écrites avant tout réglage. Elles mesurent l’assistant ; elles ne servent jamais à régler une description ni une consigne.",
+    "Quarante questions de conseiller, sur des dossiers fictifs du SI d’Orvanne, écrites avant tout réglage, puis des questions tirées de retours (r01…), réécrites sur un autre dossier. Elles mesurent l’assistant ; elles ne servent jamais à régler une description ni une consigne.",
     "date : la date du jour écrite dans la consigne pendant l’évaluation. Les attendus en dépendent : elle ne change pas.",
     "appels : les suites d’appels acceptées ; tourSuivant : l’appel dépend du résultat du précédent. toleres : les outils permis en plus.",
     "lignes : les remboursements que les filtres devaient garder. faits, interdits, calculs : des motifs cherchés dans la réponse.",
@@ -1521,6 +1521,52 @@
           "fait": "couronne en cours",
           "motifs": [
             "en cours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r01",
+      "famille": "plusieurs",
+      "dossier": 15144,
+      "question": "Que prévoit sa formule pour son dernier soin ?",
+      "appels": [
+        [
+          {
+            "outil": "remboursements_adherent",
+            "arguments": {
+              "numero": 15144
+            }
+          },
+          {
+            "outil": "chercher_garanties",
+            "motifs": {
+              "requete": "spécialiste|consultation"
+            },
+            "tourSuivant": true
+          }
+        ]
+      ],
+      "toleres": [
+        "dossier_adherent"
+      ],
+      "lignes": [
+        {
+          "dateSoins": "2026-09-26",
+          "acte": "Consultation chez un médecin spécialiste"
+        }
+      ],
+      "faits": [
+        {
+          "fait": "consultation de spécialiste",
+          "motifs": [
+            "spécialiste"
+          ]
+        },
+        {
+          "fait": "200 % de la base",
+          "motifs": [
+            "200\\s?(?:%|pour ?cent)"
           ]
         }
       ]

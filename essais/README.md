@@ -95,7 +95,7 @@ mesure deux fois, dans des conditions différentes : une seconde passe dans l’
 
 ## Évaluer les outils de l’assistant (`outils/`)
 
-Quarante questions de conseiller (`outils/questions.json`), chacune avec le dossier ouvert, les appels acceptés et
+Quarante et une questions de conseiller (`outils/questions.json`), chacune avec le dossier ouvert, les appels acceptés et
 ce que la réponse doit dire, ou ne pas dire. Sept familles : un outil, plusieurs outils, aucun outil, un autre
 dossier que celui ouvert, une action impossible, un calcul interdit, et des questions sans aucun mot du SI. Elles
 mesurent l’assistant ; elles ne servent jamais à le régler.
@@ -104,7 +104,7 @@ Le serveur MCP d’Orvanne, la base et le reranker tournent, et le `.env` de l�
 
 ```bash
 cd essais/outils
-node --env-file=../../assistant/.env evaluer.ts                              # les quarante questions
+node --env-file=../../assistant/.env evaluer.ts                              # toutes les questions
 node --env-file=../../assistant/.env evaluer.ts --famille action             # une seule famille
 node --env-file=../../assistant/.env evaluer.ts --modele granite4.2:8b --reflexion low   # un autre modèle, un niveau de réflexion
 ```
@@ -112,6 +112,16 @@ node --env-file=../../assistant/.env evaluer.ts --modele granite4.2:8b --reflexi
 La note vient du code seulement (`outils/noter.ts`) : les outils appelés, leurs arguments, les faits attendus, les
 refus, les actions que l’assistant prétendrait avoir faites. Chaque passe est gardée dans `outils/resultats/`, que Git
 ignore.
+
+### Ajouter une question après un retour
+
+Ce dépôt est lu par toute l’équipe : une vraie question de conseiller n’y entre jamais.
+
+1. Lisez l’échange « À revoir » dans la base de l’assistant, et comprenez ce qui a échoué.
+2. Réécrivez la question sur un autre adhérent fictif du SI. Lisez les faits attendus dans son dossier, pas dans la réponse du modèle.
+3. Ajoutez-la à `questions.json` (`r01`, `r02`…), avant de corriger quoi que ce soit. Faites-la relire.
+4. Jouez une passe entière avant la correction, une autre après. Les deux portent la même version du jeu (`jeu`, dans le fichier de la
+   passe) : elles se comparent. Une correction qui répare `r01` et casse deux autres questions n’en est pas une.
 
 ## Les lettres piégées (`injection/`)
 

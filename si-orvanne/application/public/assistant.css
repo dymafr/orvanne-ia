@@ -20,3 +20,12 @@
 #poser textarea { resize: none; width: 100%; }
 .boutons { display: flex; justify-content: flex-end; gap: 12px; }
 #arreter:not(:disabled) { background: #fff; color: var(--accent); }
+.avis { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.avis > button { background: #fff; color: var(--accent); }
+.avis > button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.motifs { flex-basis: 100%; display: grid; gap: 12px; padding: 0 6px 6px; font-size: 16px; }
+.motifs[hidden] { display: none; }
+.motifs fieldset { border: 1px solid var(--filet); border-radius: 8px; padding: 10px 16px; display: grid; gap: 6px; }
+.motifs textarea { width: 100%; resize: none; display: block; margin-top: 8px; }
+.motifs p { margin: 0; color: var(--pale); }
+.motifs button { justify-self: end; }

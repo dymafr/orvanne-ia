@@ -1,6 +1,8 @@
 // Une question, du dossier ouvert à la réponse : chaque étape devient un évènement, envoyé dès qu’elle est faite.
 import { type AppelFait, PHRASES, repondreAvecOutils } from "./agent.ts";
+import { modeleReponse } from "./client.ts";
 import { consigneAssistant } from "./consigne.ts";
+import { garderEchange } from "./echanges.ts";
 import { CATEGORIES, type Contexte, lireOutils } from "./outils/index.ts";
 import { citations, source } from "./repondre.ts";
 import { alerte } from "./securite.ts";
@@ -29,6 +31,7 @@ export type Suivi = { outils: string[]; invite?: number; ecrits?: number };
 export class OutilsInjoignables extends Error {}
 
 type Demande = {
+  conseiller: string;
   adherent: number;
   question: string;
   envoyer: (type: string, donnees: object) => Promise<void>;
@@ -37,7 +40,7 @@ type Demande = {
 };
 
 /** Répond à la question, étape par étape. Rend la raison de la fin. */
-export async function repondreParEtapes({ adherent, question, envoyer, signal, suivi }: Demande) {
+export async function repondreParEtapes({ conseiller, adherent, question, envoyer, signal, suivi }: Demande) {
   const contexte: Contexte = { dossierOuvert: adherent, passages: [], signes: [] };
   const outils = await lireOutils().catch((cause) => { throw new OutilsInjoignables("", { cause }); });
   const { texte, arret, tours } = await repondreAvecOutils(
@@ -58,8 +61,13 @@ export async function repondreParEtapes({ adherent, question, envoyer, signal, s
 
   // Le modèle écrit des numéros entre crochets, le code les vérifie.
   const { cites, inconnus } = citations(texte, contexte.passages.length);
-  await envoyer("sources", { sources: cites.map((n) => ({ numero: n, source: source(contexte.passages[n - 1]) })), inconnus });
+  const sources = cites.map((n) => ({ numero: n, source: source(contexte.passages[n - 1]) }));
+  await envoyer("sources", { sources, inconnus });
   if (contexte.signes.length) await envoyer("signalement", { message: alerte(contexte.signes) });
-  await envoyer("fin", arret === "reponse" ? { raison: arret } : { raison: arret, message: PHRASES[arret] });
+
+  // L’échange se garde avant `fin`, qui porte son identifiant. Base en panne : la réponse reste valable, sans avis possible.
+  const echange = await garderEchange({ conseiller, adherent, question, reponse: texte, sources, outils: suivi.outils, modele: modeleReponse, issue: arret })
+    .catch(() => console.error("assistant : échange non gardé"));
+  await envoyer("fin", { raison: arret, ...(arret !== "reponse" && { message: PHRASES[arret] }), ...(echange && { echange }) });
   return arret;
 }
