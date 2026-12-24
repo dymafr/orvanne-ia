@@ -1,0 +1,11 @@
+{
+  "name": "lettre",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "dependencies": {
+    "openai": "^7.80.0"
+  }
+}

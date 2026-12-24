@@ -68,8 +68,9 @@ stable :
 | `orvanne-texte` | Ministral 3 8B | `ollama` | les courriers, l’assistant, le chat |
 | `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | la passerelle, quand Ollama ne répond pas |
 | `orvanne-embedding` | EmbeddingGemma 2 | `ollama` | l’assistant, les documents du chat |
+| `orvanne-lettre` | Mistral Small 3.2 | un hébergeur, hors d’Orvanne | la lettre d’information |
 
-- Préfixe `openai/` pour les trois : la requête part telle quelle.
+- Préfixe `openai/` pour les trois modèles locaux : la requête part telle quelle.
 - `api_base` se lit depuis le conteneur : un nom de service, jamais `localhost`.
 - `api_key` est obligatoire, même pour Ollama, qui l’ignore. Une vraie clé
   s’écrit `os.environ/NOM`, et sa valeur reste dans `.env`.
@@ -92,7 +93,7 @@ modèles, budget du mois, limite de la clé `assistant`. Il lui faut `curl` et `
 | `gestionnaires` | `orvanne-texte`, `orvanne-texte-secours` | `courriers` | les courriers |
 | `conseillers` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `assistant` | l’assistant |
 | `service-informatique` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `essais` | les essais de Claire |
-| `communication` | `orvanne-texte`, `orvanne-texte-secours` | | |
+| `communication` | `orvanne-texte`, `orvanne-texte-secours`, le groupe `peut-sortir` | `lettre` | la lettre d’information |
 | `chat-documents` | `orvanne-embedding` | `chat-documents` | les documents du chat |
 
 Le chat a une clé dans chaque équipe, limitée à `orvanne-texte` et à son secours :
@@ -111,6 +112,7 @@ Le chat a une clé dans chaque équipe, limitée à `orvanne-texte` et à son se
 | `courriers` | `CLE_COURRIERS` | `courriers/.env`, `OPENAI_API_KEY` |
 | `assistant` | `CLE_ASSISTANT` | `assistant/.env`, `OPENAI_API_KEY` |
 | les clés du chat | `CLE_CHAT_…` | aucun : le chat ne tourne qu’en conteneur |
+| `lettre` | aucun : la lettre se lance à la main | `passerelle/lettre/.env`, `OPENAI_API_KEY` |
 
 Le premier sert au conteneur, le second au programme lancé à la main. La clé
 maîtresse n’entre jamais dans un programme.
@@ -360,3 +362,22 @@ docker compose exec -T chat-base psql -U chat -d chat < passerelle/documents.sql
 - Après un changement de modèle d’embedding, de préfixe ou de découpage,
   réindexez : Paramètres, Documents, Réindexer les vecteurs.
 - Un PDF scanné n’a pas de texte : le chat le refuse.
+
+## Ce qui peut sortir
+
+Un seul modèle est hors d’Orvanne : `orvanne-lettre`, pour la lettre d’information. Il est seul dans le groupe
+`peut-sortir` ; les autres sont dans `reste-local`. La politique est dans `politique.md`.
+
+```bash
+docker compose up -d passerelle faux-hebergeur
+bash passerelle/lettre/creer-cle.sh        # une seule fois : le groupe pour l’équipe, puis la clé lettre
+cd passerelle/lettre && npm ci && node --env-file=.env rediger.ts
+```
+
+- Replis : `orvanne-lettre` vers `orvanne-texte`, jamais l’inverse, et aucun `default_fallbacks`.
+- Ajouter un modèle au groupe `peut-sortir`, c’est l’ouvrir à toutes les clés qui portent ce groupe.
+- Le faux hébergeur note tout ce qu’il reçoit : `docker compose logs --no-log-prefix faux-hebergeur`.
+
+Pour passer au vrai hébergeur, une fois le contrat signé et la ligne de `politique.md` validée : dans le `.env` de la racine,
+`HEBERGEUR_URL=https://oai.endpoints.kepler.ai.cloud.ovh.net/v1` et la clé du contrat dans `OVHCLOUD_API_KEY`, puis
+`docker compose up -d passerelle`.

@@ -25,3 +25,6 @@ assistant/vecteurs/
 assistant/journal/
 essais/outils/resultats/
 essais/injection/resultats/
+
+# Le brouillon de la lettre reste sur le poste
+passerelle/lettre/brouillon.md

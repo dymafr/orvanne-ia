@@ -1,0 +1,9 @@
+# La doublure de l’hébergeur : elle répond une phrase fixe et note tout ce qu’elle reçoit.
+services:
+  faux-hebergeur:
+    image: node:26-bookworm-slim
+    profiles: ["essai"]   # jamais lancée par un simple docker compose up
+    init: true
+    command: ["node", "/app/serveur.ts"]
+    volumes:
+      - ./faux-hebergeur:/app:ro

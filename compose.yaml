@@ -5,6 +5,7 @@
 include:
   - passerelle/traces.yaml
   - passerelle/chat.yaml   # le chat et sa base
+  - passerelle/faux-hebergeur.yaml   # la doublure de l’hébergeur, pour les essais
 
 services:
   # La base de données du SI
@@ -209,6 +210,8 @@ services:
       DATABASE_URL: postgresql://litellm:${PASSERELLE_BASE_MOT_DE_PASSE}@passerelle-base:5432/litellm
       UI_USERNAME: admin                          # l’interface d’administration
       UI_PASSWORD: ${UI_PASSWORD:?à générer dans .env}
+      HEBERGEUR_URL: ${HEBERGEUR_URL:?à copier depuis .env.example}   # sans elle, LiteLLM prendrait l’adresse du vrai hébergeur
+      OVHCLOUD_API_KEY: ${OVHCLOUD_API_KEY:-}   # vide avec le faux hébergeur
       LITELLM_LOCAL_MODEL_COST_MAP: "True"        # les tarifs livrés dans l’image, sans appel à GitHub
       LITELLM_TELEMETRY_DISABLED: "true"          # la télémétrie, éteinte et verrouillée
       LITELLM_DISABLE_NO_REDIS_WARNING: "true"    # une seule instance : pas de Redis

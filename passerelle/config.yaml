@@ -11,6 +11,7 @@ model_list:
     model_info:   # le prix de Mistral Small en ligne, en dollars par jeton
       input_cost_per_token: 0.00000015   # 0,15 $ par million de jetons lus
       output_cost_per_token: 0.0000006   # 0,60 $ par million de jetons écrits
+      access_groups: ["reste-local"]
 
   - model_name: orvanne-texte-secours
     litellm_params:
@@ -20,6 +21,7 @@ model_list:
     model_info:   # le même prix que le modèle qu’il remplace
       input_cost_per_token: 0.00000015
       output_cost_per_token: 0.0000006
+      access_groups: ["reste-local"]
 
   - model_name: orvanne-embedding
     litellm_params:
@@ -30,6 +32,19 @@ model_list:
       mode: embedding
       input_cost_per_token: 0   # gratuit : ne passe pas par les budgets
       output_cost_per_token: 0
+      access_groups: ["reste-local"]
+
+  # Le seul modèle hors d’Orvanne : hébergé en Europe, pour la lettre d’information
+  - model_name: orvanne-lettre
+    litellm_params:
+      model: ovhcloud/Mistral-Small-3.2-24B-Instruct-2506
+      api_base: os.environ/HEBERGEUR_URL
+      api_key: os.environ/OVHCLOUD_API_KEY
+    model_info:
+      access_groups: ["peut-sortir"]
+      # 0,09 € et 0,28 € par million de jetons, en dollars au cours du 21/12/2026 (1 € = 1,0707 $)
+      input_cost_per_token: 0.0000000964
+      output_cost_per_token: 0.0000002998
 
 router_settings:
   # Un second essai, puis le secours
@@ -39,6 +54,7 @@ router_settings:
   cooldown_time: 30
   fallbacks:
     - orvanne-texte: ["orvanne-texte-secours"]
+    - orvanne-lettre: ["orvanne-texte"]   # on rentre ; jamais l’inverse
 
 litellm_settings:
   request_timeout: 600   # le délai des modèles qui n’en écrivent pas
