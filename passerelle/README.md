@@ -159,3 +159,53 @@ docker compose --profile serveur-equipe up -d --wait llama-server   # le secours
 
 `GET /health` envoie une vraie requête à chaque modèle, et les charge : à lancer
 à la main. Pour savoir si la passerelle est prête, c’est `/health/readiness`.
+
+## Ouvrir les traces
+
+Langfuse, l’outil de traces, tourne en six services. Ils sont décrits dans
+`traces.yaml`, que le `compose.yaml` du dépôt inclut.
+
+| Service | Rôle |
+| --- | --- |
+| `traces-web` | l’interface et l’API |
+| `traces-worker` | le traitement en arrière-plan |
+| `traces-base` | PostgreSQL : organisations, projets, utilisateurs, clés |
+| `traces-clickhouse` | ClickHouse : les traces |
+| `traces-redis` | la file d’attente et le cache |
+| `traces-minio` | le stockage objet : les événements bruts |
+
+Une seule fois, avant toute commande `docker compose` :
+
+```bash
+bash passerelle/generer-secrets-traces.sh
+```
+
+Ensuite :
+
+```bash
+docker compose up -d traces-web traces-worker
+curl http://localhost:3600/api/public/health   # {"status":"OK","version":"…"}
+```
+
+Ouvrez http://localhost:3600 et connectez-vous avec `claire@orvanne.invalid` et
+le mot de passe `TRACES_CLAIRE_MOT_DE_PASSE` du `.env`.
+
+### Nos écarts avec le compose officiel
+
+- **Versions** : chaque image est fixée par son empreinte, sauf `postgres:19`,
+  l’image des autres bases du dépôt. Les versions se lisent dans `traces.yaml`.
+- **Ports** : un seul, `127.0.0.1:3600`. Si vous le changez, changez aussi
+  `NEXTAUTH_URL`.
+- **PostgreSQL 19** au lieu de 17, et **Redis 7.2**, la version conseillée pour
+  cette version de Langfuse.
+- **En moins** : la passerelle IA de Langfuse, les exports par lots, le
+  redémarrage automatique.
+- **Fermés** : la télémétrie et l’inscription libre.
+- **Mémoire** : un plafond par service.
+
+### À sauvegarder
+
+Services arrêtés, les volumes `traces-base-donnees`, `traces-clickhouse-donnees`
+et `traces-minio-donnees`, et le fichier `.env`, qui porte les secrets : sans lui,
+Langfuse n’ouvre plus les volumes restaurés.
+`docker compose down -v` efface tout, y compris les données des autres services.

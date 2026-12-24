@@ -1,0 +1,148 @@
+# Langfuse, l’outil de traces d’Orvanne : le compose officiel, avec nos écarts.
+# Inclus par compose.yaml, à la racine du dépôt. Les raisons de chaque écart : passerelle/README.md
+
+# Les réglages communs à l’interface (traces-web) et au traitement (traces-worker)
+x-traces-commun: &traces-commun
+  NEXTAUTH_URL: http://localhost:3600   # l’adresse ouverte dans le navigateur : elle suit le port publié
+  TELEMETRY_ENABLED: "false"            # aucune statistique envoyée à l’éditeur
+  SALT: ${TRACES_SALT:?à générer dans .env}                       # protège les empreintes des clés ; ne change jamais
+  ENCRYPTION_KEY: ${TRACES_ENCRYPTION_KEY:?à générer dans .env}   # chiffre les secrets gardés en base ; ne change jamais
+  DATABASE_URL: postgresql://langfuse:${TRACES_BASE_MOT_DE_PASSE:?à générer dans .env}@traces-base:5432/langfuse
+  CLICKHOUSE_MIGRATION_URL: clickhouse://traces-clickhouse:9000
+  CLICKHOUSE_URL: http://traces-clickhouse:8123
+  CLICKHOUSE_USER: langfuse
+  CLICKHOUSE_PASSWORD: ${TRACES_CLICKHOUSE_MOT_DE_PASSE:?à générer dans .env}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: traces-redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${TRACES_REDIS_MOT_DE_PASSE:?à générer dans .env}
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: traces
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${TRACES_MINIO_MOT_DE_PASSE:?à générer dans .env}
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://traces-minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: traces
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${TRACES_MINIO_MOT_DE_PASSE}
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://traces-minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+
+x-traces-attend: &traces-attend
+  traces-base: { condition: service_healthy }
+  traces-clickhouse: { condition: service_healthy }
+  traces-redis: { condition: service_healthy }
+  traces-minio: { condition: service_healthy }
+
+services:
+  # L’interface et l’API : reçoit les traces, les montre
+  traces-web:
+    image: langfuse/langfuse:4.104.0@sha256:4f72a88205d13b84467f96565af8a587eac76f87831caa40bb56d5f5fea8a2ce
+    depends_on: *traces-attend
+    ports:
+      - "127.0.0.1:3600:3000"   # le seul port publié, pour cette machine seulement
+    environment:
+      <<: *traces-commun
+      NEXTAUTH_SECRET: ${TRACES_NEXTAUTH_SECRET:?à générer dans .env}   # signe les sessions de l’interface
+      AUTH_DISABLE_SIGNUP: "true"                  # personne ne crée son compte seul
+      LANGFUSE_DISABLE_SIGNUP_ONBOARDING: "true"   # pas de lettre d’information après une inscription
+      # Au démarrage, ce qui n’existe pas encore est créé
+      LANGFUSE_INIT_ORG_ID: orvanne
+      LANGFUSE_INIT_ORG_NAME: Orvanne
+      LANGFUSE_INIT_PROJECT_ID: passerelle
+      LANGFUSE_INIT_PROJECT_NAME: passerelle
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?à générer dans .env}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?à générer dans .env}
+      LANGFUSE_INIT_USER_EMAIL: claire@orvanne.invalid
+      LANGFUSE_INIT_USER_NAME: Claire
+      LANGFUSE_INIT_USER_PASSWORD: ${TRACES_CLAIRE_MOT_DE_PASSE:?à générer dans .env}
+    mem_limit: 2g
+
+  # Le traitement en arrière-plan : range les traces reçues dans ClickHouse
+  traces-worker:
+    image: langfuse/langfuse-worker:4.104.0@sha256:58e98e4bc370dabc22985d20ffc69d40d02cbf80ee1368d0484ea5ef4b904ac0
+    depends_on: *traces-attend
+    environment:
+      <<: *traces-commun
+    mem_limit: 1536m
+
+  # Les organisations, les projets, les utilisateurs et les clés
+  traces-base:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: ${TRACES_BASE_MOT_DE_PASSE}
+      POSTGRES_DB: langfuse
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - traces-base-donnees:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+
+  # Les traces : une base faite pour calculer sur des millions de lignes
+  traces-clickhouse:
+    image: clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: langfuse
+      CLICKHOUSE_PASSWORD: ${TRACES_CLICKHOUSE_MOT_DE_PASSE}
+    volumes:
+      - traces-clickhouse-donnees:/var/lib/clickhouse
+      - traces-clickhouse-journaux:/var/log/clickhouse-server
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 1s
+    mem_limit: 3g
+
+  # La file d’attente et le cache
+  traces-redis:
+    image: redis:7.2.17@sha256:6a8e28edea75d4d5e9c98447447cc6c69f5ddb451f79177b10d76e877a6bdee5
+    # noeviction : Redis refuse d’écrire plutôt que d’effacer un travail en attente
+    command: >
+      --requirepass ${TRACES_REDIS_MOT_DE_PASSE}
+      --maxmemory-policy noeviction
+    volumes:
+      - traces-redis-donnees:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 10s
+      retries: 10
+    mem_limit: 256m
+
+  # Le stockage objet : les événements bruts, tels qu’ils arrivent
+  traces-minio:
+    image: cgr.dev/chainguard/minio@sha256:bfa661bc333439608b9b8c84e97db9c9129345c03f200de971f75ab80f97f01b
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: traces
+      MINIO_ROOT_PASSWORD: ${TRACES_MINIO_MOT_DE_PASSE}
+    volumes:
+      - traces-minio-donnees:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 1s
+      timeout: 5s
+      retries: 5
+      start_period: 1s
+    mem_limit: 512m
+
+volumes:
+  traces-base-donnees:
+  traces-clickhouse-donnees:
+  traces-clickhouse-journaux:
+  traces-redis-donnees:
+  traces-minio-donnees:

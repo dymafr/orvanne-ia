@@ -1,6 +1,10 @@
 # Les services d’Orvanne sur le poste du développeur.
 # Données fictives : rien ici ne vient d’un vrai adhérent.
 
+# L’outil de traces, dans son propre fichier
+include:
+  - passerelle/traces.yaml
+
 services:
   # La base de données du SI
   si-base:
