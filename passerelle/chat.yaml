@@ -73,6 +73,19 @@ services:
          "1":{"enable":true,"prefix_id":"conseillers"},
          "2":{"enable":true,"prefix_id":"service-informatique"},
          "3":{"enable":true,"prefix_id":"communication"}}
+      # Les documents : vectorisés par la passerelle, rangés dans la base du chat
+      EMBEDDING_ENGINE: openai             # le protocole, pas le fournisseur
+      EMBEDDING_OPENAI_API_BASE_URL: http://passerelle:4000/v1   # sans elle, le texte part en ligne
+      EMBEDDING_OPENAI_API_KEY: ${CLE_CHAT_DOCUMENTS}
+      EMBEDDING_MODEL: orvanne-embedding
+      EMBEDDING_CONTENT_PREFIX: "title: none | text: "
+      EMBEDDING_QUERY_PREFIX: "task: search result | query: "
+      VECTOR_DB: pgvector
+      PGVECTOR_INITIALIZE_MAX_VECTOR_LENGTH: "768"
+      # Trois passages, plutôt que le document entier : le modèle lit 4 096 jetons
+      FULL_TEXT_THRESHOLD: "0"
+      RETRIEVAL_TOP_K: "3"
+      ENABLE_RETRIEVAL_QUERY_GENERATION: "false"   # la question part telle quelle
       # Moins d’appels par message
       ENABLE_TAGS_GENERATION: "false"
       ENABLE_FOLLOW_UP_GENERATION: "false"

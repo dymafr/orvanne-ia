@@ -8,17 +8,18 @@ PASSERELLE=http://localhost:4000
 ADMIN="Authorization: Bearer $(grep '^LITELLM_MASTER_KEY=' .env | cut -d= -f2)"
 JSON="Content-Type: application/json"
 
-equipe() { # equipe <nom> <dollars par mois> <modèle…>
+equipe() { # equipe <nom> <dollars par mois, ou null> <modèle…>
   local nom=$1 budget=$2 id chemin=new; shift 2
   id=$(curl -sSf "$PASSERELLE/team/list" -H "$ADMIN" |
     jq -r --arg nom "$nom" '.[] | select(.team_alias == $nom).team_id')
   if [ -n "$id" ]; then chemin=update; fi
   jq -n --arg id "$id" --arg nom "$nom" --argjson budget "$budget" '
-    {team_alias: $nom, models: $ARGS.positional, max_budget: $budget, budget_duration: "1mo",
+    {team_alias: $nom, models: $ARGS.positional,
      metadata: {store_prompts_in_spend_logs: false}} # le journal des appels ne garde jamais leurs messages
+    + if $budget == null then {} else {max_budget: $budget, budget_duration: "1mo"} end
     + if $id == "" then {} else {team_id: $id} end' --args "$@" |
     curl -sSf "$PASSERELLE/team/$chemin" -H "$ADMIN" -H "$JSON" -d @- > /dev/null
-  echo "$nom : $budget \$ par mois"
+  if [ "$budget" = null ]; then echo "$nom : sans budget"; else echo "$nom : $budget \$ par mois"; fi
 }
 
 debit() { # debit <clé> <requêtes par minute>
@@ -35,4 +36,6 @@ equipe gestionnaires        20 orvanne-texte orvanne-texte-secours
 equipe conseillers          20 orvanne-texte orvanne-texte-secours orvanne-embedding
 equipe service-informatique  5 orvanne-texte orvanne-texte-secours orvanne-embedding
 equipe communication         5 orvanne-texte orvanne-texte-secours
+# Une équipe technique, pour les documents du chat : le modèle d’embedding est gratuit
+equipe chat-documents     null orvanne-embedding
 debit  assistant            60

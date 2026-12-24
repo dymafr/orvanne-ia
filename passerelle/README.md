@@ -67,7 +67,7 @@ stable :
 | --- | --- | --- | --- |
 | `orvanne-texte` | Ministral 3 8B | `ollama` | les courriers, l’assistant, le chat |
 | `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | la passerelle, quand Ollama ne répond pas |
-| `orvanne-embedding` | EmbeddingGemma 2 | `ollama` | l’assistant |
+| `orvanne-embedding` | EmbeddingGemma 2 | `ollama` | l’assistant, les documents du chat |
 
 - Préfixe `openai/` pour les trois : la requête part telle quelle.
 - `api_base` se lit depuis le conteneur : un nom de service, jamais `localhost`.
@@ -93,6 +93,7 @@ modèles, budget du mois, limite de la clé `assistant`. Il lui faut `curl` et `
 | `conseillers` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `assistant` | l’assistant |
 | `service-informatique` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `essais` | les essais de Claire |
 | `communication` | `orvanne-texte`, `orvanne-texte-secours` | | |
+| `chat-documents` | `orvanne-embedding` | `chat-documents` | les documents du chat |
 
 Le chat a une clé dans chaque équipe, limitée à `orvanne-texte` et à son secours :
 `chat-gestionnaires`, `chat-conseillers`, `chat-service-informatique` et
@@ -133,6 +134,7 @@ supprimer. Deux clés ne peuvent pas porter le même nom.
 | `conseillers` | 20 $ | clé `assistant` : 60 requêtes par minute |
 | `service-informatique` | 5 $ | aucune |
 | `communication` | 5 $ | aucune |
+| `chat-documents` | aucun | aucune |
 
 Budget atteint : la passerelle répond 422 jusqu’au mois suivant, ou jusqu’à un
 budget relevé dans `equipes.sh`. Limite de débit atteinte : 429, avec l’en-tête
@@ -330,3 +332,31 @@ bash passerelle/chat-acces.sh   # crée les groupes du chat, ouvre à chacun son
   `chat-acces.sh`, une connexion dans `chat.yaml`, un groupe dans l’annuaire.
 - Le secours a sa place dans les clés, pour le repli. Il n’est ouvert à aucun
   groupe.
+
+## Les documents du chat
+
+Un fichier joint, ou rangé dans une base de connaissances, est découpé en
+passages. `orvanne-embedding` les vectorise, par la passerelle, avec la clé
+`chat-documents` : ce réglage est unique pour tout le chat.
+
+| Ce qui reste | Où |
+| --- | --- |
+| les conversations et leurs titres | `chat-base`, tables `chat` et `chat_message` |
+| le fichier d’origine | volume `chat-donnees`, dossier `uploads` |
+| son texte | `chat-base`, table `file` |
+| les passages et leurs vecteurs | `chat-base`, table `document_chunk` |
+
+Rien n’est chiffré par le chat : le disque et les sauvegardes doivent l’être.
+
+Les derniers documents déposés, avec leur compte et leur date :
+
+```bash
+docker compose exec -T chat-base psql -U chat -d chat < passerelle/documents.sql
+```
+
+- Supprimer une conversation ne supprime pas les fichiers joints. Ils se
+  suppriment dans Paramètres, Contrôles des données, Gérer les fichiers.
+- Rien ne s’efface tout seul : la durée se décide avec le DPO, et s’applique.
+- Après un changement de modèle d’embedding, de préfixe ou de découpage,
+  réindexez : Paramètres, Documents, Réindexer les vecteurs.
+- Un PDF scanné n’a pas de texte : le chat le refuse.
