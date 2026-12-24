@@ -22,6 +22,16 @@ services:
     depends_on:
       - si-base
 
+  # Le serveur MCP d’Orvanne : les outils du SI, en lecture seule, pour l’assistant
+  mcp-orvanne:
+    build: ./mcp-orvanne
+    environment:
+      SI_URL: http://si:3000   # le SI, par son nom de service
+    ports:
+      - "127.0.0.1:3300:3000"  # publié sur le poste seulement
+    depends_on:
+      - si
+
   # La base des courriers : l’état de chaque courrier et sa fiche
   courriers-base:
     image: postgres:19

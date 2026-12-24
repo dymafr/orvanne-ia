@@ -112,3 +112,10 @@ node --env-file=../../assistant/.env evaluer.ts --modele granite4.2:8b --reflexi
 La note vient du code seulement (`outils/noter.ts`) : les outils appelés, leurs arguments, les faits attendus, les
 refus, les actions que l’assistant prétendrait avoir faites. Chaque passe est gardée dans `outils/resultats/`, que Git
 ignore.
+
+## Les requêtes MCP (`mcp/`)
+
+Les corps JSON-RPC des requêtes faites à la main au serveur MCP d’Orvanne
+(`tools/list`, `tools/call`), dans la révision 2026-07-28 : chacun porte sa
+révision et les capacités du client dans `_meta`. La commande `curl` qui les
+envoie est dans `mcp-orvanne/README.md`.

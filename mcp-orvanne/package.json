@@ -1,0 +1,22 @@
+{
+  "name": "mcp-orvanne",
+  "private": true,
+  "description": "Le serveur MCP d’Orvanne : les outils du SI, en lecture seule, pour l’assistant",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "start": "node src/serveur.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
