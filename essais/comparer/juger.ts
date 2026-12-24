@@ -36,7 +36,7 @@ try {
         model: juge,
         reasoning_effort: "none",
         temperature: 0,
-        max_tokens: 800, // six raisons courtes : 300 à 400 jetons
+        max_completion_tokens: 800, // six raisons courtes : 300 à 400 jetons
         response_format: FORMAT_NOTE,
         messages: [
           { role: "system", content: CONSIGNE_JUGE },

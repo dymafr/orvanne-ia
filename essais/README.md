@@ -3,6 +3,18 @@
 Les jeux d’essai annotés d’Orvanne et le script qui compare les modèles sur ces
 données.
 
+## Avant un essai : Ollama en direct
+
+Un essai compare des modèles. Il appelle Ollama en direct, avec des noms
+techniques : la passerelle ne connaît que les noms stables. Dans le terminal de
+l’essai, ces variables passent avant celles des fichiers `.env` :
+
+```bash
+export OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_API_KEY=ollama
+export COURRIERS_MODELE=ministral-3:8b-instruct-2512-q4_K_M
+export MODELE_REPONSE=ministral-3:8b-instruct-2512-q4_K_M MODELE_EMBEDDING=embeddinggemma-2:270m
+```
+
 ## Le jeu d’essai des courriers (`jeu/`)
 
 Cinquante courriers fictifs d’adhérents (`jeu/courriers/`), et pour chacun la

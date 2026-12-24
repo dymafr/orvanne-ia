@@ -64,7 +64,7 @@ async function demander(messages: Message[], format: OpenAI.ResponseFormatJSONSc
   // Annulé en cours de route, le SDK arrête la boucle sans erreur : on la lève ici.
   signal?.throwIfAborted();
   // length : la limite de jetons a coupé la réponse en cours de phrase.
-  if (fin === "length" && afficher) console.warn(`(réponse coupée à ${REGLAGES.max_tokens} jetons)`);
+  if (fin === "length" && afficher) console.warn(`(réponse coupée à ${REGLAGES.max_completion_tokens} jetons)`);
   return { texte, mesure: { premierJeton, duree: performance.now() - debut, jetons, entree, fin } };
 }
 

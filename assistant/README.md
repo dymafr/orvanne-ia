@@ -264,8 +264,8 @@ node --env-file=.env demander.ts "Combien sont remboursées les lunettes ?" --ad
 node --env-file=.env demander.ts "…" -k 8   # plus de passages dans l’invite (10 au plus)
 ```
 
-- Le modèle : `MODELE_REPONSE` dans `.env` (voir `.env.example`), servi par le
-  même Ollama que les embeddings.
+- Le modèle : `MODELE_REPONSE` dans `.env` (voir `.env.example`), un nom
+  stable de la passerelle, comme `MODELE_EMBEDDING`.
 - Citations : après chaque information, le modèle écrit le numéro du passage
   entre crochets. Le code relève ces numéros, signale ceux qui ne renvoient à
   aucun passage envoyé, et affiche la source de chaque passage cité (contexte
@@ -276,9 +276,7 @@ node --env-file=.env demander.ts "…" -k 8   # plus de passages dans l’invite
   reconnaît, seule ou suivie d’autre chose ; dans le second cas, il demande de
   vérifier.
 - Réglages (`REGLAGES` de `repondre.ts`) : `temperature: 0`, réflexion coupée,
-  `max_completion_tokens: 400`. Le code des courriers et des essais dit encore
-  `max_tokens` : les versions d’Ollama d’alors ignoraient
-  `max_completion_tokens`, qu’Ollama respecte désormais.
+  `max_completion_tokens: 400`.
 - L’assistant cite, il ne calcule pas : il donne le taux ou le forfait et ses
   conditions, jamais un remboursement calculé à partir d’une dépense.
 - `repondre()` et `rediger()` s’importent : `repondre()` cherche puis rédige ;

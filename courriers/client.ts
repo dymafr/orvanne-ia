@@ -30,7 +30,7 @@ export async function chauffer(signal: AbortSignal): Promise<number> {
   // Une requête d’un seul jeton charge le modèle.
   const debut = performance.now();
   await client.chat.completions.create(
-    { model: modele, reasoning_effort: "none", max_tokens: 1, messages: [{ role: "user", content: "Bonjour" }] },
+    { model: modele, reasoning_effort: "none", max_completion_tokens: 1, messages: [{ role: "user", content: "Bonjour" }] },
     { timeout: 240_000, signal }, // un chargement à froid peut prendre plusieurs minutes
   );
   return performance.now() - debut;

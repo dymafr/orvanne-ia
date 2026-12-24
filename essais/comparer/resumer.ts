@@ -22,7 +22,7 @@ try {
       model: modele,
       reasoning_effort: "none",
       temperature: 0,
-      max_tokens: 200, // une ou deux phrases
+      max_completion_tokens: 200, // une ou deux phrases
       messages: [
         { role: "system", content: CONSIGNE_RESUME },
         { role: "user", content: exemple.texte },

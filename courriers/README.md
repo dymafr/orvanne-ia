@@ -10,7 +10,7 @@ l’adresse du serveur, la clé et le nom du modèle viennent du fichier `.env`.
 ```bash
 cd courriers
 npm install
-cp .env.example .env            # Ollama par défaut ; LM Studio en commentaire
+cp .env.example .env            # la passerelle par défaut : collez-y la clé des courriers
 node --env-file=.env lire.ts    # lit exemples/anne-laurent-lunettes.txt
 node --env-file=.env lire.ts exemples/thomas-mercier-pharmacie.txt
 node --env-file=.env lire.ts exemples/julie-petit-hospitalisation.pdf
@@ -130,5 +130,6 @@ docker compose exec courriers ls rapports        # un rapport par matin, gardé 
 docker compose stop courriers                    # la lecture en cours finit d’abord
 ```
 
-Le rapport ne contient que des nombres et des identifiants de courriers. Dans le conteneur, Ollama est le
-service `ollama` (`http://ollama:11434/v1`), pas `localhost`.
+Le rapport ne contient que des nombres et des identifiants de courriers. Dans le conteneur, la passerelle est
+le service `passerelle` (`http://passerelle:4000/v1`), pas `localhost`, et la clé vient de `CLE_COURRIERS`, dans le
+`.env` de la racine.

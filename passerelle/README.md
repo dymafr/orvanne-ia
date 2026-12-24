@@ -57,3 +57,40 @@ de secondes. L’interface d’administration est sur http://localhost:4000/ui
 - `LITELLM_TELEMETRY_DISABLED` : la télémétrie reste éteinte : personne ne peut
   plus l’allumer, même par l’API.
 - `LITELLM_LOG: INFO` : jamais `DEBUG` avec de vraies données.
+
+## Les modèles
+
+Ils sont déclarés dans `config.yaml`. Les programmes ne connaissent que le nom
+stable :
+
+| Nom stable | Modèle | Serveur | Qui l’appelle |
+| --- | --- | --- | --- |
+| `orvanne-texte` | Ministral 3 8B | `ollama` | les courriers, l’assistant |
+| `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | personne pour l’instant |
+| `orvanne-embedding` | EmbeddingGemma 2 | `ollama` | l’assistant |
+
+- Préfixe `openai/` pour les trois : la requête part telle quelle.
+- `api_base` se lit depuis le conteneur : un nom de service, jamais `localhost`.
+- `api_key` est obligatoire, même pour Ollama, qui l’ignore. Une vraie clé
+  s’écrit `os.environ/NOM`, et sa valeur reste dans `.env`.
+- Le reranker reste joint directement par l’assistant.
+
+Après chaque changement, relancez la passerelle, qui lit ce fichier au
+démarrage :
+
+```bash
+docker compose up -d --force-recreate --wait passerelle
+```
+
+## Une clé virtuelle par programme
+
+Dans l’interface, page « Virtual Keys », bouton « + Create New Key ». La clé
+s’affiche une seule fois : copiez-la dans `.env`.
+
+| Clé | Dans le `.env` de la racine | Dans le `.env` du programme |
+| --- | --- | --- |
+| `courriers` | `CLE_COURRIERS` | `courriers/.env`, `OPENAI_API_KEY` |
+| `assistant` | `CLE_ASSISTANT` | `assistant/.env`, `OPENAI_API_KEY` |
+
+Le premier sert au conteneur, le second au programme lancé à la main. La clé
+maîtresse n’entre jamais dans un programme.

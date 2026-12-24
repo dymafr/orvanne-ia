@@ -65,9 +65,9 @@ services:
     build: ./courriers
     environment:
       DATABASE_URL: postgres://courriers:courriers-poste@courriers-base:5432/courriers
-      OPENAI_BASE_URL: http://ollama:11434/v1   # le service ollama, par son nom : localhost serait le conteneur
-      OPENAI_API_KEY: ollama
-      COURRIERS_MODELE: ministral-3:8b-instruct-2512-q4_K_M
+      OPENAI_BASE_URL: http://passerelle:4000/v1   # la passerelle, par son nom : localhost serait le conteneur
+      OPENAI_API_KEY: ${CLE_COURRIERS:-}           # sa clé virtuelle ; vide avant sa création
+      COURRIERS_MODELE: orvanne-texte              # un nom stable, jamais celui du modèle
     volumes:
       - ./courriers/arrivee:/app/arrivee:ro    # les courriers numérisés, déposés là
       - courriers-rapports:/app/rapports
@@ -79,6 +79,8 @@ services:
         condition: service_healthy
       courriers-migrations:
         condition: service_completed_successfully
+      passerelle:
+        condition: service_healthy
 
   # La base de l’assistant : les documents, leurs passages et leurs vecteurs
   assistant-base:
@@ -99,10 +101,10 @@ services:
   assistant:
     build: ./assistant
     environment:
-      OPENAI_BASE_URL: http://ollama:11434/v1
-      OPENAI_API_KEY: ollama
-      MODELE_EMBEDDING: embeddinggemma-2:270m
-      MODELE_REPONSE: ministral-3:8b-instruct-2512-q4_K_M
+      OPENAI_BASE_URL: http://passerelle:4000/v1
+      OPENAI_API_KEY: ${CLE_ASSISTANT:-}
+      MODELE_EMBEDDING: orvanne-embedding
+      MODELE_REPONSE: orvanne-texte
       REFLEXION_ASSISTANT: none
       DATABASE_URL: postgres://assistant:assistant-poste@assistant-base:5432/assistant
       MCP_ORVANNE_URL: http://mcp-orvanne:3000/mcp
@@ -119,6 +121,8 @@ services:
         condition: service_healthy
       mcp-orvanne:
         condition: service_started
+      passerelle:
+        condition: service_healthy
 
   # L’application des conseillers : la fiche de l’adhérent, et le panneau de l’assistant
   application:
@@ -194,6 +198,7 @@ services:
     image: ghcr.io/berriai/litellm:v1.115.0@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
+      LLAMA_API_KEY: ${LLAMA_API_KEY:?à générer dans .env}
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?à générer dans .env}   # la clé d’administration
       LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?à générer dans .env}       # chiffre les identifiants gardés en base ; ne change jamais
       DATABASE_URL: postgresql://litellm:${PASSERELLE_BASE_MOT_DE_PASSE}@passerelle-base:5432/litellm

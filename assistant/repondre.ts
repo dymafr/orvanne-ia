@@ -10,8 +10,6 @@ import { chercher, type Formule, type Mode, type Resultat } from "./recherche.ts
 export const REGLAGES = {
   temperature: 0, // aucun hasard
   reasoning_effort: "none", // pas de réflexion avant la réponse
-  // Le nom actuel de la limite. Le code d’avant disait max_tokens : les versions d’Ollama d’alors ignoraient
-  // max_completion_tokens.
   max_completion_tokens: 400, // trois phrases en prennent bien moins : la limite coupe ce qui s’emballe
 } as const;
 
