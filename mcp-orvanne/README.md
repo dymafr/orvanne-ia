@@ -53,3 +53,22 @@ curl -s http://localhost:3300/mcp \
 
 Comme le SI, Node.js exécute directement ces fichiers TypeScript. `npm run
 typecheck` vérifie les types (après `npm install`).
+
+## Inspecter le serveur
+
+L’inspecteur MCP est une dépendance de développement, à une version fixée.
+Après `npm install` dans `mcp-orvanne/`, le serveur lancé :
+
+```bash
+cd mcp-orvanne
+./node_modules/.bin/mcp-inspector --cli --transport http --server-url http://localhost:3300/mcp \
+  --protocol-era modern --method tools/list --format json | jq '.result.tools[].name'
+./node_modules/.bin/mcp-inspector --cli --transport http --server-url http://localhost:3300/mcp \
+  --protocol-era modern --method tools/call --tool-name remboursements_adherent \
+  --tool-arg numero=18204 --tool-arg categorie=optique
+echo $?   # 0 : réussi ; 5 : l’outil a rendu une erreur ; 4 : serveur injoignable ; 1 : autre erreur
+```
+
+Sans `--protocol-era modern`, l’inspecteur parle la révision de 2025, que le
+serveur refuse. Ne passez pas par `npx` : le binaire du projet garde la version
+fixée dans `package.json`.
