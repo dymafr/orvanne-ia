@@ -8,12 +8,18 @@ model_list:
       stream_timeout: 600       # en flux : l’attente de chaque morceau
       stream_ttft_timeout: 60   # en flux : l’attente du premier morceau
       api_key: ollama   # Ollama l’ignore, mais le client en demande une
+    model_info:   # le prix de Mistral Small en ligne, en dollars par jeton
+      input_cost_per_token: 0.00000015   # 0,15 $ par million de jetons lus
+      output_cost_per_token: 0.0000006   # 0,60 $ par million de jetons écrits
 
   - model_name: orvanne-texte-secours
     litellm_params:
       model: openai/granite-4.2-8b
       api_base: http://llama-server:8080/v1
       api_key: os.environ/LLAMA_API_KEY
+    model_info:   # le même prix que le modèle qu’il remplace
+      input_cost_per_token: 0.00000015
+      output_cost_per_token: 0.0000006
 
   - model_name: orvanne-embedding
     litellm_params:
@@ -22,6 +28,8 @@ model_list:
       api_key: ollama
     model_info:
       mode: embedding
+      input_cost_per_token: 0   # gratuit : ne passe pas par les budgets
+      output_cost_per_token: 0
 
 router_settings:
   # Un second essai, puis le secours
@@ -34,6 +42,7 @@ router_settings:
 
 litellm_settings:
   request_timeout: 600   # le délai des modèles qui n’en écrivent pas
+  timezone: "Europe/Paris"   # les budgets repartent à minuit, heure de Paris
 
 general_settings:
   health_check_details: false   # /health ne montre ni adresse, ni texte d’erreur

@@ -84,8 +84,8 @@ docker compose up -d --force-recreate --wait passerelle
 
 ## Les équipes et leurs clés
 
-`bash passerelle/equipes.sh` crée les équipes qui manquent. Il lui faut `curl` et
-`jq`.
+`bash passerelle/equipes.sh` crée les équipes, ou les remet aux valeurs du script :
+modèles, budget du mois, limite de la clé `assistant`. Il lui faut `curl` et `jq`.
 
 | Équipe | Modèles autorisés | Clé | Application |
 | --- | --- | --- | --- |
@@ -111,6 +111,25 @@ maîtresse n’entre jamais dans un programme.
 Remplacer une clé : renommer l’ancienne, en créer une nouvelle, changer les deux
 `.env`, relancer l’application, la vérifier, bloquer l’ancienne, puis la
 supprimer. Deux clés ne peuvent pas porter le même nom.
+
+## Les prix, les budgets et les limites
+
+- `config.yaml` donne à `orvanne-texte` et à son secours le prix de Mistral Small
+  en ligne : un budget se lit « ce que l’équipe aurait dépensé chez un
+  fournisseur ». Relevé en décembre 2026, à relire une fois par an.
+- `orvanne-embedding` est écrit à 0 des deux côtés : il ne passe pas par les
+  budgets.
+- Les budgets repartent le 1er du mois à minuit, heure de Paris (`timezone`).
+
+| Équipe | Budget du mois | Limite de débit |
+| --- | --- | --- |
+| `gestionnaires` | 20 $ | aucune |
+| `conseillers` | 20 $ | clé `assistant` : 60 requêtes par minute |
+| `service-informatique` | 5 $ | aucune |
+
+Budget atteint : la passerelle répond 422 jusqu’au mois suivant, ou jusqu’à un
+budget relevé dans `equipes.sh`. Limite de débit atteinte : 429, avec l’en-tête
+`retry-after`. Une limite se pose sur une clé ou une équipe, jamais sur le modèle.
 
 ## Quand un serveur ne répond pas
 
