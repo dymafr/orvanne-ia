@@ -1,4 +1,4 @@
-// Ce que les deux outils partagent : le schéma du numéro, et la forme de leurs résultats.
+// Ce que les outils partagent : le schéma du numéro, et la forme de leurs résultats.
 import * as z from "zod";
 
 /** Le numéro d’un dossier : un entier de 1 à 999 999. */

@@ -39,7 +39,7 @@ try {
     }));
     const { texte, arret, tours } = await repondreAvecOutils(
       [{ role: "system", content: consigneAssistant(q.dossier, date) }, { role: "user", content: q.question }],
-      { dossierOuvert: q.dossier, passages: [] },
+      { dossierOuvert: q.dossier, passages: [], signes: [] },
       { outils },
     );
     const releve = { appels: tours.flatMap((t) => t.appels), resultats, reponse: texte };

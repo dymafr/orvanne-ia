@@ -20,6 +20,11 @@ http://localhost:3100.
 | `GET /adherents?nom=Laurent` | les vingt premiers adhérents de ce nom |
 | `GET /adherents/18204` | un adhérent et son contrat |
 | `GET /adherents/18204/remboursements` | ses cinquante derniers remboursements |
+| `GET /adherents/1721/courriers` | ses vingt derniers courriers : type, date, état, demande résumée |
+
+La dernière route lit la base du traitement de nuit (`courriers-base`), par une
+seconde connexion que PostgreSQL limite à la lecture. Elle ne rend jamais le
+texte d’un courrier.
 
 ## Fichiers
 
@@ -28,6 +33,7 @@ http://localhost:3100.
 | `src/serveur.ts` | le serveur HTTP |
 | `src/routes.ts` | les routes et leurs requêtes |
 | `src/base.ts` | la connexion à la base, préparée au premier lancement |
+| `src/courriers.ts` | la lecture des fiches de courriers, dans `courriers-base` |
 | `base/schema.sql` | les tables |
 | `base/donnees-fictives.sql` | les données, recréées à l’identique à chaque nouvelle base |
 | `Dockerfile` | la recette de l’image du SI |

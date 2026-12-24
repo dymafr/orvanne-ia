@@ -11,6 +11,7 @@ requête à l’autre.
 | --- | --- |
 | `dossier_adherent` | le dossier réduit de l’adhérent : nom, formule, statut et date d’effet du contrat, date d’adhésion |
 | `remboursements_adherent` | ses derniers remboursements, cinq au plus, filtrés par catégorie, statut ou date |
+| `courriers_adherent` | ses derniers courriers, trois au plus : type, date, état, et la demande résumée par le traitement de nuit |
 
 Un adhérent absent ou un SI qui ne répond pas donnent une phrase, marquée
 `isError`, jamais une exception.
@@ -91,6 +92,7 @@ curl -s http://localhost:3300/mcp \
 | `src/journal.ts` | une ligne par requête, sans argument ni résultat |
 | `src/outils/dossier.ts` | l’outil `dossier_adherent` |
 | `src/outils/remboursements.ts` | l’outil `remboursements_adherent` |
+| `src/outils/courriers.ts` | l’outil `courriers_adherent` |
 | `src/outils/commun.ts` | le schéma du numéro, la forme des résultats et des erreurs |
 | `src/si.ts` | les lectures de l’API du SI |
 | `Dockerfile` | la recette de l’image |

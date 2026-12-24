@@ -1,5 +1,6 @@
 // Les routes de l’API du SI : lecture seule, réponses en JSON.
 import { base } from "./base.ts";
+import { courriersDe } from "./courriers.ts";
 
 export type Reponse = { statut: number; corps: unknown };
 
@@ -9,6 +10,7 @@ const ROUTES = [
   "GET /adherents?nom=Laurent",
   "GET /adherents/18204",
   "GET /adherents/18204/remboursements",
+  "GET /adherents/1721/courriers",
 ];
 
 const introuvable = (message: string): Reponse => ({ statut: 404, corps: { erreur: message } });
@@ -51,9 +53,10 @@ export async function repondre(url: URL): Promise<Reponse> {
     return { statut: 200, corps: rows };
   }
 
-  const dossier = /^\/adherents\/(\d{1,9})(\/remboursements)?$/.exec(chemin);
+  const dossier = /^\/adherents\/(\d{1,9})(\/remboursements|\/courriers)?$/.exec(chemin);
   if (dossier) {
     const numero = Number(dossier[1]);
+    if (dossier[2] === "/courriers") return { statut: 200, corps: await courriersDe(numero) };
     if (dossier[2]) {
       const { rows } = await base.query(
         `SELECT r.date_soins AS "dateSoins", a.libelle AS acte, a.categorie,

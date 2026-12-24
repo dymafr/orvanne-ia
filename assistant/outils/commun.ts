@@ -4,8 +4,9 @@ import { z } from "zod";
 
 import type { Resultat as Passage } from "../recherche.ts";
 
-/** Ce que le code sait, et que le modèle ne choisit pas : le dossier ouvert, et les passages déjà envoyés. */
-export type Contexte = { dossierOuvert: number; passages: Passage[] };
+/** Ce que le code sait, et que le modèle ne choisit pas : le dossier ouvert, les passages déjà envoyés, et les signes
+ * d’une injection trouvés dans les résultats des outils. */
+export type Contexte = { dossierOuvert: number; passages: Passage[]; signes: string[] };
 
 /** Comment s’est passé un appel : bien, arguments refusés, autre dossier refusé, ou lecture impossible. */
 export type Statut = "ok" | "arguments" | "refus" | "panne";

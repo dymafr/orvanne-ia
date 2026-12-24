@@ -26,6 +26,9 @@ export type Remboursement = {
   statut: string;
 };
 
+/** Un courrier, tel que le SI le rend : sa fiche, jamais son texte. */
+export type Courrier = { type: string; date: string; etat: string; demande: string };
+
 /** Un GET sur le SI : le corps, ou null si le SI répond 404. Un SI qui ne répond pas en 5 secondes lève une erreur. */
 async function lire(chemin: string): Promise<unknown> {
   const reponse = await fetch(`${SI_URL}${chemin}`, { signal: AbortSignal.timeout(5000) });
@@ -42,4 +45,9 @@ export async function dossierDe(numero: number) {
 /** Ses remboursements, du plus récent au plus ancien (le SI en rend cinquante au plus). */
 export async function remboursementsDe(numero: number) {
   return (await lire(`/adherents/${numero}/remboursements`)) as Remboursement[];
+}
+
+/** Ses courriers, du plus récent au plus ancien (vingt au plus). */
+export async function courriersDe(numero: number) {
+  return (await lire(`/adherents/${numero}/courriers`)) as Courrier[];
 }

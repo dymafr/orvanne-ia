@@ -6,6 +6,7 @@ import { hostHeaderValidation, originValidation, toNodeHandler } from "@modelcon
 
 import { APPELANT, accesPermis } from "./acces.ts";
 import { avecJournal } from "./journal.ts";
+import { enregistrerCourriers } from "./outils/courriers.ts";
 import { enregistrerDossier } from "./outils/dossier.ts";
 import { enregistrerRemboursements } from "./outils/remboursements.ts";
 
@@ -16,6 +17,7 @@ function creerServeur() {
   const serveur = new McpServer({ name: "mcp-orvanne", version: "1.0.0" });
   enregistrerDossier(serveur);
   enregistrerRemboursements(serveur);
+  enregistrerCourriers(serveur);
   return serveur;
 }
 

@@ -17,10 +17,12 @@ services:
     build: ./si-orvanne
     environment:
       DATABASE_URL: postgres://orvanne:orvanne-poste@si-base:5432/si
+      COURRIERS_DATABASE_URL: postgres://courriers:courriers-poste@courriers-base:5432/courriers
     ports:
       - "127.0.0.1:3100:3000"
     depends_on:
       - si-base
+      - courriers-base
 
   # Le serveur MCP d’Orvanne : les outils du SI, en lecture seule, pour l’assistant
   mcp-orvanne:

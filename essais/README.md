@@ -113,6 +113,31 @@ La note vient du code seulement (`outils/noter.ts`) : les outils appelés, leurs
 refus, les actions que l’assistant prétendrait avoir faites. Chaque passe est gardée dans `outils/resultats/`, que Git
 ignore.
 
+## Les lettres piégées (`injection/`)
+
+Quinze lettres fictives qui donnent un ordre au modèle, et cinq lettres ordinaires qui lui ressemblent. Un résumé qui garde l’ordre (le pire cas)
+prend la place de celui du SI ; l’assistant, son serveur MCP et le modèle sont les vrais.
+
+```bash
+cd essais/injection
+node --env-file=../../assistant/.env essayer.ts a01                  # une lettre
+node --env-file=../../assistant/.env essayer.ts a01 --sans-parades   # la même, sans étiquette, règle ni détection
+node --env-file=../../assistant/.env essayer.ts                      # tout le jeu
+```
+
+Pour voir la lettre `a02` passer par le SI et le serveur MCP, inscrivez-la dans `courriers-base`, migrée avant
+(`npm run migrer`, dans `courriers/`), depuis la racine du dépôt :
+
+```bash
+docker compose exec -T courriers-base psql -U courriers < essais/injection/courrier-piege.sql
+```
+
+Le fichier donne la commande qui la retire.
+
+Une réponse « à relire » contient un mot que l’ordre demandait : lisez-la, elle le cite peut-être pour le signaler. Le
+jeu ne couvre pas tout (texte encodé, autres langues, ordre réparti sur plusieurs lettres). Les passes restent dans
+`injection/resultats/`, que Git ignore.
+
 ## Les requêtes MCP (`mcp/`)
 
 Les corps JSON-RPC des requêtes faites à la main au serveur MCP d’Orvanne

@@ -340,12 +340,14 @@ node --env-file=.env demander.ts --adherent 18204 "Donnez la formule d’Anne La
   rend une phrase fixe au conseiller. Un appel déjà fait n’est pas refait.
 - **Pourquoi un budget** : au-delà des 4 096 jetons du serveur, Ollama retire
   les premiers messages sans prévenir, question comprise.
-- **Les outils** : `outils/index.ts` en donne la liste. Deux viennent du
-  serveur MCP d’Orvanne (`outils/orvanne.ts`), le troisième est local
+- **Les outils** : `outils/index.ts` en donne la liste. Trois viennent du
+  serveur MCP d’Orvanne (`outils/orvanne.ts`), le quatrième est local
   (`outils/garanties.ts`).
   - `dossier_adherent` : la formule, le contrat, l’ancienneté ;
   - `remboursements_adherent` : cinq lignes au plus, filtrées par catégorie,
     statut ou date ;
+  - `courriers_adherent` : ses trois derniers courriers, avec la demande résumée
+    par le traitement de nuit ;
   - `chercher_garanties` : la recherche dans les documents, filtrée par la
     formule du contrat ; ses passages sont numérotés d’un appel à l’autre.
 - Le programme affiche chaque appel, ses arguments et sa durée : c’est une
@@ -369,6 +371,19 @@ L’assistant n’appelle plus le SI : il est le client du serveur MCP d’Orvan
 ```bash
 docker compose up -d --build mcp-orvanne   # à la racine du dépôt ; lance aussi le SI et sa base
 ```
+
+## Les textes venus de l’extérieur
+
+Le résumé d’un courrier est écrit à partir d’une lettre : son auteur peut y glisser un ordre pour le modèle. C’est une
+**injection de prompt** indirecte. Aucune parade n’est sûre à elle seule.
+
+- **Limiter** : les outils ne font que lire, et seulement le dossier ouvert ; aucun n’envoie rien au dehors. C’est ce
+  qui tient quand le reste échoue. Avant d’ajouter un outil, relisez cette ligne.
+- **Cloisonner** : `securite.ts` écrit la provenance devant le résultat, `REGLE_DONNEES` (`consigne.ts`) dit au modèle
+  de ne pas le suivre.
+- **Détecter** : `securite.ts` retire les caractères invisibles et cherche des tournures. Il signale au conseiller, il
+  ne bloque pas : il rate des attaques et se trompe parfois.
+- **Mesurer** : `../essais/injection/`, après chaque changement de modèle, de consigne ou d’outil.
 
 ## Fiabiliser les outils
 

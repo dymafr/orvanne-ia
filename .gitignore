@@ -24,3 +24,4 @@ assistant/vecteurs/
 # Le journal des outils et les passes de leur jeu d’essai restent sur le poste
 assistant/journal/
 essais/outils/resultats/
+essais/injection/resultats/

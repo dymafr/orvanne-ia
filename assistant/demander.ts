@@ -54,7 +54,7 @@ if (values.adherent) {
   console.log(`Dossier ouvert : ${ouvert.prenom} ${ouvert.nom}, n° ${numero}\n`);
 
   const outils = await lireOutils().catch((erreur: Error) => arreter(`Outils indisponibles : ${erreur.message}`));
-  const contexte: Contexte = { dossierOuvert: numero, passages: [] };
+  const contexte: Contexte = { dossierOuvert: numero, passages: [], signes: [] };
   const demande = randomUUID(); // relie les lignes du journal, sans rien dire du dossier
   let debutDeLigne = true;
   const { texte, arret, tours } = await repondreAvecOutils(
@@ -82,6 +82,8 @@ if (values.adherent) {
   await Promise.all([base.end(), fermerMcp()]);
   if (arret !== "reponse") console.log(`\n${PHRASES[arret]}`);
   if (arret === "reponse") verifier(texte, contexte.passages);
+  // Le code prévient le conseiller, que le modèle l’ait fait ou non.
+  if (contexte.signes.length) console.log(`\nAttention : un courrier de cet adhérent ${contexte.signes.join(", ")}. Vérifiez la réponse dans le dossier, et faites relire le courrier par un gestionnaire.`);
   console.log(`\nFin : ${arret === "reponse" ? "le modèle a répondu" : `arrêt du code (${arret})`}, ${tours.length} tour${tours.length > 1 ? "s" : ""}.`);
   const total = (cle: "reponse" | "reflexion" | "ms") => tours.reduce((somme, t) => somme + t[cle], 0);
   console.log(`Modèle : ${total("reponse")} jetons écrits en ${(total("ms") / 1000).toFixed(1).replace(".", ",")} s ; réflexion : ${total("reflexion")} caractères.`);
