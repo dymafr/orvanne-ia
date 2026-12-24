@@ -4,7 +4,7 @@
 import type OpenAI from "openai";
 import * as z from "zod";
 
-import { client, modele } from "./client.ts";
+import { REFLEXION, client, modele } from "./client.ts";
 import { CONSIGNE } from "./consigne.ts";
 import { FORMAT_FICHE, Fiche, FicheInvalide } from "./fiche.ts";
 import type { PartieImage } from "./image.ts";
@@ -37,7 +37,7 @@ async function demander(messages: Message[], format: OpenAI.ResponseFormatJSONSc
   const flux = await client.chat.completions.create(
     {
       model: modele,
-      reasoning_effort: "none",
+      ...REFLEXION,
       ...REGLAGES,
       messages,
       response_format: format, // le serveur n’écrit que du JSON qui suit le schéma demandé

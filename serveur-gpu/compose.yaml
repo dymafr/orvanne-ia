@@ -7,6 +7,9 @@ services:
       - --revision=d2ff65a33fc5f72d77a65a2bc366feefd44ca320
       - --served-model-name=ministral-3-8b
       - --max-model-len=8192
+      # Les appels d’outils : ces deux options vont ensemble
+      - --enable-auto-tool-choice
+      - --tool-call-parser=mistral
     environment:
       VLLM_API_KEY: ${VLLM_API_KEY:?}
       VLLM_NO_USAGE_STATS: "1"

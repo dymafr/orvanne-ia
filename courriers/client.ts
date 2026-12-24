@@ -18,6 +18,11 @@ export const client = new OpenAI({
 
 export const modele = variable("COURRIERS_MODELE");
 
+// Granite réfléchirait avant de répondre : ce champ l’en empêche.
+// Ministral ne réfléchit pas, et vLLM le refuse : COURRIERS_REFLEXION vide le retire.
+const sansReflexion = { reasoning_effort: "none" } as const;
+export const REFLEXION = process.env.COURRIERS_REFLEXION === "" ? {} : sansReflexion;
+
 /** Le serveur ne propose pas le modèle demandé ; le message donne ceux qu’il propose. */
 export class ModeleAbsent extends Error {}
 
@@ -30,7 +35,7 @@ export async function chauffer(signal: AbortSignal): Promise<number> {
   // Une requête d’un seul jeton charge le modèle.
   const debut = performance.now();
   await client.chat.completions.create(
-    { model: modele, reasoning_effort: "none", max_completion_tokens: 1, messages: [{ role: "user", content: "Bonjour" }] },
+    { model: modele, ...REFLEXION, max_completion_tokens: 1, messages: [{ role: "user", content: "Bonjour" }] },
     { timeout: 240_000, signal }, // un chargement à froid peut prendre plusieurs minutes
   );
   return performance.now() - debut;

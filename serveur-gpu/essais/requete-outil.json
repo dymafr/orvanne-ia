@@ -1,0 +1,25 @@
+{
+  "model": "ministral-3-8b",
+  "temperature": 0,
+  "max_completion_tokens": 400,
+  "messages": [
+    { "role": "system", "content": "Tu es l'assistant des conseillers d'Orvanne, une mutuelle santé. Réponds en français, en trois phrases au plus." },
+    { "role": "user", "content": "Quelle est la formule d'Anne Laurent, dossier 18204 ?" }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "dossier_adherent",
+        "description": "Lit le dossier de l'adhérent dans le SI d'Orvanne : nom, formule, statut et date d'effet du contrat, date d'adhésion. À appeler quand la question porte sur la formule, le contrat ou l'ancienneté de l'adhérent.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "numero": { "type": "integer", "minimum": 1, "maximum": 999999, "description": "Numéro du dossier de l'adhérent ouvert par le conseiller" }
+          },
+          "required": ["numero"]
+        }
+      }
+    }
+  ]
+}

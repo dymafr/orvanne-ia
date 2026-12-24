@@ -28,7 +28,7 @@ export function creerOutil<S extends z.ZodObject>(outil: {
   return {
     definition: {
       type: "function",
-      function: { name: outil.nom, description: outil.description, parameters: z.toJSONSchema(outil.schema) },
+      function: { name: outil.nom, description: outil.description, strict: true, parameters: z.toJSONSchema(outil.schema) },
     },
     async executer(argumentsTexte, contexte) {
       let brut: unknown;

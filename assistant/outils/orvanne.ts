@@ -18,10 +18,17 @@ export function retenir(exposes: Tool[]): Tool[] {
   });
 }
 
+/** strict : vLLM tient les arguments dans le schéma, jeton par jeton. Seulement si tous les champs sont requis. */
+const estStrict = ({ properties = {}, required = [] }: Tool["inputSchema"]) =>
+  Object.keys(properties).every((champ) => required.includes(champ));
+
 /** Traduit un outil MCP pour la boucle : sa définition, au format du modèle, et son exécution, par le serveur. */
 export function traduire({ name, description, inputSchema }: Tool, appeler = appelerOutil, garder = proteger): Outil {
   return {
-    definition: { type: "function", function: { name, description, parameters: inputSchema } },
+    definition: {
+      type: "function",
+      function: { name, description, strict: estStrict(inputSchema), parameters: inputSchema },
+    },
     async executer(argumentsTexte, { dossierOuvert, signes, signal }) {
       let args;
       try {
