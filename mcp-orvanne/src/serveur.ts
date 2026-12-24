@@ -4,6 +4,8 @@ import http from "node:http";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { hostHeaderValidation, originValidation, toNodeHandler } from "@modelcontextprotocol/node";
 
+import { APPELANT, accesPermis } from "./acces.ts";
+import { avecJournal } from "./journal.ts";
 import { enregistrerDossier } from "./outils/dossier.ts";
 import { enregistrerRemboursements } from "./outils/remboursements.ts";
 
@@ -18,7 +20,7 @@ function creerServeur() {
 }
 
 // La révision 2026-07-28, et elle seule : un client d’une révision plus ancienne est refusé.
-const gestionnaire = toNodeHandler(createMcpHandler(creerServeur, { legacy: "reject" }));
+const gestionnaire = toNodeHandler(avecJournal(createMcpHandler(creerServeur, { legacy: "reject" }), APPELANT));
 
 // Le gestionnaire du SDK ne vérifie ni Host ni Origin : les gardes passent avant lui.
 // Host : les noms qui mènent au serveur, depuis le poste (localhost) ou depuis un autre service (mcp-orvanne).
@@ -29,6 +31,8 @@ const origineConnue = originValidation(["localhost", "127.0.0.1"]);
 const serveurHttp = http.createServer((requete, reponse) => {
   // Une garde qui refuse a déjà répondu 403.
   if (!hoteConnu(requete, reponse) || !origineConnue(requete, reponse)) return;
+  // Puis le jeton et la limite de débit : 401 ou 429, déjà répondus eux aussi.
+  if (!accesPermis(requete, reponse)) return;
   if (requete.url !== "/mcp") {
     reponse.writeHead(404).end();
     return;

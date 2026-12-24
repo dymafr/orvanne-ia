@@ -3,6 +3,8 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 
 if (!process.env.MCP_ORVANNE_URL) throw new Error("Variable MCP_ORVANNE_URL absente : copiez .env.example en .env");
 const ADRESSE = new URL(process.env.MCP_ORVANNE_URL);
+const JETON = process.env.MCP_ORVANNE_JETON;
+if (!JETON) throw new Error("Variable MCP_ORVANNE_JETON absente : voir .env.example");
 
 // Le SDK attend soixante secondes par défaut. Dix suffisent, et dépassent les cinq que le serveur laisse au SI : sa
 // phrase d’erreur a le temps d’arriver.
@@ -14,7 +16,9 @@ async function connecter(): Promise<Client> {
     { name: "assistant-orvanne", version: "1.0.0" },
     { versionNegotiation: { mode: { pin: "2026-07-28" } } }, // la révision du serveur, et elle seule
   );
-  await client.connect(new StreamableHTTPClientTransport(ADRESSE), { timeout: DELAI_MS });
+  // Le SDK appelle token() avant chaque requête, et écrit l’en-tête Authorization.
+  const transport = new StreamableHTTPClientTransport(ADRESSE, { authProvider: { token: async () => JETON } });
+  await client.connect(transport, { timeout: DELAI_MS });
   return client;
 }
 

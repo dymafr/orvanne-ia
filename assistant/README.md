@@ -363,6 +363,8 @@ L’assistant n’appelle plus le SI : il est le client du serveur MCP d’Orvan
 - **La liste blanche** : `ACCEPTES`. Un outil ajouté au serveur n’arrive au modèle qu’une fois écrit là.
 - **Le dossier ouvert** : le serveur ne le connaît pas. L’assistant refuse tout autre numéro avant l’appel.
 - **La formule** : `si.ts` la lit par `dossier_adherent`, appelé par le code.
+- **Le jeton d’accès** : `MCP_ORVANNE_JETON`, dans `.env`, le même que dans le `.env` de la racine. Le SDK l’envoie
+  dans l’en-tête `Authorization` de chaque requête.
 
 ```bash
 docker compose up -d --build mcp-orvanne   # à la racine du dépôt ; lance aussi le SI et sa base

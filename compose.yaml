@@ -27,6 +27,7 @@ services:
     build: ./mcp-orvanne
     environment:
       SI_URL: http://si:3000   # le SI, par son nom de service
+      MCP_ORVANNE_JETON:       # la valeur vient de .env, à la racine du dépôt
     ports:
       - "127.0.0.1:3300:3000"  # publié sur le poste seulement
     depends_on:
