@@ -4,6 +4,9 @@ model_list:
     litellm_params:
       model: openai/ministral-3:8b-instruct-2512-q4_K_M
       api_base: http://ollama:11434/v1
+      timeout: 600              # en secondes, sans flux : la réponse entière
+      stream_timeout: 600       # en flux : l’attente de chaque morceau
+      stream_ttft_timeout: 60   # en flux : l’attente du premier morceau
       api_key: ollama   # Ollama l’ignore, mais le client en demande une
 
   - model_name: orvanne-texte-secours
@@ -20,5 +23,18 @@ model_list:
     model_info:
       mode: embedding
 
+router_settings:
+  # Un second essai, puis le secours
+  num_retries: 1
+  # Plus de 3 échecs en 30 secondes : le modèle est mis à l’écart 30 secondes
+  allowed_fails: 3
+  cooldown_time: 30
+  fallbacks:
+    - orvanne-texte: ["orvanne-texte-secours"]
+
+litellm_settings:
+  request_timeout: 600   # le délai des modèles qui n’en écrivent pas
+
 general_settings:
+  health_check_details: false   # /health ne montre ni adresse, ni texte d’erreur
   trusted_proxy_ranges: []   # les clients se connectent directement, sans serveur intermédiaire

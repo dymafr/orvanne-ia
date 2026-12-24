@@ -12,6 +12,8 @@ function variable(nom: string): string {
 export const client = new OpenAI({
   baseURL: variable("OPENAI_BASE_URL"),
   apiKey: variable("OPENAI_API_KEY"),
+  timeout: 180_000, // en flux : le début de la réponse ; assez pour deux essais, puis le secours
+  maxRetries: 0, // la passerelle réessaie déjà, puis passe au secours
 });
 
 export const modeleEmbedding = variable("MODELE_EMBEDDING");

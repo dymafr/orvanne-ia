@@ -78,7 +78,8 @@ node --env-file=.env debit.ts                            # un passage par mise e
 
 Les réglages de la file sont dans `file.ts` (`REGLAGES`). Qui rattrape quoi :
 
-- une coupure brève du serveur : le SDK réessaie deux fois (`maxRetries` de `client.ts`) ;
+- un serveur de modèles arrêté : la passerelle réessaie une fois, puis passe au modèle de secours ; le SDK, lui, ne
+  réessaie plus (`maxRetries: 0` dans `client.ts`) ;
 - un serveur redémarré en quelques minutes : la file réessaie trois fois, après un délai qui double ;
 - une panne plus longue : la tâche finit dans la file `courriers-en-erreur` (gardée 14 jours au plus,
   `retentionSeconds` par défaut) ; une fois la cause réglée, `node --env-file=.env reprendre.ts` la relance,

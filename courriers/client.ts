@@ -12,8 +12,8 @@ function variable(nom: string): string {
 export const client = new OpenAI({
   baseURL: variable("OPENAI_BASE_URL"),
   apiKey: variable("OPENAI_API_KEY"),
-  timeout: 30_000, // en flux : le délai pour recevoir le début de la réponse
-  maxRetries: 2, // serveur injoignable, délai dépassé, erreur 429 ou 5xx : deux nouveaux essais
+  timeout: 180_000, // en flux : le début de la réponse ; assez pour deux essais, puis le secours
+  maxRetries: 0, // la passerelle réessaie déjà, puis passe au secours
 });
 
 export const modele = variable("COURRIERS_MODELE");

@@ -66,7 +66,7 @@ stable :
 | Nom stable | Modèle | Serveur | Qui l’appelle |
 | --- | --- | --- | --- |
 | `orvanne-texte` | Ministral 3 8B | `ollama` | les courriers, l’assistant |
-| `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | personne pour l’instant |
+| `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | la passerelle, quand Ollama ne répond pas |
 | `orvanne-embedding` | EmbeddingGemma 2 | `ollama` | l’assistant |
 
 - Préfixe `openai/` pour les trois : la requête part telle quelle.
@@ -94,3 +94,32 @@ s’affiche une seule fois : copiez-la dans `.env`.
 
 Le premier sert au conteneur, le second au programme lancé à la main. La clé
 maîtresse n’entre jamais dans un programme.
+
+## Quand un serveur ne répond pas
+
+```bash
+docker compose --profile serveur-equipe up -d --wait llama-server   # le secours
+```
+
+- **Qui réessaie** : la passerelle, une fois (`num_retries: 1`), puis
+  `orvanne-texte` bascule sur `orvanne-texte-secours`. Les programmes ne
+  réessaient pas (`maxRetries: 0`). La file des courriers garde sa reprise,
+  pour les pannes longues.
+- **Une clé limitée** à certains modèles porte les deux noms, sinon le secours lui
+  est refusé (erreur 500).
+- **Qui a répondu** : l’en-tête `x-litellm-attempted-fallbacks`. Zéro, le modèle
+  prévu ; un, le secours. `bash passerelle/qui-repond.sh` le montre. Ne lisez pas
+  le champ `model` de la réponse.
+- **Les délais** : `stream_ttft_timeout` reste plus long que le chargement du
+  modèle à froid. Plus court, la première requête part au secours, sans erreur.
+- **`orvanne-embedding` n’a pas de secours** : Ollama arrêté, l’assistant ne
+  cherche plus. Un autre modèle donnerait d’autres vecteurs ; il faudrait le
+  même, sur un second serveur.
+- **Une réponse coupée en plein flux** n’est pas rattrapée : le programme reçoit
+  une erreur.
+- **Jamais de `rpm`** sur Ollama : la passerelle refuserait la seconde requête
+  (429) et l’enverrait au secours, au lieu de la laisser attendre.
+- **Jamais de secours en ligne**, ni de secours qui n’a pas passé le jeu d’essai.
+
+`GET /health` envoie une vraie requête à chaque modèle, et les charge : à lancer
+à la main. Pour savoir si la passerelle est prête, c’est `/health/readiness`.
