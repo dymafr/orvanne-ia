@@ -1,0 +1,22 @@
+/* Le panneau de l’assistant */
+.assistant { background: #fff; border: 1px solid var(--filet); border-radius: 8px; padding: 26px 30px; display: flex; flex-direction: column; min-height: 0; }
+#echanges { flex: 1; overflow: auto; }
+.echange { margin-bottom: 26px; }
+.question { margin: 0 0 12px; padding: 10px 16px; background: var(--fond); border-radius: 8px; font-weight: 600; }
+.outils { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; }
+.outils li { border: 1px solid var(--filet); border-radius: 999px; padding: 2px 14px; font-size: 16px; color: var(--pale); }
+.reponse { margin: 0; line-height: 1.55; white-space: pre-wrap; } /* les retours à la ligne du modèle restent */
+.citation { color: var(--accent); font-weight: 700; }
+.introuvable { color: var(--alerte); background: var(--alerte-fond); border-radius: 4px; padding: 0 4px; }
+.echange h3 { margin: 16px 0 6px; font-size: 16px; color: var(--pale); }
+.sources { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
+.sources li:target { background: var(--alerte-fond); }
+.erreur { color: var(--erreur); }
+.signalement { margin: 12px 0 0; padding: 10px 16px; background: var(--alerte-fond); color: var(--alerte); border-radius: 8px; }
+.outils .echec { color: var(--erreur); }
+#etat { margin: 10px 0; min-height: 1.4em; color: var(--pale); font-size: 16px; }
+#poser { display: grid; gap: 8px; }
+#poser label { color: var(--pale); font-size: 16px; }
+#poser textarea { resize: none; width: 100%; }
+.boutons { display: flex; justify-content: flex-end; gap: 12px; }
+#arreter:not(:disabled) { background: #fff; color: var(--accent); }

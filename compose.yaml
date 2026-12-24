@@ -120,6 +120,22 @@ services:
       mcp-orvanne:
         condition: service_started
 
+  # L’application des conseillers : la fiche de l’adhérent, et le panneau de l’assistant
+  application:
+    build: ./si-orvanne/application
+    environment:
+      SI_URL: http://si:3000
+      ASSISTANT_URL: http://assistant:3000
+      ASSISTANT_JETON:   # le même : seule l’application le détient, jamais la page
+      APPLICATION_CONSEILLER: lea.marchal
+    volumes:
+      - application-traces:/app/traces
+    ports:
+      - "127.0.0.1:3500:3000"
+    depends_on:
+      - si
+      - assistant
+
   # Ollama, le serveur des modèles, sur la carte graphique
   ollama:
     image: ollama/ollama
@@ -166,6 +182,7 @@ volumes:
   courriers-rapports:
   courriers-journal:
   assistant-donnees:
+  application-traces:
   # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
   modeles:
     name: ollama-ia-locale

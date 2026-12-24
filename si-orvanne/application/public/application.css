@@ -1,0 +1,36 @@
+/* L’application des conseillers : sobre, lisible, sans police à télécharger (mêmes choix que l’écran de relecture). */
+:root {
+  --encre: #1f2937; --pale: #6b7280; --filet: #d1d5db; --fond: #f3f4f6; --accent: #1d4ed8;
+  --alerte: #92400e; --alerte-fond: #fef3c7; --ok: #166534; --ok-fond: #dcfce7; --erreur: #b91c1c;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px; color: var(--encre); background: var(--fond);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--filet); }
+header a { color: var(--encre); font-weight: 700; text-decoration: none; }
+.qui { color: var(--pale); }
+main { padding: 24px 32px; }
+h1 { margin: 0 0 20px; font-size: 28px; }
+h2 { margin: 0 0 14px; font-size: 21px; }
+.numero { color: var(--pale); font-weight: 400; margin-left: 10px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--filet); }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--filet); }
+th { font-size: 15px; color: var(--pale); }
+.n { text-align: right; white-space: nowrap; }
+.fort { font-weight: 700; }
+td a { color: var(--accent); font-weight: 700; }
+input, textarea { font: inherit; padding: 8px 12px; border: 1px solid var(--filet); border-radius: 6px; color: var(--encre); background: #fff; }
+input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+button { font: inherit; font-weight: 600; padding: 9px 22px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { background: #fff; color: var(--pale); border-color: var(--filet); cursor: default; }
+.recherche { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; }
+.recherche input { width: 380px; }
+.deux { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; height: calc(100vh - 110px); }
+.fiche { background: #fff; border: 1px solid var(--filet); border-radius: 8px; padding: 26px 30px; overflow: auto; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; margin: 0 0 30px; }
+dt { color: var(--pale); font-size: 15px; }
+dd { margin: 4px 0 0; font-weight: 600; }
+.statut { border-radius: 6px; padding: 2px 10px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.statut.actif { background: var(--ok-fond); color: var(--ok); }
+.statut.cours, .statut.autre { background: var(--alerte-fond); color: var(--alerte); }

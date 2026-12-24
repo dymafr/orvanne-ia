@@ -1,0 +1,22 @@
+{
+  "name": "application-conseillers",
+  "private": true,
+  "description": "L’application des conseillers d’Orvanne : la fiche de l’adhérent, sur des données fictives",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "start": "node src/serveur.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
