@@ -2,16 +2,17 @@
 model_list:
   - model_name: orvanne-texte
     litellm_params:
-      model: openai/ministral-3:8b-instruct-2512-q4_K_M
-      api_base: http://ollama:11434/v1
-      timeout: 600              # en secondes, sans flux : la réponse entière
-      stream_timeout: 600       # en flux : l’attente de chaque morceau
-      stream_ttft_timeout: 60   # en flux : l’attente du premier morceau
-      api_key: ollama   # Ollama l’ignore, mais le client en demande une
+      model: openai/ministral-3-8b         # le nom annoncé par vLLM
+      api_base: os.environ/VLLM_API_BASE   # finit par /v1
+      api_key: os.environ/VLLM_API_KEY
+      timeout: 60                          # en secondes ; au-delà, le secours
+      additional_drop_params: ["reasoning_effort"]   # vLLM le refuse avec Ministral
     model_info:   # le prix de Mistral Small en ligne, en dollars par jeton
       input_cost_per_token: 0.00000015   # 0,15 $ par million de jetons lus
       output_cost_per_token: 0.0000006   # 0,60 $ par million de jetons écrits
       access_groups: ["reste-local"]
+      # Une file pleine n’est pas une panne : ces refus n’écartent pas vLLM
+      allowed_fails_policy: { ServiceUnavailableErrorAllowedFails: 100000 }
 
   - model_name: orvanne-texte-secours
     litellm_params:
@@ -49,6 +50,8 @@ model_list:
 router_settings:
   # Un second essai, puis le secours
   num_retries: 1
+  model_group_retry_policy:   # pas de second essai sur vLLM : le secours tout de suite
+    orvanne-texte: { TimeoutErrorRetries: 0, InternalServerErrorRetries: 0, ServiceUnavailableErrorRetries: 0 }
   # Plus de 3 échecs en 30 secondes : le modèle est mis à l’écart 30 secondes
   allowed_fails: 3
   cooldown_time: 30

@@ -65,8 +65,8 @@ stable :
 
 | Nom stable | Modèle | Serveur | Qui l’appelle |
 | --- | --- | --- | --- |
-| `orvanne-texte` | Ministral 3 8B | `ollama` | les courriers, l’assistant, le chat |
-| `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | la passerelle, quand Ollama ne répond pas |
+| `orvanne-texte` | Ministral 3 8B | vLLM, `serveur-gpu/` | les courriers, l’assistant, le chat |
+| `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | la passerelle, quand vLLM ne répond pas |
 | `orvanne-embedding` | EmbeddingGemma 2 | `ollama` | l’assistant, les documents du chat |
 | `orvanne-lettre` | Mistral Small 3.2 | un hébergeur, hors d’Orvanne | la lettre d’information |
 
@@ -148,8 +148,8 @@ budget relevé dans `equipes.sh`. Limite de débit atteinte : 429, avec l’en-t
 docker compose --profile serveur-equipe up -d --wait llama-server   # le secours
 ```
 
-- **Qui réessaie** : la passerelle, une fois (`num_retries: 1`), puis
-  `orvanne-texte` bascule sur `orvanne-texte-secours`. Les programmes ne
+- **Qui réessaie** : la passerelle, une fois (`num_retries: 1`), sauf devant vLLM :
+  `orvanne-texte` bascule tout de suite sur `orvanne-texte-secours`. Les programmes ne
   réessaient pas (`maxRetries: 0`). La file des courriers garde sa reprise,
   pour les pannes longues.
 - **Une clé limitée** à certains modèles porte les deux noms, sinon le secours lui
@@ -157,8 +157,10 @@ docker compose --profile serveur-equipe up -d --wait llama-server   # le secours
 - **Qui a répondu** : l’en-tête `x-litellm-attempted-fallbacks`. Zéro, le modèle
   prévu ; un, le secours. `bash passerelle/qui-repond.sh` le montre. Ne lisez pas
   le champ `model` de la réponse.
-- **Les délais** : `stream_ttft_timeout` reste plus long que le chargement du
-  modèle à froid. Plus court, la première requête part au secours, sans erreur.
+- **Les délais** : `orvanne-texte` n’a que `timeout`. vLLM garde son modèle
+  chargé : au-delà de 60 secondes sans aucune réponse, la demande part au secours.
+  `stream_timeout` et `stream_ttft_timeout` restent pour les modèles qu’Ollama
+  charge à la demande : remettez-les si `orvanne-texte` revient sur Ollama.
 - **`orvanne-embedding` n’a pas de secours** : Ollama arrêté, l’assistant ne
   cherche plus. Un autre modèle donnerait d’autres vecteurs ; il faudrait le
   même, sur un second serveur.
@@ -396,3 +398,20 @@ Le filet a des trous : un motif de santé écrit en toutes lettres, une personne
 e-mail interne, un IBAN ou une carte mal recopiés passent. Il n’autorise rien : `politique.md` décide de ce qui sort.
 
 LiteLLM ignore un filet mal écrit et démarre sans lui : seul `verifier-filet.sh` le dit.
+
+## Le serveur GPU
+
+`orvanne-texte` mène à vLLM (`serveur-gpu/`), `orvanne-texte-secours` à llama-server, et `orvanne-embedding` reste sur Ollama.
+
+```bash
+ssh -f -N -L 8000:127.0.0.1:8000 serveur-gpu   # le tunnel, avant la passerelle
+docker compose up -d --force-recreate --wait passerelle
+```
+
+- Sous Linux, le conteneur ne joint pas un tunnel ouvert sur `127.0.0.1` : ouvrez-le sur l’adresse du pont de Docker,
+  `-L 172.17.0.1:8000:127.0.0.1:8000`.
+- Qui a répondu ? Les en-têtes `x-litellm-model-group` et `x-litellm-attempted-fallbacks` le disent. Vérifiez-les après
+  chaque changement : si vLLM refuse les demandes, le secours répond à sa place, avec un code 200.
+- Une file pleine (503) n’est pas une panne : grâce à `allowed_fails_policy`, ces refus ne mettent pas vLLM à
+  l’écart. S’ils sont fréquents, la borne est trop basse, ou la carte trop petite.
+- Le secours s’essaie pour de vrai, une fois par mois : `docker compose stop vllm` sur le serveur, puis une demande.

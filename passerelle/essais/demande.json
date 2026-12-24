@@ -1,0 +1,9 @@
+{
+  "model": "orvanne-texte",
+  "reasoning_effort": "none",
+  "temperature": 0,
+  "max_completion_tokens": 80,
+  "messages": [
+    { "role": "user", "content": "En une phrase courte : à quoi sert le tiers payant ?" }
+  ]
+}

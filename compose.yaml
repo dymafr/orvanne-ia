@@ -206,6 +206,8 @@ services:
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
       LLAMA_API_KEY: ${LLAMA_API_KEY:?à générer dans .env}
+      VLLM_API_BASE: ${VLLM_API_BASE:?à copier depuis .env.example}
+      VLLM_API_KEY: ${VLLM_API_KEY:?à copier depuis serveur-gpu/.env}
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?à générer dans .env}   # la clé d’administration
       LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?à générer dans .env}       # chiffre les identifiants gardés en base ; ne change jamais
       DATABASE_URL: postgresql://litellm:${PASSERELLE_BASE_MOT_DE_PASSE}@passerelle-base:5432/litellm
@@ -226,6 +228,8 @@ services:
       LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?à générer dans .env}
     volumes:
       - ./passerelle/config.yaml:/app/config.yaml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # le poste, vu du conteneur
     ports:
       - "127.0.0.1:4000:4000"
     depends_on:
