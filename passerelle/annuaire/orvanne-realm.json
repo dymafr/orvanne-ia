@@ -1,0 +1,137 @@
+{
+  "realm": "orvanne",
+  "displayName": "Orvanne",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["fr"],
+  "defaultLocale": "fr",
+  "roles": {
+    "client": {
+      "chat": [
+        { "name": "chat-utilisateur", "description": "Ouvre le chat" },
+        { "name": "chat-admin", "description": "Administre le chat" }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "name": "salaries",
+      "clientRoles": { "chat": ["chat-utilisateur"] }
+    },
+    { "name": "gestionnaires" },
+    { "name": "conseillers" },
+    { "name": "service-informatique" },
+    { "name": "communication" }
+  ],
+  "defaultGroups": ["/salaries"],
+  "clients": [
+    {
+      "clientId": "chat",
+      "name": "Chat d’Orvanne",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${CHAT_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": false,
+      "redirectUris": ["${CHAT_ADRESSE}/oauth/oidc/callback"],
+      "webOrigins": ["${CHAT_ADRESSE}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${CHAT_ADRESSE}/auth",
+        "backchannel.logout.url": "http://chat:8080/oauth/backchannel-logout",
+        "backchannel.logout.session.required": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-client-role-mapper",
+          "config": {
+            "usermodel.clientRoleMapping.clientId": "chat",
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "claire",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "claire@orvanne.invalid",
+      "firstName": "Claire",
+      "lastName": "Vasseur",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${CLAIRE_MOT_DE_PASSE}",
+          "temporary": false
+        }
+      ],
+      "groups": ["/salaries", "/service-informatique"],
+      "clientRoles": { "chat": ["chat-admin"] }
+    },
+    {
+      "username": "sophie",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "sophie@orvanne.invalid",
+      "firstName": "Sophie",
+      "lastName": "Delmas",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${SOPHIE_MOT_DE_PASSE}",
+          "temporary": false
+        }
+      ],
+      "groups": ["/salaries", "/gestionnaires"]
+    },
+    {
+      "username": "karim",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "karim@orvanne.invalid",
+      "firstName": "Karim",
+      "lastName": "Haddad",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KARIM_MOT_DE_PASSE}",
+          "temporary": false
+        }
+      ],
+      "groups": ["/salaries", "/conseillers"]
+    },
+    {
+      "username": "lea",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "lea@orvanne.invalid",
+      "firstName": "Léa",
+      "lastName": "Caron",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${LEA_MOT_DE_PASSE}",
+          "temporary": false
+        }
+      ],
+      "groups": ["/salaries", "/communication"]
+    }
+  ]
+}

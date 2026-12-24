@@ -274,3 +274,26 @@ Les derniers appels reçus par la passerelle, clé par clé :
 ```bash
 docker compose exec -T passerelle-base psql -U litellm -d litellm < passerelle/derniers-appels.sql
 ```
+
+## Se connecter avec l’annuaire
+
+Keycloak et sa base sont dans `chat.yaml`. Le domaine `orvanne` (le client
+`chat`, les rôles, les groupes, quatre comptes d’essai) est décrit dans
+`annuaire/orvanne-realm.json`, sans aucun secret. Les valeurs, une seule fois,
+dans le `.env` :
+
+```bash
+echo "ANNUAIRE_ADRESSE=http://localhost:3800" >> .env
+for nom in KC_BOOTSTRAP_ADMIN_PASSWORD ANNUAIRE_BASE_MOT_DE_PASSE CHAT_CLIENT_SECRET \
+  CLAIRE_MOT_DE_PASSE SOPHIE_MOT_DE_PASSE KARIM_MOT_DE_PASSE LEA_MOT_DE_PASSE; do
+  echo "$nom=$(openssl rand -hex 32)" >> .env
+done
+docker compose up -d --wait annuaire   # la première fois, comptez une minute
+docker compose up -d chat              # relancé avec ses nouveaux réglages
+```
+
+- L’annuaire est sur http://localhost:3800, sa console sur `/admin` (utilisateur : `admin`).
+- Le fichier du domaine n’est lu qu’une fois. Ensuite, un domaine déjà présent
+  n’est plus importé : changez-le dans la console, et reportez-le dans le fichier.
+- Le compte de secours se connecte sur http://localhost:3700/auth?form=1.
+- En HTTP, ces deux adresses ne servent que sur votre poste.

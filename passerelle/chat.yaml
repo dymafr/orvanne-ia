@@ -1,4 +1,4 @@
-# Le chat d’Orvanne : Open WebUI, et sa base. Inclus par le compose.yaml de la racine.
+# Le chat d’Orvanne et son annuaire, chacun avec sa base. Inclus par le compose.yaml de la racine.
 services:
   # La base du chat : les comptes, les conversations
   chat-base:
@@ -41,6 +41,25 @@ services:
       WEBUI_ADMIN_EMAIL: secours@orvanne.invalid
       WEBUI_ADMIN_PASSWORD: ${WEBUI_ADMIN_PASSWORD:?à générer dans .env}
       ENABLE_SIGNUP: "false"               # personne ne s’inscrit tout seul
+      # L’annuaire : on se connecte chez lui, pas ici
+      ENABLE_LOGIN_FORM: "false"           # le secours passe par /auth?form=1
+      ENABLE_OAUTH_SIGNUP: "true"          # le compte se crée à la première connexion
+      OAUTH_PROVIDER_NAME: l’annuaire d’Orvanne
+      OPENID_PROVIDER_URL: http://annuaire:8080/realms/orvanne/.well-known/openid-configuration
+      OPENID_REDIRECT_URI: ${CHAT_ADRESSE}/oauth/oidc/callback
+      OAUTH_CLIENT_ID: chat
+      OAUTH_CLIENT_SECRET: ${CHAT_CLIENT_SECRET:?à générer dans .env}
+      OAUTH_CODE_CHALLENGE_METHOD: S256
+      ENABLE_OAUTH_ID_TOKEN_COOKIE: "false"
+      # Les rôles, relus à chaque connexion
+      ENABLE_OAUTH_ROLE_MANAGEMENT: "true"
+      OAUTH_ROLES_CLAIM: roles
+      OAUTH_ALLOWED_ROLES: chat-utilisateur
+      OAUTH_ADMIN_ROLES: chat-admin
+      # La sortie
+      WEBUI_AUTH_SIGNOUT_REDIRECT_URL: ${CHAT_ADRESSE}/auth
+      ENABLE_OAUTH_BACKCHANNEL_LOGOUT: "true"
+      BROWSER_SESSION_MAX_AGE: 12h
       # La passerelle, et aucun autre serveur de modèles
       ENABLE_OLLAMA_API: "false"
       OPENAI_API_BASE_URLS: http://passerelle:4000/v1
@@ -62,6 +81,59 @@ services:
       # Qui a fait quoi, sans le contenu
       AUDIT_LOG_LEVEL: METADATA
 
+  # La base de l’annuaire : Keycloak prend en charge PostgreSQL jusqu’à la version 18
+  annuaire-base:
+    image: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+    environment:
+      POSTGRES_USER: annuaire
+      POSTGRES_PASSWORD: ${ANNUAIRE_BASE_MOT_DE_PASSE:?à générer dans .env}
+      POSTGRES_DB: annuaire
+    volumes:
+      - annuaire-base-donnees:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "annuaire", "-d", "annuaire"]
+      interval: 5s
+
+  # L’annuaire : le mode start, celui de la production, et le domaine importé au premier démarrage
+  annuaire:
+    image: quay.io/keycloak/keycloak:26.8.4@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17
+    command: ["start", "--import-realm"]
+    ports:
+      - "127.0.0.1:3800:8080"
+    volumes:
+      - ./annuaire:/opt/keycloak/data/import:ro
+    depends_on:
+      annuaire-base:
+        condition: service_healthy
+    environment:
+      # Sa base
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://annuaire-base:5432/annuaire
+      KC_DB_USERNAME: annuaire
+      KC_DB_PASSWORD: ${ANNUAIRE_BASE_MOT_DE_PASSE}
+      # Son adresse, telle que le navigateur la voit ; le chat, lui, passe par le réseau de Compose
+      KC_HOSTNAME: ${ANNUAIRE_ADRESSE:?à écrire dans .env}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"              # sur votre poste seulement ; ailleurs, HTTPS
+      KC_HEALTH_ENABLED: "true"
+      # Le compte qui administre l’annuaire
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?à générer dans .env}
+      # Lues par annuaire/orvanne-realm.json au premier démarrage
+      CHAT_ADRESSE: ${CHAT_ADRESSE}
+      CHAT_CLIENT_SECRET: ${CHAT_CLIENT_SECRET}
+      CLAIRE_MOT_DE_PASSE: ${CLAIRE_MOT_DE_PASSE:?à générer dans .env}
+      SOPHIE_MOT_DE_PASSE: ${SOPHIE_MOT_DE_PASSE:?à générer dans .env}
+      KARIM_MOT_DE_PASSE: ${KARIM_MOT_DE_PASSE:?à générer dans .env}
+      LEA_MOT_DE_PASSE: ${LEA_MOT_DE_PASSE:?à générer dans .env}
+    healthcheck:
+      test: ["CMD", "bash", "-c", "{ printf 'HEAD /health/ready HTTP/1.0\\r\\n\\r\\n' >&0; grep 'HTTP/1.0 200'; } 0<>/dev/tcp/localhost/9000"]
+      interval: 5s
+      start_period: 180s
+    mem_limit: 1g                          # Java en prendrait bien plus
+    memswap_limit: 1g
+
 volumes:
+  annuaire-base-donnees:
   chat-base-donnees:
   chat-donnees:
