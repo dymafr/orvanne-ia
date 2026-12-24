@@ -1,0 +1,20 @@
+# La passerelle d’essai : les mêmes noms qu’en production, mais vLLM derrière, et une doublure pour secours.
+model_list:
+  - model_name: orvanne-texte
+    litellm_params:
+      model: openai/ministral-3-8b
+      api_base: os.environ/VLLM_API_BASE
+      api_key: os.environ/VLLM_API_KEY
+      timeout: 60
+  - model_name: orvanne-texte-secours
+    litellm_params:
+      model: openai/doublure
+      api_base: http://doublure:8080/v1
+      api_key: sans-objet
+
+router_settings:
+  num_retries: 1
+  model_group_retry_policy:   # pas de second essai sur vLLM : le secours tout de suite
+    orvanne-texte: { TimeoutErrorRetries: 0, InternalServerErrorRetries: 0, ServiceUnavailableErrorRetries: 0 }
+  fallbacks:
+    - orvanne-texte: ["orvanne-texte-secours"]

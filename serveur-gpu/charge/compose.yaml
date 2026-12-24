@@ -1,0 +1,40 @@
+# L’essai de charge, sur le poste : une passerelle à part et k6. La passerelle d’Orvanne, elle, n’est pas touchée.
+name: essai-de-charge
+services:
+  passerelle-essai:
+    image: ghcr.io/berriai/litellm:v1.114.2@sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${CLE_ESSAI:?à générer dans charge/.env}   # une clé d’essai, sans limite de débit
+      VLLM_API_BASE: http://host.docker.internal:8000/v1             # le tunnel ouvert sur le poste
+      VLLM_API_KEY: ${VLLM_API_KEY:?à copier depuis serveur-gpu/.env}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      LITELLM_TELEMETRY_DISABLED: "true"
+      LITELLM_DISABLE_NO_REDIS_WARNING: "true"
+    volumes:
+      - ./passerelle.yaml:/app/config.yaml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/readiness')"]
+      interval: 5s
+    depends_on:
+      - doublure
+
+  # La doublure du secours : une phrase fixe, tout de suite. On compte ce qui déborde, sans fatiguer le vrai secours.
+  doublure:
+    image: node:26-bookworm-slim
+    init: true
+    command: ["node", "/app/serveur.ts"]
+    volumes:
+      - ../../passerelle/faux-hebergeur:/app:ro
+
+  k6:
+    image: grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276
+    profiles: ["k6"]   # lancé à la demande, par docker compose run
+    environment:
+      CLE_ESSAI: ${CLE_ESSAI:?à générer dans charge/.env}
+    working_dir: /orvanne/serveur-gpu/charge
+    volumes:
+      - .:/orvanne/serveur-gpu/charge:ro
+      - ../../documents:/orvanne/documents:ro

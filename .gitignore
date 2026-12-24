@@ -33,3 +33,7 @@ passerelle/lettre/brouillon.md
 serveur-gpu/*bits.txt
 serveur-gpu/compression/.venv/
 serveur-gpu/compression/granite-*/
+
+# Les relevés des tests de charge
+serveur-gpu/charge/resultats/
+serveur-gpu/banc.txt
