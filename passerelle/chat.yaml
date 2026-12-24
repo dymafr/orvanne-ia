@@ -1,0 +1,67 @@
+# Le chat d’Orvanne : Open WebUI, et sa base. Inclus par le compose.yaml de la racine.
+services:
+  # La base du chat : les comptes, les conversations
+  chat-base:
+    image: pgvector/pgvector:pg19   # la même image que la base de l’assistant
+    environment:
+      POSTGRES_USER: chat
+      POSTGRES_PASSWORD: ${CHAT_BASE_MOT_DE_PASSE:?à générer dans .env}
+      POSTGRES_DB: chat
+    volumes:
+      - chat-base-donnees:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "chat", "-d", "chat"]
+      interval: 5s
+
+  # Le chat : une version, et l’empreinte de son image
+  chat:
+    image: ghcr.io/open-webui/open-webui:v0.14.3@sha256:49abb55aed2a250949a39c37078a997b8ab3df6a4dee1affc3e52f706349d076
+    ports:
+      - "127.0.0.1:3700:8080"
+    volumes:
+      - chat-donnees:/app/backend/data
+    depends_on:
+      chat-base:
+        condition: service_healthy
+    healthcheck:
+      interval: 5s         # le test est déjà dans l’image
+      start_period: 180s   # le temps de créer ses tables, au premier démarrage
+    environment:
+      # Son adresse, telle que le navigateur la voit
+      WEBUI_URL: ${CHAT_ADRESSE:?à écrire dans .env}
+      CORS_ALLOW_ORIGIN: ${CHAT_ADRESSE}   # cette adresse, et aucune autre
+      DEFAULT_LOCALE: fr-FR
+      # Sa base, et la clé qui signe les sessions
+      DATABASE_URL: postgresql://chat:${CHAT_BASE_MOT_DE_PASSE}@chat-base:5432/chat
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?à générer dans .env}
+      # Ce fichier décide des réglages, pas la base
+      ENABLE_PERSISTENT_CONFIG: "False"
+      # Le compte de secours, créé avant la première ouverture
+      WEBUI_ADMIN_NAME: Secours
+      WEBUI_ADMIN_EMAIL: secours@orvanne.invalid
+      WEBUI_ADMIN_PASSWORD: ${WEBUI_ADMIN_PASSWORD:?à générer dans .env}
+      ENABLE_SIGNUP: "false"               # personne ne s’inscrit tout seul
+      # La passerelle, et aucun autre serveur de modèles
+      ENABLE_OLLAMA_API: "false"
+      OPENAI_API_BASE_URLS: http://passerelle:4000/v1
+      OPENAI_API_KEYS: ${CLE_CHAT}         # écrite par passerelle/cle-chat.sh
+      # Moins d’appels par message
+      ENABLE_TAGS_GENERATION: "false"
+      ENABLE_FOLLOW_UP_GENERATION: "false"
+      # Un fichier joint est lu d’office, et aucun outil n’est joint à la question
+      DEFAULT_MODEL_METADATA: '{"capabilities":{"file_context":true,"builtin_tools":false}}'
+      # Ce qui est fermé
+      OFFLINE_MODE: "true"
+      ENABLE_COMMUNITY_SHARING: "false"
+      ENABLE_PLUGINS: "false"
+      ENABLE_CODE_EXECUTION: "false"
+      ENABLE_CODE_INTERPRETER: "false"
+      USER_PERMISSIONS_CHAT_WEB_UPLOAD: "false"
+      ENABLE_ADMIN_CHAT_ACCESS: "false"
+      ENABLE_ADMIN_EXPORT: "false"
+      # Qui a fait quoi, sans le contenu
+      AUDIT_LOG_LEVEL: METADATA
+
+volumes:
+  chat-base-donnees:
+  chat-donnees:

@@ -4,6 +4,7 @@
 # L’outil de traces, dans son propre fichier
 include:
   - passerelle/traces.yaml
+  - passerelle/chat.yaml   # le chat et sa base
 
 services:
   # La base de données du SI

@@ -65,7 +65,7 @@ stable :
 
 | Nom stable | Modèle | Serveur | Qui l’appelle |
 | --- | --- | --- | --- |
-| `orvanne-texte` | Ministral 3 8B | `ollama` | les courriers, l’assistant |
+| `orvanne-texte` | Ministral 3 8B | `ollama` | les courriers, l’assistant, le chat |
 | `orvanne-texte-secours` | Granite 4.2 8B | `llama-server` | la passerelle, quand Ollama ne répond pas |
 | `orvanne-embedding` | EmbeddingGemma 2 | `ollama` | l’assistant |
 
@@ -92,6 +92,7 @@ modèles, budget du mois, limite de la clé `assistant`. Il lui faut `curl` et `
 | `gestionnaires` | `orvanne-texte`, `orvanne-texte-secours` | `courriers` | les courriers |
 | `conseillers` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `assistant` | l’assistant |
 | `service-informatique` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `essais` | les essais de Claire |
+| `service-informatique` | `orvanne-texte`, `orvanne-texte-secours` (liste de la clé) | `chat` | le chat |
 
 - Une clé par application, créée comme **compte de service** : elle appartient à
   l’équipe, pas à une personne.
@@ -104,6 +105,7 @@ modèles, budget du mois, limite de la clé `assistant`. Il lui faut `curl` et `
 | --- | --- | --- |
 | `courriers` | `CLE_COURRIERS` | `courriers/.env`, `OPENAI_API_KEY` |
 | `assistant` | `CLE_ASSISTANT` | `assistant/.env`, `OPENAI_API_KEY` |
+| `chat` | `CLE_CHAT` | aucun : le chat ne tourne qu’en conteneur |
 
 Le premier sert au conteneur, le second au programme lancé à la main. La clé
 maîtresse n’entre jamais dans un programme.
@@ -237,3 +239,38 @@ Services arrêtés, les volumes `traces-base-donnees`, `traces-clickhouse-donnee
 et `traces-minio-donnees`, et le fichier `.env`, qui porte les secrets : sans lui,
 Langfuse n’ouvre plus les volumes restaurés.
 `docker compose down -v` efface tout, y compris les données des autres services.
+
+## Ouvrir le chat
+
+Open WebUI et sa base sont dans `chat.yaml`, inclus par le `compose.yaml` de la
+racine. Leurs valeurs, une seule fois, dans le `.env` :
+
+```bash
+echo "CHAT_ADRESSE=http://localhost:3700" >> .env
+echo "WEBUI_SECRET_KEY=$(openssl rand -hex 32)" >> .env
+echo "WEBUI_ADMIN_PASSWORD=$(openssl rand -hex 32)" >> .env
+echo "CHAT_BASE_MOT_DE_PASSE=$(openssl rand -hex 32)" >> .env
+```
+
+Puis, passerelle lancée et équipes créées :
+
+```bash
+bash passerelle/cle-chat.sh    # crée la clé « chat » et l’écrit dans le .env
+docker compose up -d chat      # le chat et sa base
+```
+
+Le chat est sur http://localhost:3700, pour votre poste seulement. Le compte de
+secours est `secours@orvanne.invalid`, son mot de passe est `WEBUI_ADMIN_PASSWORD`.
+
+- Les réglages se changent dans `chat.yaml`, jamais à l’écran : un réglage changé
+  à l’écran disparaît au redémarrage.
+- `CLE_CHAT` est la seule valeur de `chat.yaml` sans `:?` : tant qu’elle manque,
+  Compose avertit et continue, car il faut lancer la passerelle pour la créer.
+- Le nom et le logo d’Open WebUI restent en place : c’est sa licence.
+- Le chat garde les conversations en clair dans sa base.
+
+Les derniers appels reçus par la passerelle, clé par clé :
+
+```bash
+docker compose exec -T passerelle-base psql -U litellm -d litellm < passerelle/derniers-appels.sql
+```
