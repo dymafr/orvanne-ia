@@ -1,0 +1,251 @@
+# Les services d’Orvanne sur le poste du développeur.
+# Données fictives : rien ici ne vient d’un vrai adhérent.
+
+# L’outil de traces, dans son propre fichier
+include:
+  - passerelle/traces.yaml
+  - passerelle/chat.yaml   # le chat et sa base
+
+services:
+  # La base de données du SI
+  si-base:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: orvanne
+      POSTGRES_PASSWORD: orvanne-poste # base fictive, sur le poste seulement
+      POSTGRES_DB: si
+    volumes:
+      - si-donnees:/var/lib/postgresql
+
+  # L’API du SI, construite depuis le dossier si-orvanne
+  si:
+    build: ./si-orvanne
+    environment:
+      DATABASE_URL: postgres://orvanne:orvanne-poste@si-base:5432/si
+      COURRIERS_DATABASE_URL: postgres://courriers:courriers-poste@courriers-base:5432/courriers
+    ports:
+      - "127.0.0.1:3100:3000"
+    depends_on:
+      - si-base
+      - courriers-base
+
+  # Le serveur MCP d’Orvanne : les outils du SI, en lecture seule, pour l’assistant
+  mcp-orvanne:
+    build: ./mcp-orvanne
+    environment:
+      SI_URL: http://si:3000   # le SI, par son nom de service
+      MCP_ORVANNE_JETON:       # la valeur vient de .env, à la racine du dépôt
+    ports:
+      - "127.0.0.1:3300:3000"  # publié sur le poste seulement
+    depends_on:
+      - si
+
+  # La base des courriers : l’état de chaque courrier et sa fiche
+  courriers-base:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: courriers
+      POSTGRES_PASSWORD: courriers-poste # base fictive, sur le poste seulement
+      POSTGRES_DB: courriers
+    volumes:
+      - courriers-donnees:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "courriers", "-d", "courriers"]
+      interval: 5s # toutes les 5 secondes (30 par défaut)
+
+  # Les migrations de la base des courriers : une fois, puis le conteneur s’arrête
+  courriers-migrations:
+    build: ./courriers
+    command: ["npx", "node-pg-migrate", "up"]
+    environment:
+      DATABASE_URL: postgres://courriers:courriers-poste@courriers-base:5432/courriers
+    depends_on:
+      courriers-base:
+        condition: service_healthy
+
+  # Le traitement de nuit : le travailleur, les horaires, le rapport du matin
+  courriers:
+    build: ./courriers
+    environment:
+      DATABASE_URL: postgres://courriers:courriers-poste@courriers-base:5432/courriers
+      OPENAI_BASE_URL: http://passerelle:4000/v1   # la passerelle, par son nom : localhost serait le conteneur
+      OPENAI_API_KEY: ${CLE_COURRIERS:-}           # sa clé virtuelle ; vide avant sa création
+      COURRIERS_MODELE: orvanne-texte              # un nom stable, jamais celui du modèle
+    volumes:
+      - ./courriers/arrivee:/app/arrivee:ro    # les courriers numérisés, déposés là
+      - courriers-rapports:/app/rapports
+      - courriers-journal:/app/journal
+    restart: unless-stopped
+    stop_grace_period: 210s   # plus que boss.stop (200 s)
+    depends_on:
+      courriers-base:
+        condition: service_healthy
+      courriers-migrations:
+        condition: service_completed_successfully
+      passerelle:
+        condition: service_healthy
+
+  # La base de l’assistant : les documents, leurs passages et leurs vecteurs
+  assistant-base:
+    image: pgvector/pgvector:pg19   # PostgreSQL 19, avec l’extension pgvector installée
+    environment:
+      POSTGRES_USER: assistant
+      POSTGRES_PASSWORD: assistant-poste # base fictive, sur le poste seulement
+      POSTGRES_DB: assistant
+    volumes:
+      - assistant-donnees:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5433:5432"   # 5432 est déjà pris par courriers-base
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "assistant", "-d", "assistant"]
+      interval: 5s # toutes les 5 secondes (30 par défaut)
+
+  # L’API de l’assistant : une question par requête, la réponse en continu
+  assistant:
+    build: ./assistant
+    environment:
+      OPENAI_BASE_URL: http://passerelle:4000/v1
+      OPENAI_API_KEY: ${CLE_ASSISTANT:-}
+      MODELE_EMBEDDING: orvanne-embedding
+      MODELE_REPONSE: orvanne-texte
+      REFLEXION_ASSISTANT: none
+      DATABASE_URL: postgres://assistant:assistant-poste@assistant-base:5432/assistant
+      MCP_ORVANNE_URL: http://mcp-orvanne:3000/mcp
+      RERANKER_URL: http://assistant-reranker:8080
+      # Trois secrets : les valeurs viennent de .env, à la racine du dépôt
+      ASSISTANT_JETON:
+      MCP_ORVANNE_JETON:
+      LLAMA_API_KEY:
+    ports:
+      - "127.0.0.1:3400:3000"  # publié sur le poste seulement
+    stop_grace_period: 150s    # plus que les 120 s laissées à une question (agent.ts)
+    depends_on:
+      assistant-base:
+        condition: service_healthy
+      mcp-orvanne:
+        condition: service_started
+      passerelle:
+        condition: service_healthy
+
+  # L’application des conseillers : la fiche de l’adhérent, et le panneau de l’assistant
+  application:
+    build: ./si-orvanne/application
+    environment:
+      SI_URL: http://si:3000
+      ASSISTANT_URL: http://assistant:3000
+      ASSISTANT_JETON:   # le même : seule l’application le détient, jamais la page
+      APPLICATION_CONSEILLER: lea.marchal
+    volumes:
+      - application-traces:/app/traces
+    ports:
+      - "127.0.0.1:3500:3000"
+    depends_on:
+      - si
+      - assistant
+
+  # Ollama, le serveur des modèles, sur la carte graphique
+  ollama:
+    image: ollama/ollama
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "4096"
+      # Chaque place réserve sa longueur de contexte : 2 places, deux fois la mémoire du cache.
+      # Sur la carte de 8 Go du poste, une seule place et un cache en q8_0 : Ministral tient entier.
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_KV_CACHE_TYPE: q8_0
+      OLLAMA_NO_CLOUD: "1"   # le cloud du serveur coupé : modèles cloud et recherche web relayée
+    gpus: all
+    volumes:
+      - modeles:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+
+  # Le reranker de l’assistant : llama-server, sur le processeur (la carte garde Ministral et l’embedding)
+  assistant-reranker:
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0   # une version épinglée, image sans carte graphique
+    command: -hf ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF --rerank -c 4096
+    environment:
+      - LLAMA_API_KEY   # la valeur vient de .env, à la racine du dépôt
+    volumes:
+      # Le modèle, téléchargé au premier lancement, sans barre de progression
+      - llama-cache:/root/.cache
+    ports:
+      - "127.0.0.1:8081:8080"
+
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1
+    profiles: ["serveur-equipe"]
+    command: -m /models/ibm-granite/granite-4.2-8b-GGUF/granite-4.2-8b-Q4_K_M.gguf -c 8192 -np 2 -ngl all
+    environment:
+      - LLAMA_API_KEY   # la valeur vient de .env
+    gpus: all
+    volumes:
+      - /srv/modeles:/models:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  # La base de la passerelle : ses clés et son journal des appels
+  passerelle-base:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${PASSERELLE_BASE_MOT_DE_PASSE:?à générer dans .env}
+      POSTGRES_DB: litellm
+    volumes:
+      - passerelle-donnees:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "litellm", "-d", "litellm"]
+      interval: 5s
+
+  # La passerelle IA, LiteLLM : une version, et l’empreinte de son image
+  passerelle:
+    image: ghcr.io/berriai/litellm:v1.115.0@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LLAMA_API_KEY: ${LLAMA_API_KEY:?à générer dans .env}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?à générer dans .env}   # la clé d’administration
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?à générer dans .env}       # chiffre les identifiants gardés en base ; ne change jamais
+      DATABASE_URL: postgresql://litellm:${PASSERELLE_BASE_MOT_DE_PASSE}@passerelle-base:5432/litellm
+      UI_USERNAME: admin                          # l’interface d’administration
+      UI_PASSWORD: ${UI_PASSWORD:?à générer dans .env}
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"        # les tarifs livrés dans l’image, sans appel à GitHub
+      LITELLM_TELEMETRY_DISABLED: "true"          # la télémétrie, éteinte et verrouillée
+      LITELLM_DISABLE_NO_REDIS_WARNING: "true"    # une seule instance : pas de Redis
+      LITELLM_LOG: INFO                           # jamais DEBUG : il écrirait le contenu des requêtes
+      LITELLM_OTEL_V2: "true"                       # le format OpenTelemetry actuel de LiteLLM
+      LITELLM_OTEL_LANGFUSE_SPAN_SCOPE: llm_only    # les appels aux modèles, rien d’autre
+      LANGFUSE_HOST: http://traces-web:3000         # sans lui, les traces partent aux États-Unis
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?à générer dans .env}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?à générer dans .env}
+    volumes:
+      - ./passerelle/config.yaml:/app/config.yaml:ro
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      passerelle-base:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    healthcheck:
+      # Ni curl ni wget dans cette image : Python fait la requête
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/readiness')"]
+      interval: 10s
+      start_period: 120s   # le temps des migrations, au premier démarrage
+
+volumes:
+  si-donnees:
+  courriers-donnees:
+  courriers-rapports:
+  courriers-journal:
+  assistant-donnees:
+  application-traces:
+  passerelle-donnees:
+  # Le volume des modèles, créé avant par docker volume create ollama-ia-locale
+  modeles:
+    name: ollama-ia-locale
+    external: true
+  # Le cache de llama-server, créé avant par docker volume create llama-cache-ia-locale
+  llama-cache:
+    name: llama-cache-ia-locale
+    external: true
