@@ -34,4 +34,5 @@ debit() { # debit <clé> <requêtes par minute>
 equipe gestionnaires        20 orvanne-texte orvanne-texte-secours
 equipe conseillers          20 orvanne-texte orvanne-texte-secours orvanne-embedding
 equipe service-informatique  5 orvanne-texte orvanne-texte-secours orvanne-embedding
+equipe communication         5 orvanne-texte orvanne-texte-secours
 debit  assistant            60

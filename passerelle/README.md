@@ -92,7 +92,11 @@ modèles, budget du mois, limite de la clé `assistant`. Il lui faut `curl` et `
 | `gestionnaires` | `orvanne-texte`, `orvanne-texte-secours` | `courriers` | les courriers |
 | `conseillers` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `assistant` | l’assistant |
 | `service-informatique` | `orvanne-texte`, `orvanne-texte-secours`, `orvanne-embedding` | `essais` | les essais de Claire |
-| `service-informatique` | `orvanne-texte`, `orvanne-texte-secours` (liste de la clé) | `chat` | le chat |
+| `communication` | `orvanne-texte`, `orvanne-texte-secours` | | |
+
+Le chat a une clé dans chaque équipe, limitée à `orvanne-texte` et à son secours :
+`chat-gestionnaires`, `chat-conseillers`, `chat-service-informatique` et
+`chat-communication`. Chacune s’arrête à 3 $ par mois.
 
 - Une clé par application, créée comme **compte de service** : elle appartient à
   l’équipe, pas à une personne.
@@ -105,7 +109,7 @@ modèles, budget du mois, limite de la clé `assistant`. Il lui faut `curl` et `
 | --- | --- | --- |
 | `courriers` | `CLE_COURRIERS` | `courriers/.env`, `OPENAI_API_KEY` |
 | `assistant` | `CLE_ASSISTANT` | `assistant/.env`, `OPENAI_API_KEY` |
-| `chat` | `CLE_CHAT` | aucun : le chat ne tourne qu’en conteneur |
+| les clés du chat | `CLE_CHAT_…` | aucun : le chat ne tourne qu’en conteneur |
 
 Le premier sert au conteneur, le second au programme lancé à la main. La clé
 maîtresse n’entre jamais dans un programme.
@@ -128,6 +132,7 @@ supprimer. Deux clés ne peuvent pas porter le même nom.
 | `gestionnaires` | 20 $ | aucune |
 | `conseillers` | 20 $ | clé `assistant` : 60 requêtes par minute |
 | `service-informatique` | 5 $ | aucune |
+| `communication` | 5 $ | aucune |
 
 Budget atteint : la passerelle répond 422 jusqu’au mois suivant, ou jusqu’à un
 budget relevé dans `equipes.sh`. Limite de débit atteinte : 429, avec l’en-tête
@@ -255,7 +260,7 @@ echo "CHAT_BASE_MOT_DE_PASSE=$(openssl rand -hex 32)" >> .env
 Puis, passerelle lancée et équipes créées :
 
 ```bash
-bash passerelle/cle-chat.sh    # crée la clé « chat » et l’écrit dans le .env
+bash passerelle/cles-chat.sh   # crée une clé par équipe et l’écrit dans le .env
 docker compose up -d chat      # le chat et sa base
 ```
 
@@ -264,8 +269,8 @@ secours est `secours@orvanne.invalid`, son mot de passe est `WEBUI_ADMIN_PASSWOR
 
 - Les réglages se changent dans `chat.yaml`, jamais à l’écran : un réglage changé
   à l’écran disparaît au redémarrage.
-- `CLE_CHAT` est la seule valeur de `chat.yaml` sans `:?` : tant qu’elle manque,
-  Compose avertit et continue, car il faut lancer la passerelle pour la créer.
+- Les `CLE_CHAT_…` sont les seules valeurs de `chat.yaml` sans `:?` : tant qu’elles
+  manquent, Compose avertit et continue, car il faut lancer la passerelle pour les créer.
 - Le nom et le logo d’Open WebUI restent en place : c’est sa licence.
 - Le chat garde les conversations en clair dans sa base.
 
@@ -297,3 +302,31 @@ docker compose up -d chat              # relancé avec ses nouveaux réglages
   n’est plus importé : changez-le dans la console, et reportez-le dans le fichier.
 - Le compte de secours se connecte sur http://localhost:3700/auth?form=1.
 - En HTTP, ces deux adresses ne servent que sur votre poste.
+
+## Les groupes et les modèles
+
+Un groupe de l’annuaire porte le nom de son équipe dans la passerelle. Chat
+démarré, une fois :
+
+```bash
+bash passerelle/chat-acces.sh   # crée les groupes du chat, ouvre à chacun son modèle
+```
+
+| Groupe | Modèle dans le chat | Clé |
+| --- | --- | --- |
+| `salaries` | aucun | |
+| `gestionnaires` | `gestionnaires.orvanne-texte` | `chat-gestionnaires` |
+| `conseillers` | `conseillers.orvanne-texte` | `chat-conseillers` |
+| `service-informatique` | `service-informatique.orvanne-texte` | `chat-service-informatique` |
+| `communication` | `communication.orvanne-texte` | `chat-communication` |
+
+- Les groupes se changent dans l’annuaire, jamais dans le chat : il les relit à
+  chaque connexion.
+- Personne ne sort de `salaries` : si l’annuaire n’envoie aucun groupe, le chat
+  ne retire rien.
+- Une personne qui part : son compte est désactivé dans l’annuaire, et ses
+  sessions fermées. Retirer ses groupes ne suffit pas.
+- Une équipe de plus : une ligne dans `equipes.sh`, dans `cles-chat.sh` et dans
+  `chat-acces.sh`, une connexion dans `chat.yaml`, un groupe dans l’annuaire.
+- Le secours a sa place dans les clés, pour le repli. Il n’est ouvert à aucun
+  groupe.

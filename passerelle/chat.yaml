@@ -56,14 +56,23 @@ services:
       OAUTH_ROLES_CLAIM: roles
       OAUTH_ALLOWED_ROLES: chat-utilisateur
       OAUTH_ADMIN_ROLES: chat-admin
+      # Les groupes de l’annuaire, relus eux aussi à chaque connexion
+      ENABLE_OAUTH_GROUP_MANAGEMENT: "true"
+      OAUTH_GROUPS_CLAIM: groups           # créés d’avance par passerelle/chat-acces.sh
       # La sortie
       WEBUI_AUTH_SIGNOUT_REDIRECT_URL: ${CHAT_ADRESSE}/auth
       ENABLE_OAUTH_BACKCHANNEL_LOGOUT: "true"
       BROWSER_SESSION_MAX_AGE: 12h
-      # La passerelle, et aucun autre serveur de modèles
+      # La passerelle, une connexion par équipe : même adresse, sa clé, son préfixe
       ENABLE_OLLAMA_API: "false"
-      OPENAI_API_BASE_URLS: http://passerelle:4000/v1
-      OPENAI_API_KEYS: ${CLE_CHAT}         # écrite par passerelle/cle-chat.sh
+      OPENAI_API_BASE_URLS: http://passerelle:4000/v1;http://passerelle:4000/v1;http://passerelle:4000/v1;http://passerelle:4000/v1
+      # Les clés, écrites par passerelle/cles-chat.sh
+      OPENAI_API_KEYS: ${CLE_CHAT_GESTIONNAIRES};${CLE_CHAT_CONSEILLERS};${CLE_CHAT_SERVICE_INFORMATIQUE};${CLE_CHAT_COMMUNICATION}
+      OPENAI_API_CONFIGS: >-
+        {"0":{"enable":true,"prefix_id":"gestionnaires"},
+         "1":{"enable":true,"prefix_id":"conseillers"},
+         "2":{"enable":true,"prefix_id":"service-informatique"},
+         "3":{"enable":true,"prefix_id":"communication"}}
       # Moins d’appels par message
       ENABLE_TAGS_GENERATION: "false"
       ENABLE_FOLLOW_UP_GENERATION: "false"
