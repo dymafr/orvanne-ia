@@ -28,3 +28,8 @@ essais/injection/resultats/
 
 # Le brouillon de la lettre reste sur le poste
 passerelle/lettre/brouillon.md
+
+# Les relevés et l’atelier de compression du serveur GPU
+serveur-gpu/*bits.txt
+serveur-gpu/compression/.venv/
+serveur-gpu/compression/granite-*/

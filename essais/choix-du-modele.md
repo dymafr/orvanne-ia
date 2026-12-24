@@ -56,6 +56,27 @@ Quantification de Ministral, même jeu, même poste :
   Q4_K_M reste. Avec une carte plus grande, la Q8_0 est la première à
   remesurer.
 
+## Sur le serveur
+
+Ajouté le 23/12/2026, pour vLLM 0.35.0 sur un serveur GPU (carte de 24 Go).
+
+- **Modèle** : Ministral 3 8B, format FP8 de Mistral,
+  `mistralai/Ministral-3-8B-Instruct-2512`, commit
+  `d2ff65a33fc5f72d77a65a2bc366feefd44ca320`.
+- **Longueur** : 8 192 jetons par demande.
+- **Carte** : réservée à vLLM.
+
+Même jeu d'essai, même consigne :
+
+| | vLLM, huit bits | vLLM, seize bits | Ollama, Q4_K_M, poste |
+| --- | --- | --- | --- |
+| fiche entière, sur 50 | 34 | 35 | 36 |
+| poids sur la carte | 10,4 Go | 17,8 Go | |
+| jetons dans le cache | 74 240 | 21 504 | |
+
+Quatorze courriers échouent dans les deux formats de vLLM : l'écart d'une fiche
+peut tenir au hasard. Le FP8 laisse plus de trois fois plus de place au cache.
+
 ## Les risques, et ce qui les couvre
 
 - Des catégories et des montants faux, annoncés en confiance « haute » :
