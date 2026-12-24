@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { chercher } from "../recherche.ts";
 import { PASSAGES, RECHERCHE, source } from "../repondre.ts";
-import { dossierDe, formuleDe } from "../si.ts";
+import { codeFormule, dossierDe } from "../si.ts";
 import { creerOutil } from "./commun.ts";
 
 export const chercherGaranties = creerOutil({
@@ -14,11 +14,10 @@ export const chercherGaranties = creerOutil({
   }),
   panne: "La recherche dans les garanties ne répond pas pour le moment.",
   async lire({ requete }, { dossierOuvert, passages }) {
-    const contrat = (await dossierDe(dossierOuvert))?.contrat;
-    if (contrat && contrat.statut !== "actif") return `Contrat ${contrat.numero} ${contrat.statut} : aucune garantie à chercher.`;
     // La formule vient du SI, jamais du modèle : elle filtre les passages.
-    const { code } = await formuleDe(dossierOuvert);
-    const trouves = await chercher(requete, { k: PASSAGES, formule: code, ...RECHERCHE });
+    const { formule, statutContrat } = await dossierDe(dossierOuvert);
+    if (statutContrat !== "actif") return `Contrat ${statutContrat} : aucune garantie à chercher.`;
+    const trouves = await chercher(requete, { k: PASSAGES, formule: codeFormule(formule), ...RECHERCHE });
     // Les numéros continuent d’un appel à l’autre : [6] ne désigne qu’un passage dans toute la conversation.
     const debut = passages.length;
     passages.push(...trouves);

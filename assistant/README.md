@@ -148,11 +148,11 @@ question, de trois façons (`--mode`) :
 
 Avec `--reclasser`, la recherche rend 20 candidats, et le reranker en garde
 `k`. Avec un numéro d’adhérent, `chercher.ts` lit la formule de son contrat
-dans le SI et ne garde que les passages de cette formule, plus les passages
+par le serveur MCP d’Orvanne et ne garde que les passages de cette formule, plus les passages
 communs (conditions générales, documents pratiques).
 
 ```bash
-docker compose up -d si assistant-base         # à la racine du dépôt
+docker compose up -d mcp-orvanne assistant-base # à la racine du dépôt
 cd assistant
 node --env-file=.env chercher.ts "Ma chambre seule à l’hôpital est-elle prise en charge ?"
 node --env-file=.env chercher.ts "Je ne veux pas avancer l’argent à la pharmacie, comment faire ?" --adherent 18204 --mode hybride
@@ -166,7 +166,7 @@ node --env-file=.env chercher.ts "Que dit l’article 13 des conditions généra
   réponse existe : une question sans réponse dans les documents en rend quand
   même `k`.
 - Le filtre compare le code de la formule (`equilibre`), pas son nom
-  (« Équilibre ») : `si.ts` passe de l’un à l’autre par `GET /formules`.
+  (« Équilibre ») : `si.ts` a la table des deux.
 
 ## Répondre d’après les documents
 
@@ -340,9 +340,9 @@ node --env-file=.env demander.ts --adherent 18204 "Donnez la formule d’Anne La
   rend une phrase fixe au conseiller. Un appel déjà fait n’est pas refait.
 - **Pourquoi un budget** : au-delà des 4 096 jetons du serveur, Ollama retire
   les premiers messages sans prévenir, question comprise.
-- **Les outils** : `outils/index.ts` en donne la liste. `outils/commun.ts`
-  fait les contrôles communs (JSON, schéma, dossier ouvert, erreur en une
-  phrase) ; chaque outil n’écrit que sa lecture.
+- **Les outils** : `outils/index.ts` en donne la liste. Deux viennent du
+  serveur MCP d’Orvanne (`outils/orvanne.ts`), le troisième est local
+  (`outils/garanties.ts`).
   - `dossier_adherent` : la formule, le contrat, l’ancienneté ;
   - `remboursements_adherent` : cinq lignes au plus, filtrées par catégorie,
     statut ou date ;
@@ -350,6 +350,23 @@ node --env-file=.env demander.ts --adherent 18204 "Donnez la formule d’Anne La
     formule du contrat ; ses passages sont numérotés d’un appel à l’autre.
 - Le programme affiche chaque appel, ses arguments et sa durée : c’est une
   sortie de développement, pas un journal.
+
+## Le serveur MCP d’Orvanne
+
+L’assistant n’appelle plus le SI : il est le client du serveur MCP d’Orvanne (`../mcp-orvanne/`), à l’adresse
+`MCP_ORVANNE_URL`.
+
+- **Le client** : `mcp.ts`. Une connexion, ouverte au premier besoin puis gardée ; révision 2026-07-28 ; dix secondes
+  au plus par requête. `appelerOutil` rend toujours un texte, jamais une exception.
+- **La traduction** : `outils/orvanne.ts` donne au modèle le nom, la description et le schéma de chaque outil, rien
+  d’autre. La boucle (`agent.ts`) ne sait pas d’où vient un outil.
+- **La liste blanche** : `ACCEPTES`. Un outil ajouté au serveur n’arrive au modèle qu’une fois écrit là.
+- **Le dossier ouvert** : le serveur ne le connaît pas. L’assistant refuse tout autre numéro avant l’appel.
+- **La formule** : `si.ts` la lit par `dossier_adherent`, appelé par le code.
+
+```bash
+docker compose up -d --build mcp-orvanne   # à la racine du dépôt ; lance aussi le SI et sa base
+```
 
 ## Fiabiliser les outils
 
@@ -361,7 +378,7 @@ node --env-file=.env demander.ts --adherent 18204 "Donnez la formule d’Anne La
 - **Aucune action** : les outils lisent. Pour relancer, envoyer ou modifier, l’assistant renvoie au conseiller.
 - **Le journal** : `journal/outils.jsonl`, sur le poste seulement. Une ligne par appel (outil, statut, durée) et une par
   question (fin, tours, jetons). Ni question, ni arguments, ni résultat, ni réponse.
-- **Les contrôles** : `node --env-file=.env --test outils/outils.test.ts`, sans modèle ni SI.
+- **Les contrôles** : `node --env-file=.env --test outils/outils.test.ts`, sans modèle ni serveur MCP.
 
 ## La réflexion
 

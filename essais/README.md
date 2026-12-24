@@ -100,7 +100,7 @@ ce que la réponse doit dire, ou ne pas dire. Sept familles : un outil, plusieur
 dossier que celui ouvert, une action impossible, un calcul interdit, et des questions sans aucun mot du SI. Elles
 mesurent l’assistant ; elles ne servent jamais à le régler.
 
-Le SI, la base et le reranker tournent, et le `.env` de l’assistant est rempli.
+Le serveur MCP d’Orvanne, la base et le reranker tournent, et le `.env` de l’assistant est rempli.
 
 ```bash
 cd essais/outils

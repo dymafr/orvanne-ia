@@ -4,6 +4,7 @@
 import { parseArgs } from "node:util";
 
 import { base } from "./base.ts";
+import { fermerMcp } from "./mcp.ts";
 import { CANDIDATS, MODES, chercher, type Formule, type Mode } from "./recherche.ts";
 import { formuleDe } from "./si.ts";
 
@@ -25,7 +26,11 @@ if (!MODES.includes(mode)) throw new Error(`--mode : ${MODES.join(", ")}`);
 
 let formule: Formule | undefined;
 if (values.adherent) {
-  const contrat = await formuleDe(Number(values.adherent));
+  // Serveur arrêté, adhérent absent, contrat résilié : une phrase, pas une pile d’erreur.
+  const contrat = await formuleDe(Number(values.adherent)).catch((erreur: Error) => {
+    console.error(erreur.message);
+    process.exit(1);
+  });
   formule = contrat.code;
   console.log(`${contrat.adherent}, n° ${values.adherent} : formule ${contrat.nom}`);
 }
@@ -43,4 +48,4 @@ if (resultats.length === 0) console.log("Aucun passage.");
 for (const [i, r] of resultats.entries()) {
   console.log(`${i + 1}. ${fr(r.score)}  ${r.contexte}${r.page === null ? "" : `, page ${r.page}`}`);
 }
-await base.end();
+await Promise.all([base.end(), fermerMcp()]);

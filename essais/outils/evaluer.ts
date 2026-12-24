@@ -15,13 +15,15 @@ const { repondreAvecOutils } = await import("../../assistant/agent.ts");
 const { base } = await import("../../assistant/base.ts");
 const { modeleReponse, reflexion } = await import("../../assistant/client.ts");
 const { consigneAssistant } = await import("../../assistant/consigne.ts");
-const { OUTILS } = await import("../../assistant/outils/index.ts");
+const { fermerMcp } = await import("../../assistant/mcp.ts");
+const { lireOutils } = await import("../../assistant/outils/index.ts");
 
 const jeu: { date: string; questions: Question[] } = JSON.parse(await fs.readFile(new URL("questions.json", import.meta.url), "utf8"));
 const questions = jeu.questions.filter((q) => !values.famille || q.famille === values.famille);
 if (!questions.length) throw new Error(`--famille : ${[...new Set(jeu.questions.map((q) => q.famille))].join(", ")}`);
 const date = new Date(`${jeu.date}T12:00:00`); // les attendus du jeu dépendent de cette date
 
+const OUTILS = await lireOutils(); // une seule lecture de la liste, pour toute la passe
 const lignes: (Releve & { id: string; arret: string; ecrits: number; ms: number; note: Note })[] = [];
 try {
   for (const q of questions) {
@@ -49,7 +51,7 @@ try {
     console.log(`${q.id}  ${note.juste ? "juste" : `à revoir : ${defauts.join(", ")}`}`);
   }
 } finally {
-  await base.end();
+  await Promise.all([base.end(), fermerMcp()]);
 }
 
 // Le bilan, par famille.

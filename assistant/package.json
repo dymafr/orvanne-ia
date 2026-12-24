@@ -9,6 +9,7 @@
     "migrer": "node --env-file=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up"
   },
   "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "node-pg-migrate": "^9.0.1",
     "openai": "^7.79.0",
     "pg": "^8.23.1",

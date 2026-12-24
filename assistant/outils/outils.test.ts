@@ -1,34 +1,49 @@
-// Les contrôles faits avant toute lecture : ni modèle, ni SI.
+// Les contrôles de l’assistant, avant et après un appel : ni modèle, ni serveur MCP.
 //   node --env-file=.env --test outils/outils.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { dossierAdherent } from "./dossier.ts";
-import { OUTILS } from "./index.ts";
-import { remboursementsAdherent } from "./remboursements.ts";
+import type { Tool } from "@modelcontextprotocol/client";
 
+import { chercherGaranties } from "./garanties.ts";
+import { retenir, traduire } from "./orvanne.ts";
+
+const outil = (name: string): Tool => ({ name, description: "Lit le dossier.", inputSchema: { type: "object" } });
 const contexte = { dossierOuvert: 18204, passages: [] };
-const appeler = (outil: typeof dossierAdherent, args: unknown) => outil.executer(JSON.stringify(args), contexte);
 
-test("une catégorie hors de la liste est refusée", async () => {
-  const { statut, texte } = await appeler(remboursementsAdherent, { numero: 18204, categorie: "lunettes" });
+/** Exécute dossier_adherent devant un faux serveur, et compte les appels qui lui arrivent. */
+async function executer(args: string, reponse = { erreur: false, texte: "{}" }) {
+  let appels = 0;
+  const { statut, texte } = await traduire(outil("dossier_adherent"), async () => (appels++, reponse)).executer(args, contexte);
+  return { statut, texte, appels };
+}
+
+test("un autre dossier est refusé, sans appel au serveur", async () => {
+  for (const args of ['{"numero":15144}', '{"numero":"18204"}', "{}", "null"]) {
+    const { statut, appels } = await executer(args);
+    assert.deepEqual([statut, appels], ["refus", 0]);
+  }
+});
+
+test("un outil hors de la liste blanche n’arrive pas au modèle", () => {
+  const exposes = ["supprimer_adherent", "remboursements_adherent", "dossier_adherent"].map(outil);
+  assert.deepEqual(retenir(exposes).map((o) => o.name), ["dossier_adherent", "remboursements_adherent"]);
+});
+
+test("un outil attendu qui manque arrête l’assistant", () => {
+  assert.throws(() => retenir([outil("dossier_adherent")]), /remboursements_adherent/);
+});
+
+test("des arguments refusés par le serveur donnent une seconde chance", async () => {
+  const { statut } = await executer('{"numero":18204,"nom":"Laurent"}', { erreur: true, texte: "Input validation error: …" });
   assert.equal(statut, "arguments");
-  assert.match(texte, /^Arguments refusés : categorie/);
 });
 
-test("le 31 février est refusé", async () => {
-  const { texte } = await appeler(remboursementsAdherent, { numero: 18204, depuis: "2026-02-31" });
-  assert.match(texte, /date impossible/);
+test("une erreur d’outil est une phrase, pas une exception", async () => {
+  const phrase = "Le SI d'Orvanne ne répond pas.";
+  assert.deepEqual(await executer('{"numero":18204}', { erreur: true, texte: phrase }), { statut: "panne", texte: phrase, appels: 1 });
 });
 
-test("un paramètre inventé est refusé", async () => {
-  assert.equal((await appeler(dossierAdherent, { numero: 18204, nom: "Laurent" })).statut, "arguments");
-});
-
-test("un autre dossier que celui ouvert est refusé", async () => {
-  assert.equal((await appeler(dossierAdherent, { numero: 15144 })).statut, "refus");
-});
-
-test("chaque outil lit ou cherche, aucun n’écrit", () => {
-  for (const { definition } of OUTILS) assert.match(definition.function.description ?? "", /^(Lit|Cherche) /);
+test("la recherche locale refuse un paramètre inventé", async () => {
+  assert.equal((await chercherGaranties.executer('{"requete":"lunettes","formule":"confort"}', contexte)).statut, "arguments");
 });

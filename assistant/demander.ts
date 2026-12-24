@@ -11,7 +11,9 @@ import { PHRASES, repondreAvecOutils, TOURS_MAX } from "./agent.ts";
 import { base } from "./base.ts";
 import { consigneAssistant } from "./consigne.ts";
 import { noterAppel, noterFin } from "./journal.ts";
-import { type Contexte, OUTILS } from "./outils/index.ts";
+import { fermerMcp } from "./mcp.ts";
+import { type Contexte, lireOutils } from "./outils/index.ts";
+import { ACCEPTES } from "./outils/orvanne.ts";
 import { citations, PASSAGES, refus, repondre, REGLAGES, source } from "./repondre.ts";
 import { dossierDe } from "./si.ts";
 
@@ -47,10 +49,11 @@ function verifier(texte: string, passages: Contexte["passages"], remarques: stri
 
 if (values.adherent) {
   const numero = Number(values.adherent);
-  const ouvert = Number.isInteger(numero) ? await dossierDe(numero).catch(() => arreter("Le SI d’Orvanne ne répond pas : impossible d’ouvrir le dossier.")) : null;
-  if (!ouvert) arreter(`Aucun adhérent n° ${values.adherent} dans le SI.`);
+  if (!Number.isInteger(numero)) arreter(`Ce n’est pas un numéro d’adhérent : ${values.adherent}.`);
+  const ouvert = await dossierDe(numero).catch((erreur: Error) => arreter(erreur.message));
   console.log(`Dossier ouvert : ${ouvert.prenom} ${ouvert.nom}, n° ${numero}\n`);
 
+  const outils = await lireOutils().catch((erreur: Error) => arreter(`Outils indisponibles : ${erreur.message}`));
   const contexte: Contexte = { dossierOuvert: numero, passages: [] };
   const demande = randomUUID(); // relie les lignes du journal, sans rien dire du dossier
   let debutDeLigne = true;
@@ -58,24 +61,25 @@ if (values.adherent) {
     [{ role: "system", content: consigneAssistant(numero, new Date()) }, { role: "user", content: question }],
     contexte,
     {
-      outils: OUTILS,
+      outils,
       toursMax: Number(values.tours),
       ecrire: (bout) => { ecrire(bout); debutDeLigne = false; },
       // Une sortie de développement, pas un journal : le numéro d’adhérent s’y voit.
       suivre: (appel, tour) => {
-        console.log(`${debutDeLigne ? "" : "\n"}[tour ${tour.tour}, ${tour.invite} jetons] ${appel.nom} ${appel.arguments} : ${appel.statut}, ${appel.ms} ms`);
+        const provenance = ACCEPTES.includes(appel.nom) ? "MCP" : "local";
+        console.log(`${debutDeLigne ? "" : "\n"}[tour ${tour.tour}, ${tour.invite} jetons] ${provenance} : ${appel.nom} ${appel.arguments} : ${appel.statut}, ${appel.ms} ms`);
         debutDeLigne = true;
       },
     },
   ).catch(async (erreur) => {
-    await base.end();
+    await Promise.all([base.end(), fermerMcp()]);
     // Une requête refusée, par exemple une réflexion demandée à un modèle qui n’en a pas.
     if (erreur instanceof BadRequestError) arreter(`Le serveur refuse la requête : ${erreur.message}`);
     throw erreur;
   });
   for (const appel of tours.flatMap((t) => t.appels)) await noterAppel(demande, appel);
   await noterFin(demande, arret, tours);
-  await base.end();
+  await Promise.all([base.end(), fermerMcp()]);
   if (arret !== "reponse") console.log(`\n${PHRASES[arret]}`);
   if (arret === "reponse") verifier(texte, contexte.passages);
   console.log(`\nFin : ${arret === "reponse" ? "le modèle a répondu" : `arrêt du code (${arret})`}, ${tours.length} tour${tours.length > 1 ? "s" : ""}.`);
