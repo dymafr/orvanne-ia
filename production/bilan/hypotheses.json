@@ -1,0 +1,34 @@
+{
+  "salaries": { "valeur": 420, "origine": "Orvanne", "date": "2026-12-24", "source": "effectif d’Orvanne" },
+  "courriersParNuit": { "valeur": 2000, "origine": "Orvanne", "date": "2026-12-24", "source": "volume donné par les gestionnaires" },
+  "nuitsParAn": { "valeur": 365, "origine": "Orvanne", "date": "2026-12-24", "source": "le traitement tourne toutes les nuits" },
+  "questionsParJour": { "valeur": 1000, "origine": "supposé", "date": "2026-12-24", "source": "20 conseillers, 50 questions chacun" },
+  "messagesParJour": { "valeur": 2100, "origine": "supposé", "date": "2026-12-24", "source": "420 salariés, 5 messages chacun" },
+  "joursOuvres": { "valeur": 250, "origine": "supposé", "date": "2026-12-24", "source": "une année de travail, arrondie" },
+
+  "courrierLus": { "valeur": 405.46, "origine": "mesuré", "date": "2026-12-23", "source": "nuit d’essai : 810 920 jetons pour 2 000 courriers" },
+  "courrierEcrits": { "valeur": 190.22, "origine": "mesuré", "date": "2026-12-23", "source": "nuit d’essai : 380 445 jetons pour 2 000 courriers" },
+  "courrierSecondes": { "valeur": 0.5336, "origine": "mesuré", "date": "2026-12-23", "source": "nuit d’essai : 1 067 secondes sur une carte de 24 Go, seize courriers à la fois" },
+  "questionLus": { "valeur": 2136, "origine": "mesuré", "date": "2026-12-23", "source": "jeu de 40 questions passé deux fois, appels d’outils compris" },
+  "questionEcrits": { "valeur": 97, "origine": "mesuré", "date": "2026-12-23", "source": "jeu de 40 questions passé deux fois, appels d’outils compris" },
+  "messageLus": { "valeur": 1408, "origine": "mesuré", "date": "2026-12-23", "source": "journal de la passerelle : un premier message, titre compris" },
+  "messageEcrits": { "valeur": 166, "origine": "mesuré", "date": "2026-12-23", "source": "journal de la passerelle : un premier message, titre compris" },
+
+  "loyer24Go": { "valeur": 540, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "OVHcloud, catalogue public, l4-90, par mois" },
+  "loyer2x80Go": { "valeur": 3880, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "OVHcloud, catalogue public, h100-760, par mois" },
+  "supportTaux": { "valeur": 0.1, "origine": "prix lu", "date": "2026-12-24", "source": "OVHcloud, support Business, part de la facture" },
+  "supportMinimum": { "valeur": 250, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "OVHcloud, support Business, minimum par mois" },
+  "secours": { "valeur": null, "unite": "€ HT", "origine": "à demander", "date": "2026-12-24", "source": "une seconde machine, sa taille reste à mesurer" },
+
+  "carte96Go": { "valeur": 19369.94, "unite": "€ TTC", "origine": "prix lu", "date": "2026-12-24", "source": "LDLC, fiche PB00715553, la carte seule" },
+  "serveurDeLaCarte": { "valeur": null, "unite": "€ HT", "origine": "à demander", "date": "2026-12-24", "source": "devis : le serveur, l’installation, la garantie" },
+  "anneesAmortissement": { "valeur": 4, "origine": "supposé", "date": "2026-12-24", "source": "à fixer avec le service comptable" },
+  "kilowatts": { "valeur": 1, "origine": "supposé", "date": "2026-12-24", "source": "un serveur entier, jour et nuit : un plafond" },
+  "kilowattheure": { "valeur": 0.16242, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "EDF, Tarif Bleu non résidentiel, accise comprise : un repère, pas le contrat d’Orvanne" },
+
+  "enLigneLus": { "valeur": 0.1275, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "Mistral, Ministral 3 8B, par million de jetons" },
+  "enLigneEcrits": { "valeur": 0.1275, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "Mistral, Ministral 3 8B, par million de jetons" },
+  "plusGrandLus": { "valeur": 0.1275, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "Mistral, Mistral Small 4, par million de jetons" },
+  "plusGrandEcrits": { "valeur": 0.51, "unite": "€ HT", "origine": "prix lu", "date": "2026-12-24", "source": "Mistral, Mistral Small 4, par million de jetons" },
+  "adresseEuropeenne": { "valeur": 1.1, "origine": "prix lu", "date": "2026-12-24", "source": "Mistral, adresse européenne : dix pour cent de plus" }
+}

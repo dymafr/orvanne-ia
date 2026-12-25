@@ -1,0 +1,12 @@
+{
+  "name": "bilan",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "bilan": "node bilan.ts",
+    "test": "node --test"
+  }
+}

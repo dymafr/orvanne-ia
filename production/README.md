@@ -30,6 +30,7 @@ Ce qui surveille et protège la plateforme IA d’Orvanne.
 | `controler.sh` | contrôle la passerelle avant et après une mise à jour |
 | `journal-des-versions.md` | une ligne par mise à jour, avec sa raison et sa décision |
 | `conformite/` | le dossier de conformité, et le script qui en refait les preuves |
+| `bilan/` | ce que coûte la plateforme sur un an, chaque chiffre avec sa source |
 
 ## Relever les métriques
 
