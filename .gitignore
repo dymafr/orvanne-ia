@@ -43,3 +43,6 @@ production/secrets/
 
 # La racine de notre autorité, copiée hors de la porte
 production/autorite.crt
+
+# Les sauvegardes des bases : des données, jamais dans Git
+production/sauvegardes/

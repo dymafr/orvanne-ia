@@ -24,6 +24,11 @@ Ce qui surveille et protège la plateforme IA d’Orvanne.
 | `inventaires/` | les inventaires des images : ils se refont, jamais dans Git |
 | `modeles.md` | la fiche des modèles : provenance, empreinte, licence, et nos règles |
 | `verifier-modele.sh` | compare un modèle à la fiche et au registre d’Ollama |
+| `mettre-a-jour.md` | le rituel d’une mise à jour, en cases à cocher |
+| `sauvegarder.sh` | sauvegarde les bases dans `sauvegardes/`, jamais dans Git |
+| `restaurer.sh` | restaure une base depuis une sauvegarde |
+| `controler.sh` | contrôle la passerelle avant et après une mise à jour |
+| `journal-des-versions.md` | une ligne par mise à jour, avec sa raison et sa décision |
 
 ## Relever les métriques
 
