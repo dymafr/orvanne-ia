@@ -4,10 +4,13 @@ Ce qui surveille et protège la plateforme IA d’Orvanne.
 
 | Fichier | Rôle |
 | --- | --- |
-| `supervision.yaml` | Prometheus, inclus par `compose.yaml` |
+| `supervision.yaml` | Prometheus, Grafana et le récepteur des alertes, inclus par `compose.yaml` |
 | `prometheus.yml` | les serveurs à relever, et tous les combien |
 | `cles-collecte.sh` | prépare les deux clés de Prometheus |
 | `secrets/` | ces deux clés, jamais dans Git |
+| `grafana/` | la source, le tableau de bord et les quatre alertes : Grafana les lit au démarrage |
+| `alertes/recepteur.mjs` | reçoit les alertes, et les écrit dans son journal |
+| `gestes.md` | que faire quand une alerte arrive |
 
 ## Relever les métriques
 
@@ -19,6 +22,20 @@ docker compose up -d metriques
 
 Prometheus répond sur <http://localhost:3900>. La page **Status**, puis **Target health** dit quels serveurs répondent.
 
-- `llama-server` ne paraît que s’il est lancé : `docker compose --profile serveur-equipe up -d llama-server`.
-- vLLM : ouvrez le tunnel, puis activez les trois lignes à la fin de `prometheus.yml`.
+- `llama-server` ne paraît que s’il est lancé : `docker compose --profile serveur-equipe up -d llama-server`. Sans lui, retirez sa
+  tâche de `prometheus.yml` : sinon l’alerte « Serveur injoignable » reste déclenchée, et elle a raison.
+- vLLM : ouvrez le tunnel, puis activez les lignes à la fin de `prometheus.yml`.
 - Ollama ne publie pas de métriques : on l’observe par la passerelle.
+
+## Le tableau et les alertes
+
+```bash
+echo "GRAFANA_MOT_DE_PASSE=$(openssl rand -hex 32)" >> .env   # une seule fois
+docker compose up -d tableaux alertes
+```
+
+Grafana répond sur <http://localhost:3950>, compte `claire`. Le tableau se modifie dans `grafana/tableaux/plateforme-ia.json`, pas à
+l’écran. Les alertes s’écrivent dans le journal du récepteur : `docker compose logs -f alertes`.
+
+La mémoire de la carte vient du serveur GPU : `docker compose -f compose.yaml -f carte.yaml up -d carte`, dans `serveur-gpu/`, puis un
+second tunnel vers le port 9400.

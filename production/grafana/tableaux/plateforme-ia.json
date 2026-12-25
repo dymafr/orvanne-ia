@@ -1,0 +1,82 @@
+{
+  "uid": "plateforme-ia",
+  "title": "La plateforme IA",
+  "tags": ["orvanne"],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Combien de demandes ? (par minute, par clé)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "min": 0 }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "sum by (api_key_alias) (rate(litellm_proxy_total_requests_metric_total[2m])) * 60", "legendFormat": "{{api_key_alias}}" }]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Combien échouent ? (par minute, par code)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "min": 0 }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "sum by (exception_status) (rate(litellm_proxy_failed_requests_metric_total[2m])) * 60", "legendFormat": "{{exception_status}}" }]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Combien de temps dure une réponse ?",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s", "min": 0 }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "histogram_quantile(0.5, sum by (le) (rate(litellm_request_total_latency_metric_bucket[5m])))", "legendFormat": "une sur deux" },
+        { "refId": "B", "expr": "histogram_quantile(0.95, sum by (le) (rate(litellm_request_total_latency_metric_bucket[5m])))", "legendFormat": "95 sur 100" }
+      ]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Combien de temps avant le premier mot ? (95 sur 100)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s", "min": 0 }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, model_group) (rate(litellm_llm_api_time_to_first_token_metric_bucket[5m])))", "legendFormat": "{{model_group}}" }]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Combien attendent une place ?",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "min": 0, "decimals": 0 }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "llamacpp:requests_deferred", "legendFormat": "secours" },
+        { "refId": "B", "expr": "vllm:num_requests_waiting", "legendFormat": "vLLM" }
+      ]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Le secours répond-il ? (réponses en deux minutes)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "min": 0 }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "sum by (requested_model, fallback_model) (increase(litellm_deployment_successful_fallbacks_total[2m]))", "legendFormat": "{{requested_model}} vers {{fallback_model}}" }]
+    },
+    {
+      "id": 7, "type": "stat", "title": "Qui répond à Prometheus ?",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [{ "type": "value", "options": { "0": { "text": "injoignable", "color": "red" }, "1": { "text": "répond", "color": "green" } } }]
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "refId": "A", "expr": "up{job!=\"prometheus\"}", "legendFormat": "{{job}}" }]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "La carte graphique est-elle pleine ?",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "DCGM_FI_DEV_FB_USED_BYTES / (DCGM_FI_DEV_FB_USED_BYTES + DCGM_FI_DEV_FB_FREE_BYTES)", "legendFormat": "mémoire de la carte" },
+        { "refId": "B", "expr": "vllm:kv_cache_usage_perc", "legendFormat": "cache de vLLM" }
+      ]
+    }
+  ]
+}

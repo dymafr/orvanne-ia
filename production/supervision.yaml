@@ -1,4 +1,4 @@
-# La supervision d’Orvanne : Prometheus relève les métriques, et garde leur historique.
+# La supervision d’Orvanne : Prometheus relève, Grafana montre et alerte, un récepteur écrit les alertes.
 services:
   metriques:
     image: prom/prometheus:v3.13.7@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9
@@ -11,6 +11,37 @@ services:
     ports:
       - "127.0.0.1:3900:9090"
 
+  tableaux:
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    environment:
+      GF_SECURITY_ADMIN_USER: claire
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_MOT_DE_PASSE:?à générer dans .env}
+      GF_USERS_DEFAULT_LANGUAGE: fr-FR
+      # Rien ne part vers l’éditeur, rien ne se télécharge au démarrage
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_ANALYTICS_FEEDBACK_LINKS_ENABLED: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+    volumes:
+      - ./grafana/sources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/tableaux:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/alertes:/etc/grafana/provisioning/alerting:ro
+      - tableaux-donnees:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3950:3000"
+
+  # Reçoit les alertes, et les écrit dans son journal
+  alertes:
+    image: node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
+    command: ["node", "/app/recepteur.mjs"]
+    user: node
+    init: true
+    volumes:
+      - ./alertes/recepteur.mjs:/app/recepteur.mjs:ro
+
 secrets:   # écrits par production/cles-collecte.sh
   collecte:
     file: ./secrets/collecte
@@ -19,3 +50,4 @@ secrets:   # écrits par production/cles-collecte.sh
 
 volumes:
   metriques-donnees:
+  tableaux-donnees:

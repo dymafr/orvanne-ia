@@ -1,0 +1,133 @@
+# Quatre alertes, chacune avec un geste (production/gestes.md). Les seuils viennent de nos mesures, pas d’un article.
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: journal
+    receivers:
+      - uid: journal
+        type: webhook
+        settings:
+          url: http://alertes:8080/alerte
+          httpMethod: POST
+
+policies:
+  - orgId: 1
+    receiver: journal
+    group_by: [alertname]
+    group_wait: 10s
+    group_interval: 1m
+    repeat_interval: 4h
+
+groups:
+  - orgId: 1
+    name: plateforme-ia
+    folder: Plateforme IA
+    interval: 30s
+    rules:
+      - uid: serveur-injoignable
+        title: Serveur injoignable
+        condition: B
+        for: 1m
+        noDataState: Alerting   # plus de réponse du tout : c’est aussi une alerte
+        execErrState: Alerting
+        annotations:
+          summary: Prometheus n’atteint plus un serveur.
+          geste: Regarder son journal, puis le tunnel ou le réseau ; relancer le serveur.
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: min(up{job!="prometheus"})
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: lt, params: [1] }
+
+      - uid: repli-actif
+        title: Repli actif
+        condition: B
+        for: 10m
+        noDataState: OK
+        execErrState: OK
+        annotations:
+          summary: Le modèle de secours répond à la place du modèle principal.
+          geste: Vérifier Ollama ou vLLM ; le service tient, mais sans filet.
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: sum(increase(litellm_deployment_successful_fallbacks_total[2m]))
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0] }
+
+      - uid: premier-jeton
+        title: Premier jeton trop long
+        condition: B
+        for: 5m
+        noDataState: OK          # personne n’écrit en flux la nuit : ce n’est pas une panne
+        execErrState: OK
+        annotations:
+          summary: Une réponse sur vingt fait attendre trop longtemps le premier mot.
+          geste: Regarder la file d’attente, puis les demandes par clé.
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              # au moins vingt réponses en dix minutes : sur moins, le percentile ne veut rien dire
+              expr: >-
+                histogram_quantile(0.95, sum by (le) (rate(litellm_llm_api_time_to_first_token_metric_bucket[10m])))
+                and on () sum(increase(litellm_llm_api_time_to_first_token_metric_count[10m])) >= 20
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [2] }   # en secondes : notre objectif, le double du temps normal mesuré
+
+      - uid: file-qui-dure
+        title: File d’attente qui dure
+        condition: B
+        for: 2m
+        noDataState: OK
+        execErrState: OK
+        annotations:
+          summary: Des demandes attendent une place depuis plus de deux minutes.
+          geste: Chercher l’usage qui a changé ; décaler les traitements de nuit.
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: max({__name__=~"llamacpp:requests_deferred|vllm:num_requests_waiting"})
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0] }

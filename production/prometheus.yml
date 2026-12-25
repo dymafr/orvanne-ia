@@ -27,3 +27,7 @@ scrape_configs:
   # - job_name: vllm
   #   static_configs:
   #     - targets: ["host.docker.internal:8000"]
+  # La carte graphique du même serveur (serveur-gpu/carte.yaml), par un second tunnel
+  # - job_name: carte
+  #   static_configs:
+  #     - targets: ["host.docker.internal:9400"]
