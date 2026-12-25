@@ -1,0 +1,29 @@
+# Ce que Prometheus va chercher, et tous les combien.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  # La passerelle : elle voit tous les usages
+  - job_name: passerelle
+    metrics_path: /metrics/
+    authorization:
+      credentials_file: /run/secrets/collecte
+    static_configs:
+      - targets: ["passerelle:4000"]
+
+  # Le serveur de secours : lui seul connaît sa file d’attente
+  - job_name: llama-server
+    authorization:
+      credentials_file: /run/secrets/llama
+    static_configs:
+      - targets: ["llama-server:8080"]
+
+  # Prometheus lui-même
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # vLLM, par le tunnel : à activer quand le serveur GPU est loué
+  # - job_name: vllm
+  #   static_configs:
+  #     - targets: ["host.docker.internal:8000"]

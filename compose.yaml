@@ -7,6 +7,7 @@ include:
   - passerelle/chat.yaml   # le chat et sa base
   - passerelle/faux-hebergeur.yaml   # la doublure de l’hébergeur, pour les essais
   - passerelle/filet.yaml            # Presidio, devant le modèle en ligne
+  - production/supervision.yaml   # Prometheus
 
 services:
   # La base de données du SI
@@ -178,7 +179,7 @@ services:
   llama-server:
     image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1
     profiles: ["serveur-equipe"]
-    command: -m /models/ibm-granite/granite-4.2-8b-GGUF/granite-4.2-8b-Q4_K_M.gguf -c 8192 -np 2 -ngl all
+    command: -m /models/ibm-granite/granite-4.2-8b-GGUF/granite-4.2-8b-Q4_K_M.gguf -c 8192 -np 2 -ngl all --metrics
     environment:
       - LLAMA_API_KEY   # la valeur vient de .env
     gpus: all

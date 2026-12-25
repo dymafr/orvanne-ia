@@ -1,0 +1,21 @@
+# La supervision d’Orvanne : Prometheus relève les métriques, et garde leur historique.
+services:
+  metriques:
+    image: prom/prometheus:v3.13.7@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - metriques-donnees:/prometheus   # quinze jours d’historique
+    secrets: [collecte, llama]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # le tunnel vers le serveur GPU
+    ports:
+      - "127.0.0.1:3900:9090"
+
+secrets:   # écrits par production/cles-collecte.sh
+  collecte:
+    file: ./secrets/collecte
+  llama:
+    file: ./secrets/llama
+
+volumes:
+  metriques-donnees:

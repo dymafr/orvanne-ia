@@ -1,0 +1,8 @@
+{
+  "model": "granite",
+  "temperature": 0,
+  "max_completion_tokens": 200,
+  "messages": [
+    { "role": "user", "content": "Écris une longue lettre qui explique le remboursement des lunettes." }
+  ]
+}

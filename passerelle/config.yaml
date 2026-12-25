@@ -62,7 +62,15 @@ router_settings:
 litellm_settings:
   request_timeout: 600   # le délai des modèles qui n’en écrivent pas
   timezone: "Europe/Paris"   # les budgets repartent à minuit, heure de Paris
-  callbacks: ["langfuse_otel"]   # une trace par demande, vers Langfuse
+  callbacks: ["langfuse_otel", "prometheus"]   # les traces, et les métriques
+  prometheus_exclude_labels:   # jamais une personne dans une étiquette
+    - end_user
+    - user
+    - user_email
+    - user_alias
+    - client_ip
+    - user_agent
+    - hashed_api_key
   turn_off_message_logging: true   # jamais le texte des messages, même si la capture est rallumée
   global_disable_no_log_param: true   # aucune application ne retire ses traces avec no-log
 
