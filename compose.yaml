@@ -13,7 +13,7 @@ include:
 services:
   # La base de données du SI
   si-base:
-    image: postgres:19
+    image: postgres:19.0@sha256:f8f9045d6c44914ba11f543c384de341695e210d2af440c6b82a409de20a80c6
     environment:
       POSTGRES_USER: orvanne
       POSTGRES_PASSWORD: orvanne-poste # base fictive, sur le poste seulement
@@ -46,7 +46,7 @@ services:
 
   # La base des courriers : l’état de chaque courrier et sa fiche
   courriers-base:
-    image: postgres:19
+    image: postgres:19.0@sha256:f8f9045d6c44914ba11f543c384de341695e210d2af440c6b82a409de20a80c6
     environment:
       POSTGRES_USER: courriers
       POSTGRES_PASSWORD: courriers-poste # base fictive, sur le poste seulement
@@ -93,7 +93,7 @@ services:
 
   # La base de l’assistant : les documents, leurs passages et leurs vecteurs
   assistant-base:
-    image: pgvector/pgvector:pg19   # PostgreSQL 19, avec l’extension pgvector installée
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837   # PostgreSQL 19, avec l’extension pgvector installée
     environment:
       POSTGRES_USER: assistant
       POSTGRES_PASSWORD: assistant-poste # base fictive, sur le poste seulement
@@ -153,7 +153,7 @@ services:
   # Ollama, le serveur des modèles, sur la carte graphique
   ollama:
     networks: [moteurs]
-    image: ollama/ollama
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
     environment:
       OLLAMA_CONTEXT_LENGTH: "4096"
       # Chaque place réserve sa longueur de contexte : 2 places, deux fois la mémoire du cache.
@@ -170,7 +170,7 @@ services:
   # Le reranker de l’assistant : llama-server, sur le processeur (la carte garde Ministral et l’embedding)
   assistant-reranker:
     networks: [moteurs]
-    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0   # une version épinglée, image sans carte graphique
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0@sha256:e3f7294ef852457f7eaebcd34bf021e26a5d3433d5f8f01183787debd3e109ca   # une version épinglée, image sans carte graphique
     command: -hf ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF --rerank -c 4096
     environment:
       - LLAMA_API_KEY   # la valeur vient de .env, à la racine du dépôt
@@ -182,7 +182,7 @@ services:
 
   llama-server:
     networks: [moteurs]
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1@sha256:e401af28fa80f68225d6190cec7e7d4c2743bb14cbfa0ec201a36abf12a4a620
     profiles: ["serveur-equipe"]
     command: -m /models/ibm-granite/granite-4.2-8b-GGUF/granite-4.2-8b-Q4_K_M.gguf -c 8192 -np 2 -ngl all --metrics
     environment:
@@ -195,7 +195,7 @@ services:
 
   # La base de la passerelle : ses clés et son journal des appels
   passerelle-base:
-    image: postgres:19
+    image: postgres:19.0@sha256:f8f9045d6c44914ba11f543c384de341695e210d2af440c6b82a409de20a80c6
     environment:
       POSTGRES_USER: litellm
       POSTGRES_PASSWORD: ${PASSERELLE_BASE_MOT_DE_PASSE:?à générer dans .env}

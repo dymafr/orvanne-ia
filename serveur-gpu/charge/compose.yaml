@@ -23,7 +23,7 @@ services:
 
   # La doublure du secours : une phrase fixe, tout de suite. On compte ce qui déborde, sans fatiguer le vrai secours.
   doublure:
-    image: node:26-bookworm-slim
+    image: node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
     init: true
     command: ["node", "/app/serveur.ts"]
     volumes:

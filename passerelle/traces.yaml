@@ -71,7 +71,7 @@ services:
 
   # Les organisations, les projets, les utilisateurs et les clés
   traces-base:
-    image: postgres:19
+    image: postgres:19.0@sha256:f8f9045d6c44914ba11f543c384de341695e210d2af440c6b82a409de20a80c6
     environment:
       POSTGRES_USER: langfuse
       POSTGRES_PASSWORD: ${TRACES_BASE_MOT_DE_PASSE}
@@ -124,7 +124,7 @@ services:
 
   # Le stockage objet : les événements bruts, tels qu’ils arrivent
   traces-minio:
-    image: cgr.dev/chainguard/minio@sha256:bfa661bc333439608b9b8c84e97db9c9129345c03f200de971f75ab80f97f01b
+    image: cgr.dev/chainguard/minio@sha256:bfa661bc333439608b9b8c84e97db9c9129345c03f200de971f75ab80f97f01b   # sans version : l’éditeur n’en publie pas
     entrypoint: sh
     command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
     environment:

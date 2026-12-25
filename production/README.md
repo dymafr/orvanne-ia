@@ -17,6 +17,11 @@ Ce qui surveille et protège la plateforme IA d’Orvanne.
 | `serveur.yaml` | sur le serveur seulement : une seule entrée publiée, les moteurs sans Internet |
 | `mot-de-passe-mesures.sh` | prépare le mot de passe de la page des mesures |
 | `adresses-annuaire.sh` | donne à l’annuaire l’adresse HTTPS du chat |
+| `images.md` | la fiche des images : version, empreinte, signature, et nos règles |
+| `versions.sh` | contrôle que chaque image a une version et une empreinte |
+| `verifier-signature.sh` | vérifie la signature de l’image de la passerelle |
+| `outils.sh` | cosign, syft et grype, lancés depuis leur image fixée |
+| `inventaires/` | les inventaires des images : ils se refont, jamais dans Git |
 
 ## Relever les métriques
 

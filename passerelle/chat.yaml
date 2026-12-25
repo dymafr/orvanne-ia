@@ -2,7 +2,7 @@
 services:
   # La base du chat : les comptes, les conversations
   chat-base:
-    image: pgvector/pgvector:pg19   # la même image que la base de l’assistant
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837   # la même image que la base de l’assistant
     environment:
       POSTGRES_USER: chat
       POSTGRES_PASSWORD: ${CHAT_BASE_MOT_DE_PASSE:?à générer dans .env}
