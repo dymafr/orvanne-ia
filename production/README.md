@@ -22,6 +22,8 @@ Ce qui surveille et protège la plateforme IA d’Orvanne.
 | `verifier-signature.sh` | vérifie la signature de l’image de la passerelle |
 | `outils.sh` | cosign, syft et grype, lancés depuis leur image fixée |
 | `inventaires/` | les inventaires des images : ils se refont, jamais dans Git |
+| `modeles.md` | la fiche des modèles : provenance, empreinte, licence, et nos règles |
+| `verifier-modele.sh` | compare un modèle à la fiche et au registre d’Ollama |
 
 ## Relever les métriques
 
