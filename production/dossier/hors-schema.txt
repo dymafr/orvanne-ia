@@ -1,0 +1,5 @@
+# Ce que le schéma ne montre pas, et pourquoi : service : raison
+courriers-migrations : prépare la base, puis s’arrête
+faux-hebergeur : une doublure, pour les essais
+filet-mesure : un essai du filtre, lancé à la main
+tirage : télécharge un modèle, puis s’arrête

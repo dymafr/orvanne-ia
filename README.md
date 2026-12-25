@@ -1,5 +1,7 @@
 # orvanne-ia
 
+![La plateforme d’Orvanne](production/dossier/architecture.svg)
+
 Le dépôt de la formation Dyma « L’IA en local ». Orvanne est une mutuelle santé
 imaginaire : 420 salariés, 180 000 adhérents. Toutes les données de ce dépôt
 sont fictives.

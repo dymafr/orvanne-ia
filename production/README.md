@@ -31,6 +31,7 @@ Ce qui surveille et protège la plateforme IA d’Orvanne.
 | `journal-des-versions.md` | une ligne par mise à jour, avec sa raison et sa décision |
 | `conformite/` | le dossier de conformité, et le script qui en refait les preuves |
 | `bilan/` | ce que coûte la plateforme sur un an, chaque chiffre avec sa source |
+| `dossier/` | ce que lit la direction : la demande, les risques, les étapes, le schéma et son contrôle |
 
 ## Relever les métriques
 
