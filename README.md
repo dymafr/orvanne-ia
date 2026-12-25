@@ -40,6 +40,19 @@ git switch chapitre-01
 | `essai-sdk/` | l’essai du SDK TypeScript de LM Studio, sur le serveur d’équipe |
 | `modelfiles/` | les Modelfile des modèles d’Orvanne, à créer avec `ollama create` |
 | `compose.yaml` | les services à lancer avec docker compose |
+| `votre-cas/` | une fiche, un jeu d’essai et un plan à remplir pour votre propre cas |
+
+## Votre propre cas
+
+Copiez le dossier à côté du dépôt, qui est public, puis remplissez les trois fichiers :
+
+```bash
+cp -r votre-cas ../mon-cas
+cd ../mon-cas
+node verifier.ts          # compte les cases encore vides
+```
+
+`votre-cas/exemple/` contient le cas de Paliorne, une entreprise imaginaire.
 
 ## Le fichier .env, avant tout
 
