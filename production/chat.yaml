@@ -1,0 +1,10 @@
+# Le chat et l’annuaire passent derrière la porte : s’ajoute à passerelle/chat.yaml. Leurs adresses sont dans .env.
+services:
+  chat:
+    networks: [default, entree]
+
+  annuaire:
+    networks: [default, entree]
+    environment:
+      KC_PROXY_HEADERS: xforwarded                # lire l’adresse d’origine, écrite par la porte
+      KC_HOSTNAME_ADMIN: http://localhost:3800    # l’administration reste sur le poste

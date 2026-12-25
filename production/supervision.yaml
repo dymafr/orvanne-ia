@@ -1,6 +1,7 @@
 # La supervision d’Orvanne : Prometheus relève, Grafana montre et alerte, un récepteur écrit les alertes.
 services:
   metriques:
+    networks: [default, entree, moteurs]
     image: prom/prometheus:v3.13.7@sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro

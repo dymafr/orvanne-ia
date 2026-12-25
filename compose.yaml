@@ -4,7 +4,8 @@
 # L’outil de traces, dans son propre fichier
 include:
   - passerelle/traces.yaml
-  - passerelle/chat.yaml   # le chat et sa base
+  - path: [passerelle/chat.yaml, production/chat.yaml]   # le chat, puis son passage derrière la porte
+  - production/entree.yaml   # la porte
   - passerelle/faux-hebergeur.yaml   # la doublure de l’hébergeur, pour les essais
   - passerelle/filet.yaml            # Presidio, devant le modèle en ligne
   - production/supervision.yaml   # Prometheus
@@ -107,6 +108,7 @@ services:
 
   # L’API de l’assistant : une question par requête, la réponse en continu
   assistant:
+    networks: [default, moteurs]
     build: ./assistant
     environment:
       OPENAI_BASE_URL: http://passerelle:4000/v1
@@ -150,6 +152,7 @@ services:
 
   # Ollama, le serveur des modèles, sur la carte graphique
   ollama:
+    networks: [moteurs]
     image: ollama/ollama
     environment:
       OLLAMA_CONTEXT_LENGTH: "4096"
@@ -166,6 +169,7 @@ services:
 
   # Le reranker de l’assistant : llama-server, sur le processeur (la carte garde Ministral et l’embedding)
   assistant-reranker:
+    networks: [moteurs]
     image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0   # une version épinglée, image sans carte graphique
     command: -hf ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF --rerank -c 4096
     environment:
@@ -177,6 +181,7 @@ services:
       - "127.0.0.1:8081:8080"
 
   llama-server:
+    networks: [moteurs]
     image: ghcr.io/ggml-org/llama.cpp:server-cuda-v1.1.1
     profiles: ["serveur-equipe"]
     command: -m /models/ibm-granite/granite-4.2-8b-GGUF/granite-4.2-8b-Q4_K_M.gguf -c 8192 -np 2 -ngl all --metrics
@@ -203,6 +208,7 @@ services:
 
   # La passerelle IA, LiteLLM : une version, et l’empreinte de son image
   passerelle:
+    networks: [default, entree, moteurs]
     image: ghcr.io/berriai/litellm:v1.115.0@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
@@ -247,6 +253,10 @@ services:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/readiness')"]
       interval: 10s
       start_period: 120s   # le temps des migrations, au premier démarrage
+
+networks:
+  entree:    # la porte, et ce qu’elle sert
+  moteurs:   # la passerelle, et les serveurs de modèles
 
 volumes:
   si-donnees:

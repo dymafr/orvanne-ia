@@ -11,6 +11,12 @@ Ce qui surveille et protège la plateforme IA d’Orvanne.
 | `grafana/` | la source, le tableau de bord et les quatre alertes : Grafana les lit au démarrage |
 | `alertes/recepteur.mjs` | reçoit les alertes, et les écrit dans son journal |
 | `gestes.md` | que faire quand une alerte arrive |
+| `Caddyfile` | la porte : ses adresses en HTTPS, et ses listes de routes |
+| `entree.yaml` | le service `porte`, inclus par `compose.yaml` |
+| `chat.yaml` | le chat et l’annuaire derrière la porte |
+| `serveur.yaml` | sur le serveur seulement : une seule entrée publiée, les moteurs sans Internet |
+| `mot-de-passe-mesures.sh` | prépare le mot de passe de la page des mesures |
+| `adresses-annuaire.sh` | donne à l’annuaire l’adresse HTTPS du chat |
 
 ## Relever les métriques
 

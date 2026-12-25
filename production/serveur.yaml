@@ -1,0 +1,48 @@
+# Sur le serveur, à superposer : docker compose -f compose.yaml -f production/serveur.yaml up -d
+# Seule la porte publie un port, les moteurs n’ont plus d’accès à Internet, et Docker relance ce qui s’arrête.
+services:
+  ollama: { ports: !reset [], restart: unless-stopped }
+  llama-server: { ports: !reset [], restart: unless-stopped }
+  assistant-reranker: { ports: !reset [], restart: unless-stopped }
+  passerelle: { ports: !reset [], restart: unless-stopped }
+  assistant: { ports: !reset [], restart: unless-stopped }
+  application: { ports: !reset [], restart: unless-stopped }
+  mcp-orvanne: { ports: !reset [], restart: unless-stopped }
+  si: { ports: !reset [], restart: unless-stopped }
+  chat: { ports: !reset [], restart: unless-stopped }
+  annuaire: { ports: !reset [], restart: unless-stopped }
+  traces-web: { ports: !reset [], restart: unless-stopped }
+  metriques: { ports: !reset [], restart: unless-stopped }
+  tableaux: { ports: !reset [], restart: unless-stopped }
+  courriers-base: { ports: !reset [], restart: unless-stopped }
+  assistant-base: { ports: !reset [], restart: unless-stopped }
+
+  # Ceux-là ne publiaient déjà aucun port
+  passerelle-base: { restart: unless-stopped }
+  filet-masquage: { restart: unless-stopped }
+  filet-analyse: { restart: unless-stopped }
+  si-base: { restart: unless-stopped }
+  chat-base: { restart: unless-stopped }
+  annuaire-base: { restart: unless-stopped }
+  traces-worker: { restart: unless-stopped }
+  traces-base: { restart: unless-stopped }
+  traces-clickhouse: { restart: unless-stopped }
+  traces-redis: { restart: unless-stopped }
+  traces-minio: { restart: unless-stopped }
+  alertes: { restart: unless-stopped }
+
+  # Donner un modèle à un moteur sans Internet : un conteneur ponctuel, sur un autre réseau, avec le même volume
+  tirage:
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+    profiles: ["tirage"]
+    entrypoint: ["sh", "-c", "ollama serve >/dev/null 2>&1 & until ollama list >/dev/null 2>&1; do sleep 0.2; done; exec ollama \"$$@\"", "tirage"]
+    environment:
+      OLLAMA_NOPRUNE: "1"   # ne range pas les fichiers de l’autre
+    networks: [dehors]
+    volumes:
+      - modeles:/root/.ollama
+
+networks:
+  moteurs:
+    internal: true
+  dehors:

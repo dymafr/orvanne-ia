@@ -40,3 +40,6 @@ serveur-gpu/banc.txt
 
 # Les secrets de la production restent sur la machine
 production/secrets/
+
+# La racine de notre autorité, copiée hors de la porte
+production/autorite.crt

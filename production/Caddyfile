@@ -1,0 +1,44 @@
+{
+	admin off # aucune administration par le réseau
+	local_certs # les certificats viennent de notre autorité
+	skip_install_trust # la racine s’installe à la main, sur les postes
+	auto_https disable_redirects # aucun port en HTTP
+	servers {
+		protocols h1 h2
+	}
+}
+
+# Le chat : ses utilisateurs passent par l’annuaire
+chat.orvanne.localhost {
+	reverse_proxy chat:8080
+}
+
+# L’annuaire : la connexion, jamais l’administration
+annuaire.orvanne.localhost {
+	@connexion path /realms/orvanne/* /resources/*
+	handle @connexion {
+		reverse_proxy annuaire:8080
+	}
+	handle {
+		respond 404
+	}
+}
+
+# La passerelle : trois routes, et rien d’autre
+ia.orvanne.localhost {
+	@utiles path /v1/models /v1/chat/completions /v1/embeddings
+	handle @utiles {
+		reverse_proxy passerelle:4000
+	}
+	handle {
+		respond 404
+	}
+}
+
+# Les mesures : Prometheus ne demande rien, la porte s’en charge
+mesures.orvanne.localhost {
+	basic_auth {
+		import /run/secrets/mesures
+	}
+	reverse_proxy metriques:9090
+}
